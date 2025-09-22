@@ -357,7 +357,7 @@
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller",
+                    "groups": ";ps4 controller;switchpro;Keyboard",
                     "action": "LeftJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -368,7 +368,7 @@
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller",
+                    "groups": ";ps4 controller;Keyboard;switchpro",
                     "action": "RightJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -450,6 +450,17 @@
             "devices": [
                 {
                     "devicePath": "<DualShockGamepad>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        },
+        {
+            "name": "switchpro",
+            "bindingGroup": "switchpro",
+            "devices": [
+                {
+                    "devicePath": "<SwitchProControllerHID>",
                     "isOptional": false,
                     "isOR": false
                 }

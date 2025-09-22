@@ -1076,7 +1076,7 @@ MonoBehaviour:
     m_ActionId: 130585ad-7ecb-48c8-a06f-c40f71230ade
     m_ActionName: New action map1/New action
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: ps4 controller
+  m_DefaultControlScheme: switchpro
   m_DefaultActionMap: movement
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

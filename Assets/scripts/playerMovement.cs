@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
 using static UnityEngine.GraphicsBuffer;
-using Input = UnityEngine.Input;
+//using Input = UnityEngine.Input;
+using Unity.VisualScripting;
 
 public class playerMovement : MonoBehaviour
 {
@@ -54,13 +55,13 @@ public class playerMovement : MonoBehaviour
             //RIGHT
            if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
             {
-                Vector3 rotation = new Vector3(0, Input.GetAxisRaw("Horizontal") * (rotationSpeed/2) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
             }
             //LEFT
             if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
             {
-                Vector3 rotation = new Vector3(0, Input.GetAxisRaw("Horizontal") * (rotationSpeed/2) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
             }
         }
@@ -75,7 +76,7 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
         {
             Debug.Log("LEFT");
-            Vector3 rotation = new Vector3(0, Input.GetAxisRaw("Horizontal") * rotationSpeed * Time.deltaTime * vel, 0);
+            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             
         }
@@ -83,7 +84,7 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
         {
             Debug.Log("RIGHT");
-            Vector3 rotation = new Vector3(0, Input.GetAxisRaw("Horizontal") * rotationSpeed * Time.deltaTime * vel, 0);
+            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
 
         }

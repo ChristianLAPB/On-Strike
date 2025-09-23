@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,6 +22,16 @@ public class honking : MonoBehaviour
             Debug.Log("Started Honk");
         }
         else if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
+        {
+            honk.SetActive(true);
+            Debug.Log("Started Honk");
+        }
+        else if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
+        {
+            honk.SetActive(true);
+            Debug.Log("Started Honk");
+        }
+        else if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
         {
             honk.SetActive(true);
             Debug.Log("Started Honk");

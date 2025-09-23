@@ -4,6 +4,7 @@ using UnityEngine.UIElements;
 public class AudioManager : MonoBehaviour
 {
     [SerializeField] AudioSource SFX;
+    [SerializeField] AudioSource Music;
 
     public AudioClip rolling;
     public AudioClip honking;
@@ -12,7 +13,6 @@ public class AudioManager : MonoBehaviour
 
     /*private void Start()
     {
-        Debug.Log("start");
         bMusic.clip = background;
         bMusic.Play();
 

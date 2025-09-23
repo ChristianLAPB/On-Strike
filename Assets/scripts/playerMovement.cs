@@ -50,7 +50,7 @@ public class playerMovement : MonoBehaviour
         vel = moving.magnitude;
 
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
-            audioManager.PlaySFX(audioManager.rolling);
+            //audioManager.PlaySFX(audioManager.rolling);
             Debug.Log("FORWARDS");
             player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel);
            // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);

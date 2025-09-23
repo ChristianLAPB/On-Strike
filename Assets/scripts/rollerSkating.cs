@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class rollerSKating : MonoBehaviour
 {
@@ -23,5 +24,16 @@ public class rollerSKating : MonoBehaviour
         else {
             rolling.SetActive(false);
         }
+    }
+
+    public void OnLeftJoyStick(InputAction.CallbackContext context)
+    {
+        leftJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("LEFT");
+    }
+    public void OnRightJoyStick(InputAction.CallbackContext context)
+    {
+        rightJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("RIGHT");
     }
 }

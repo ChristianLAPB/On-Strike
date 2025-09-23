@@ -1,9 +1,10 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Windows;
-using static UnityEngine.GraphicsBuffer;
 //using Input = UnityEngine.Input;
 using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+using UnityEngine.Windows;
+using static UnityEngine.GraphicsBuffer;
 
 public class playerMovement : MonoBehaviour
 {
@@ -14,7 +15,8 @@ public class playerMovement : MonoBehaviour
     public Vector3 moveDir;
 
     public GameObject player;
-    public GameObject rolling;
+
+    AudioManager audioManager;
 
     private Vector2 leftJoyStick;
     private Vector2 rightJoyStick;
@@ -41,7 +43,6 @@ public class playerMovement : MonoBehaviour
     {
         Debug.Log("start");
       
-        rolling.SetActive(false);
         //Debug.Log("Active map: " + GetComponent<PlayerInput>().currentActionMap.name);
         
     }
@@ -56,7 +57,7 @@ public class playerMovement : MonoBehaviour
         vel = moving.magnitude;
 
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
-            rolling.SetActive(true);
+            //audioManager.PlaySFX(audioManager.rolling);
             Debug.Log("FORWARDS");
             player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel);
            // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);
@@ -75,7 +76,6 @@ public class playerMovement : MonoBehaviour
             }
         }
         else {
-            rolling.SetActive(false);
         }
         if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
@@ -85,7 +85,6 @@ public class playerMovement : MonoBehaviour
         }
         else
         {
-            rolling.SetActive(false);
         }
 
         //TURN LEFT

@@ -25,6 +25,16 @@ public class rollerSKating : MonoBehaviour
             rolling.SetActive(true);
             Debug.Log("Started Roller Skates");
         }
+        else if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
+        {
+            rolling.SetActive(true);
+            Debug.Log("Started Roller Skates");
+        }
+        else if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
+        {
+            rolling.SetActive(true);
+            Debug.Log("Started Roller Skates");
+        }
         else
         {
             rolling.SetActive(false);
@@ -34,10 +44,13 @@ public class rollerSKating : MonoBehaviour
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {
         leftJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("LEFT SKATE");
     }
     public void OnRightJoyStick(InputAction.CallbackContext context)
     {
         rightJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("RIGHT SKATE");
     }
+
 }
 

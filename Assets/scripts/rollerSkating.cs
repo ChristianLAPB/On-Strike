@@ -15,17 +15,22 @@ public class rollerSKating : MonoBehaviour
 
     void Update()
     {
-        if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
+        if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
+        {
             rolling.SetActive(true);
+            Debug.Log("Started");
         }
-        else if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5) {
+        else if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
+        {
             rolling.SetActive(true);
+            Debug.Log("Started");
         }
-        else {
+        else
+        {
             rolling.SetActive(false);
+            Debug.Log("Stopped");
         }
     }
-
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {
         leftJoyStick = context.ReadValue<Vector2>();
@@ -37,3 +42,4 @@ public class rollerSKating : MonoBehaviour
         Debug.Log("RIGHT");
     }
 }
+

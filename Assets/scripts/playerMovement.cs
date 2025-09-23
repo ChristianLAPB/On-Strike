@@ -26,6 +26,13 @@ public class playerMovement : MonoBehaviour
     public float maxSpeed = 20f;
     public float turningSpeed = 90f;
     public float drag = 1f;
+
+    //jump vars
+    public float jumpForce = 7f;
+    public int maxJumps = 2;
+    private int jumpCount = 0;
+    private bool onGround = true;
+
     //public InputActionReference move;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -105,5 +112,62 @@ public class playerMovement : MonoBehaviour
     {
         rightJoyStick = context.ReadValue<Vector2>();
         Debug.Log("RIGHT");
+    }
+
+    //jump stuff
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        //float val = context.ReadValue<float>();
+        //Debug.Log($"OnJump called - value: {val}, phase: {context.phase}");
+
+        if (context.performed)
+        {
+            //jump if the player is moving
+            if (vel > 0.1f)
+            {
+                if (jumpCount < maxJumps)
+                {
+                    Jump();
+                }
+                else
+                {
+                    Debug.Log("jump blocked max jumps reached.");
+                }
+            }
+            else
+            {
+                Debug.Log("jump blocked player not moving.");
+            }
+        }
+    }
+
+    void Jump()
+    {
+        if (rb == null)
+        {
+            Debug.LogWarning("Jump called but rb is null!");
+            return;
+        }
+
+        // reset vertical velocity for consistent jump height
+        Vector3 v = rb.linearVelocity;
+        v.y = 0f;
+        rb.linearVelocity = v;
+
+        rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        jumpCount++;
+        onGround = false;
+        Debug.Log("Jump executed. jumpCount = " + jumpCount);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            onGround = true;
+            jumpCount = 0;
+            Debug.Log("on ground now");
+        }
+   
     }
 }

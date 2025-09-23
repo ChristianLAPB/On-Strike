@@ -75,16 +75,11 @@ public class playerMovement : MonoBehaviour
                 player.transform.Rotate(rotation);
             }
         }
-        else {
-        }
         if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
             Debug.Log("BACKWARDS");
             player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
 
-        }
-        else
-        {
         }
 
         //TURN LEFT
@@ -108,8 +103,6 @@ public class playerMovement : MonoBehaviour
         rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
 
     }
-
-
 
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {

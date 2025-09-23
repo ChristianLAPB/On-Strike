@@ -18,17 +18,17 @@ public class rollerSKating : MonoBehaviour
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {
             rolling.SetActive(true);
-            Debug.Log("Started");
+            Debug.Log("Started Roller Skates");
         }
         else if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
             rolling.SetActive(true);
-            Debug.Log("Started");
+            Debug.Log("Started Roller Skates");
         }
         else
         {
             rolling.SetActive(false);
-            Debug.Log("Stopped");
+            Debug.Log("Stopped Roller Skates");
         }
     }
     public void OnLeftJoyStick(InputAction.CallbackContext context)

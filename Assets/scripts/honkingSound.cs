@@ -18,25 +18,27 @@ public class honking : MonoBehaviour
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {
             honk.SetActive(true);
-            Debug.Log("Started");
+            Debug.Log("Started Honk");
         }
         else if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
             honk.SetActive(true);
-            Debug.Log("Started");
+            Debug.Log("Started Honk");
         }
         else
         {
             honk.SetActive(false);
-            Debug.Log("Stopped");
+            Debug.Log("Stopped Honk");
         }
     }
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {
         leftJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("LEFT HONK");
     }
     public void OnRightJoyStick(InputAction.CallbackContext context)
     {
         rightJoyStick = context.ReadValue<Vector2>();
+        Debug.Log("RIGHT HONK");
     }
 }

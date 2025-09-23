@@ -35,16 +35,18 @@ public class playerMovement : MonoBehaviour
     public int maxJumps = 2;
     private int jumpCount = 0;
     private bool onGround = true;
-
+    bool isStill;
+    public Animator animator;
+    bool isSteering = false;
     //public InputActionReference move;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Debug.Log("start");
-      
+
         //Debug.Log("Active map: " + GetComponent<PlayerInput>().currentActionMap.name);
-        
+        animator.SetInteger("moveInt", 1);
     }
 
     // Update is called once per frame
@@ -60,48 +62,81 @@ public class playerMovement : MonoBehaviour
             //audioManager.PlaySFX(audioManager.rolling);
             Debug.Log("FORWARDS");
             player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel);
-           // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);
+            // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);
 
             //RIGHT
-           if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
+            if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
             {
                 Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
+                isSteering = true;
+                animator.SetInteger("moveInt", 3);
             }
             //LEFT
-            if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
+            else if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
+
             {
                 Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
+                animator.SetInteger("moveInt", 4);
+                isSteering = true;
+            }
+            else
+            {
+                animator.SetInteger("moveInt", 2);
+                isSteering = false;
             }
         }
-        if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
+        else
+        {
+          
+            isSteering = false;
+        }
+        if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5 )
         {
             Debug.Log("BACKWARDS");
             player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
+            animator.SetInteger("moveInt", 7);
 
         }
 
         //TURN LEFT
-        if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
+        if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
             Debug.Log("LEFT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
-            
+            animator.SetInteger("moveInt", 5);
+
         }
         //TURN RIGHT
-        if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2)
+        if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && isSteering == false)
         {
             Debug.Log("RIGHT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
+            animator.SetInteger("moveInt", 6);
 
         }
 
 
         rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
 
+        if (leftJoyStick.x < 0.2 && rightJoyStick.x < 0.2 && leftJoyStick.x > -0.2 && rightJoyStick.x > -0.2 && leftJoyStick.y < 0.2 && rightJoyStick.y < 0.2 && leftJoyStick.y > -0.2 && rightJoyStick.y > -0.2) // Must be a better way to do this - MP
+        {
+            animator.SetBool("boolIdle", true);
+            animator.SetInteger("moveInt", 1);
+        }
+        else
+        {
+            animator.SetBool("boolIdle", false);
+
+        }
+        if (animator.GetCurrentAnimatorStateInfo(0).IsName("Armature|inAir") && onGround == false)
+        {
+            animator.SetInteger("jumpInt", 3);
+            Debug.Log("AIR");
+        }
     }
 
     public void OnLeftJoyStick(InputAction.CallbackContext context)
@@ -124,8 +159,8 @@ public class playerMovement : MonoBehaviour
         if (context.performed)
         {
             //jump if the player is moving
-            if (vel > 0.1f)
-            {
+            //if (vel > 0.1f)
+            //{
                 if (jumpCount < maxJumps)
                 {
                     Jump();
@@ -134,16 +169,17 @@ public class playerMovement : MonoBehaviour
                 {
                     Debug.Log("jump blocked max jumps reached.");
                 }
-            }
-            else
-            {
-                Debug.Log("jump blocked player not moving.");
-            }
+            //}
+            //else
+            //{
+            //    Debug.Log("jump blocked player not moving.");
+            //}
         }
     }
 
     void Jump()
     {
+        animator.SetFloat("speed", 2f);
         if (rb == null)
         {
             Debug.LogWarning("Jump called but rb is null!");
@@ -154,7 +190,14 @@ public class playerMovement : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
-
+        if (onGround == true)
+        {
+            animator.SetInteger("jumpInt", 1);
+        }
+        else
+        {
+            animator.SetInteger("jumpInt", 2);
+        }
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         jumpCount++;
         onGround = false;
@@ -167,8 +210,19 @@ public class playerMovement : MonoBehaviour
         {
             onGround = true;
             jumpCount = 0;
+            animator.SetInteger("jumpInt", 4);
             Debug.Log("on ground now");
         }
    
     }
+    /* MOVE INT
+     * 1 = jump ground 
+     * 2 = jump air
+     * 3 = in air
+     * 4 = landing
+     * 5 = into glide
+     * 6 = out of glide
+     * 7 = gliding
+    */
+
 }

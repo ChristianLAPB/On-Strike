@@ -14,6 +14,7 @@ public class playerMovement : MonoBehaviour
     public Vector3 moveDir;
 
     public GameObject player;
+    public GameObject rolling;
 
     private Vector2 leftJoyStick;
     private Vector2 rightJoyStick;
@@ -33,7 +34,7 @@ public class playerMovement : MonoBehaviour
     {
         Debug.Log("start");
       
-        
+        rolling.SetActive(false);
         //Debug.Log("Active map: " + GetComponent<PlayerInput>().currentActionMap.name);
         
     }
@@ -48,6 +49,7 @@ public class playerMovement : MonoBehaviour
         vel = moving.magnitude;
 
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
+            rolling.SetActive(true);
             Debug.Log("FORWARDS");
             player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel);
            // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);
@@ -65,13 +67,20 @@ public class playerMovement : MonoBehaviour
                 player.transform.Rotate(rotation);
             }
         }
+        else {
+            rolling.SetActive(false);
+        }
         if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
             Debug.Log("BACKWARDS");
             player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
 
         }
-       
+        else
+        {
+            rolling.SetActive(false);
+        }
+
         //TURN LEFT
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2)
         {

@@ -34,7 +34,7 @@ public class playerMovement : MonoBehaviour
     public float jumpForce = 7f;
     public int maxJumps = 2;
     private int jumpCount = 0;
-    private bool onGround = true;
+    public bool onGround = true;
     bool isStill;
     public Animator animator;
     bool isSteering = false;

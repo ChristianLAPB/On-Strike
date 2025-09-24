@@ -18,8 +18,16 @@ public class rollerSKating : MonoBehaviour
     {
         if (playerMSound.inMotionSound == true)
         {
-            rolling.SetActive(true);
-            Debug.Log("Started Roller Skates");
+            if(playerMSound.onGround == false)
+            {
+                rolling.SetActive(false);
+                Debug.Log("Stopped Roller Skates");
+            }
+            else
+            {
+                rolling.SetActive(true);
+                Debug.Log("Started Roller Skates");
+            }
         }
         else
         {

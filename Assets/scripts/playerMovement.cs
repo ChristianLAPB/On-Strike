@@ -1,4 +1,4 @@
-//using Input = UnityEngine.Input;
+﻿//using Input = UnityEngine.Input;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +39,9 @@ public class playerMovement : MonoBehaviour
     public Animator animator;
     bool isSteering = false;
     //public InputActionReference move;
+    float angle;
+    Vector3 move_;
+
 
     public bool inMotionSound = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -53,6 +56,7 @@ public class playerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        RaycastHit hit;
         float playerY = transform.localEulerAngles.y;
 
         averageM = (leftJoyStick + rightJoyStick) / 2f;
@@ -62,8 +66,21 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
             //audioManager.PlaySFX(audioManager.rolling);
             Debug.Log("FORWARDS");
-            player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel);
-            // rb.AddForce(transform.forward * averageM * acceleration,ForceMode.Acceleration);
+            //player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel); Can't use transform as it screws with rigidbody - MP
+            move_ = moving.normalized * moveSpeed * vel;
+
+            if (Physics.SphereCast(transform.position, 0.6f, move_.normalized, out hit, 1f))
+            {
+                angle = Vector3.Angle(hit.normal, Vector3.up);
+                if(angle > 90f && onGround)
+                {
+                    move_ = Vector3.ProjectOnPlane(move_, hit.normal);
+                }
+                   
+            }
+            //rb.MovePosition(rb.position + transform.TransformDirection(move_));
+            Vector3 moveWorld = transform.TransformDirection(move_);
+            rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
 
             //RIGHT
             if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
@@ -96,7 +113,9 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5 )
         {
             Debug.Log("BACKWARDS");
-            player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
+            //player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
+            //rb.MovePosition(rb.position - transform.forward * moveSpeed * vel * Time.deltaTime);
+            rb.linearVelocity = new Vector3(-transform.forward.x * moveSpeed * vel, rb.linearVelocity.y, -transform.forward.z * moveSpeed * vel);
             animator.SetInteger("moveInt", 7);
 
         }
@@ -104,7 +123,7 @@ public class playerMovement : MonoBehaviour
         //TURN LEFT
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
-            Debug.Log("LEFT");
+           // Debug.Log("LEFT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 5);
@@ -113,7 +132,7 @@ public class playerMovement : MonoBehaviour
         //TURN RIGHT
         if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && isSteering == false)
         {
-            Debug.Log("RIGHT");
+            //Debug.Log("RIGHT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 6);
@@ -137,7 +156,11 @@ public class playerMovement : MonoBehaviour
         }
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Armature|inAir") && onGround == false)
         {
-            animator.SetInteger("jumpInt", 3);
+            if(animator.GetInteger("jumpInt") != 1)
+            {
+                animator.SetInteger("jumpInt", 3);
+            }
+            
             Debug.Log("AIR");
         }
     }
@@ -156,14 +179,11 @@ public class playerMovement : MonoBehaviour
     //jump stuff
     public void OnJump(InputAction.CallbackContext context)
     {
-        //float val = context.ReadValue<float>();
-        //Debug.Log($"OnJump called - value: {val}, phase: {context.phase}");
+  
 
         if (context.performed)
         {
-            //jump if the player is moving
-            //if (vel > 0.1f)
-            //{
+
                 if (jumpCount < maxJumps)
                 {
                     Jump();
@@ -172,11 +192,7 @@ public class playerMovement : MonoBehaviour
                 {
                     Debug.Log("jump blocked max jumps reached.");
                 }
-            //}
-            //else
-            //{
-            //    Debug.Log("jump blocked player not moving.");
-            //}
+          
         }
     }
 

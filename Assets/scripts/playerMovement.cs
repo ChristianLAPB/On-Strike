@@ -40,6 +40,7 @@ public class playerMovement : MonoBehaviour
     bool isSteering = false;
     //public InputActionReference move;
 
+    public bool inMotionSound = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -126,11 +127,13 @@ public class playerMovement : MonoBehaviour
         {
             animator.SetBool("boolIdle", true);
             animator.SetInteger("moveInt", 1);
+            inMotionSound = false;
         }
         else
         {
             animator.SetBool("boolIdle", false);
-
+            //its moving 
+            inMotionSound = true;
         }
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Armature|inAir") && onGround == false)
         {

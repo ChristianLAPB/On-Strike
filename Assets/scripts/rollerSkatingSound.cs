@@ -5,8 +5,9 @@ public class rollerSKating : MonoBehaviour
 {
     public GameObject rolling;
 
-    private Vector2 leftJoyStick;
-    private Vector2 rightJoyStick;
+    //private Vector2 leftJoyStick;
+    //private Vector2 rightJoyStick;
+    public playerMovement playerMSound;
 
     void Start()
     {
@@ -15,7 +16,17 @@ public class rollerSKating : MonoBehaviour
 
     void Update()
     {
-        if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
+        if (playerMSound.inMotionSound == true)
+        {
+            rolling.SetActive(true);
+            Debug.Log("Started Roller Skates");
+        }
+        else
+        {
+            rolling.SetActive(false);
+            Debug.Log("Stopped Roller Skates");
+        }
+        /*if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {
             rolling.SetActive(true);
             Debug.Log("Started Roller Skates");
@@ -50,7 +61,7 @@ public class rollerSKating : MonoBehaviour
     {
         rightJoyStick = context.ReadValue<Vector2>();
         Debug.Log("RIGHT SKATE");
+    }*/
     }
-
 }
 

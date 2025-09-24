@@ -5,8 +5,10 @@ public class honking : MonoBehaviour
 {
     public GameObject honk;
 
-    private Vector2 leftJoyStick;
-    private Vector2 rightJoyStick;
+    //private Vector2 leftJoyStick;
+    //private Vector2 rightJoyStick;
+    public playerMovement playerMSound;
+   
 
     void Start()
     {
@@ -15,7 +17,18 @@ public class honking : MonoBehaviour
 
     void Update()
     {
-        if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
+        if (playerMSound.inMotionSound == true)
+        {
+            honk.SetActive(true);
+            Debug.Log("Started Honk");
+        }
+        else
+        {
+            honk.SetActive(false);
+            Debug.Log("Stopped Honk");
+        }
+
+        /*if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {
             honk.SetActive(true);
             Debug.Log("Started Honk");
@@ -50,5 +63,6 @@ public class honking : MonoBehaviour
     {
         rightJoyStick = context.ReadValue<Vector2>();
         Debug.Log("RIGHT HONK");
+    }*/
     }
 }

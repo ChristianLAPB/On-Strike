@@ -7,6 +7,8 @@ public class AudioManager : MonoBehaviour
     [SerializeField] AudioSource Music;
 
     public AudioClip rolling;
+    public AudioClip rightRolling;
+    public AudioClip leftRolling;
     public AudioClip honking;
     public AudioClip flapping;
     //public AudioClip background;

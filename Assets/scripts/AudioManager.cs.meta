@@ -1,2 +1,18 @@
 fileFormatVersion: 2
 guid: 20b21396cfe6fbd489b3597c0445bd8b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - SFX: {instanceID: 0}
+  - Music: {instanceID: 0}
+  - rolling: {fileID: 8300000, guid: 79974b94eff1dc044b99be660eb221ac, type: 3}
+  - rightRolling: {fileID: 8300000, guid: c81045a4f2200904cbe9321d3232e74d, type: 3}
+  - leftRolling: {fileID: 8300000, guid: 2c723d450defc2c4ca0b6e9b40e43ca3, type: 3}
+  - honking: {fileID: 8300000, guid: c09c12959f522834bb51bafd9286c3e7, type: 3}
+  - flapping: {fileID: 8300000, guid: f9dc655b205b885498f44cd1d6da03f2, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

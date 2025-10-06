@@ -18,15 +18,23 @@ public class rollerSKating : MonoBehaviour
     {
         if (playerMSound.inMotionSound == true)
         {
-            if(playerMSound.onGround == false)
+            if(playerMSound.onGround == true)
             {
-                rolling.SetActive(false);
-                Debug.Log("Stopped Roller Skates");
+                if(playerMSound.turningRight == true || playerMSound.turningLeft == true)
+                {
+                    rolling.SetActive(false);
+                    Debug.Log("Stopped Roller Skates");
+                }
+                else
+                {
+                    rolling.SetActive(true);
+                    Debug.Log("Started Roller Skates");
+                }
             }
             else
             {
-                rolling.SetActive(true);
-                Debug.Log("Started Roller Skates");
+                rolling.SetActive(false);
+                Debug.Log("Stopped Roller Skates");
             }
         }
         else

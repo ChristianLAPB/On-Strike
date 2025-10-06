@@ -44,6 +44,8 @@ public class playerMovement : MonoBehaviour
 
 
     public bool inMotionSound = false;
+    public bool turningRight = false;
+    public bool turningLeft = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -123,24 +125,34 @@ public class playerMovement : MonoBehaviour
         //TURN LEFT
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
-           // Debug.Log("LEFT");
+           Debug.Log("TURN LEFT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 5);
+            turningLeft = true;
 
+        }
+        else
+        {
+            turningLeft = false;
         }
         //TURN RIGHT
         if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && isSteering == false)
         {
-            //Debug.Log("RIGHT");
+            //Debug.Log("TURN RIGHT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 6);
+            turningRight = true;
 
+        }
+        else
+        {
+            turningRight = false;
         }
 
 
-        rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
 
         if (leftJoyStick.x < 0.2 && rightJoyStick.x < 0.2 && leftJoyStick.x > -0.2 && rightJoyStick.x > -0.2 && leftJoyStick.y < 0.2 && rightJoyStick.y < 0.2 && leftJoyStick.y > -0.2 && rightJoyStick.y > -0.2) // Must be a better way to do this - MP
         {
@@ -169,11 +181,13 @@ public class playerMovement : MonoBehaviour
     {
         leftJoyStick = context.ReadValue<Vector2>();
         Debug.Log("LEFT");
+        //turningLeft = true;
     }
     public void OnRightJoyStick(InputAction.CallbackContext context)
     {
         rightJoyStick = context.ReadValue<Vector2>();
         Debug.Log("RIGHT");
+        //turningRight = true;
     }
 
     //jump stuff

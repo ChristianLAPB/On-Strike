@@ -366,7 +366,7 @@
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller;switchpro;Keyboard",
+                    "groups": ";ps4 controller;switchpro;Keyboard;xbox controller",
                     "action": "LeftJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -377,7 +377,7 @@
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller;Keyboard;switchpro",
+                    "groups": ";ps4 controller;Keyboard;switchpro;xbox controller",
                     "action": "RightJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -388,7 +388,7 @@
                     "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";switchpro;ps4 controller;Keyboard",
+                    "groups": ";switchpro;ps4 controller;Keyboard;xbox controller",
                     "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -481,6 +481,17 @@
             "devices": [
                 {
                     "devicePath": "<SwitchProControllerHID>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        },
+        {
+            "name": "xbox controller",
+            "bindingGroup": "xbox controller",
+            "devices": [
+                {
+                    "devicePath": "<XInputController>",
                     "isOptional": false,
                     "isOR": false
                 }

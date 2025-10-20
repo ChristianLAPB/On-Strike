@@ -1561,6 +1561,10 @@ MonoBehaviour:
   jumpForce: 50
   maxJumps: 2
   onGround: 1
+  fallMultiplier: 7
+  glideForce: 40
+  glideCooldown: 0.5
+  glideDuration: 0.3
   animator: {fileID: 2023846273}
   inMotionSound: 0
   turningRight: 0
@@ -1650,6 +1654,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: dca3539e-4988-4fea-af98-a524ccbc3a5c
     m_ActionName: 'movement/Jump[/SwitchProControllerHID/leftShoulder]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 09820cd0-77a9-479b-a865-78c3c54ace38
+    m_ActionName: 'movement/Glide[/SwitchProControllerHID/rightShoulder]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: switchpro
   m_DefaultActionMap: movement

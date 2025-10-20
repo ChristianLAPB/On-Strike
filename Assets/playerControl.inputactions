@@ -357,6 +357,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Glide",
+                    "type": "Button",
+                    "id": "09820cd0-77a9-479b-a865-78c3c54ace38",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -366,7 +375,7 @@
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller;switchpro;Keyboard;xbox controller",
+                    "groups": ";ps4 controller;switchpro;Keyboard",
                     "action": "LeftJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -377,7 +386,7 @@
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";ps4 controller;Keyboard;switchpro;xbox controller",
+                    "groups": ";ps4 controller;Keyboard;switchpro",
                     "action": "RightJoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -388,8 +397,19 @@
                     "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";switchpro;ps4 controller;Keyboard;xbox controller",
+                    "groups": ";switchpro;ps4 controller;Keyboard",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6b4a120b-95b2-4629-ba8d-bb9931e5788c",
+                    "path": "<Gamepad>/rightShoulder",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard;ps4 controller;switchpro",
+                    "action": "Glide",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -481,17 +501,6 @@
             "devices": [
                 {
                     "devicePath": "<SwitchProControllerHID>",
-                    "isOptional": false,
-                    "isOR": false
-                }
-            ]
-        },
-        {
-            "name": "xbox controller",
-            "bindingGroup": "xbox controller",
-            "devices": [
-                {
-                    "devicePath": "<XInputController>",
                     "isOptional": false,
                     "isOR": false
                 }

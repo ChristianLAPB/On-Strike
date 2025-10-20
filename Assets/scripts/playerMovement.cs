@@ -35,6 +35,22 @@ public class playerMovement : MonoBehaviour
     public int maxJumps = 2;
     private int jumpCount = 0;
     public bool onGround = true;
+
+    //glide vars
+    public float fallMultiplier = 7f;         
+    public float glideForce = 40f;           
+    public float glideCooldown = 0.5f;
+    public float glideDuration = 0.3f;
+
+    private bool canGlide = true;
+    private bool isGliding = false;
+    private float glideTimer = 0f; 
+
+    private bool dashActive = false;
+    private float dashTimer = 0f;
+    public float dashDuration = 0.1f; // very short dash, instant burst
+
+
     bool isStill;
     public Animator animator;
     bool isSteering = false;
@@ -64,7 +80,8 @@ public class playerMovement : MonoBehaviour
         averageM = (leftJoyStick + rightJoyStick) / 2f;
         moving = new Vector3(averageM.x,0,averageM.y);
         vel = moving.magnitude;
-
+        
+  
         if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
             //audioManager.PlaySFX(audioManager.rolling);
             Debug.Log("FORWARDS");
@@ -82,7 +99,18 @@ public class playerMovement : MonoBehaviour
             }
             //rb.MovePosition(rb.position + transform.TransformDirection(move_));
             Vector3 moveWorld = transform.TransformDirection(move_);
-            rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
+            if (!dashActive)
+            {
+                rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
+            }
+            else
+            {
+                dashTimer -= Time.deltaTime;
+                if (dashTimer <= 0f)
+                {
+                    dashActive = false;
+                }
+            }
 
             //RIGHT
             if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
@@ -152,7 +180,17 @@ public class playerMovement : MonoBehaviour
         }
 
 
+        if (!isGliding)
+        {
+           
             rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+        }
+
+        //fixing gravity for jump 
+        if (!onGround && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.deltaTime, ForceMode.VelocityChange);
+        }
 
         if (leftJoyStick.x < 0.2 && rightJoyStick.x < 0.2 && leftJoyStick.x > -0.2 && rightJoyStick.x > -0.2 && leftJoyStick.y < 0.2 && rightJoyStick.y < 0.2 && leftJoyStick.y > -0.2 && rightJoyStick.y > -0.2) // Must be a better way to do this - MP
         {
@@ -176,6 +214,37 @@ public class playerMovement : MonoBehaviour
             Debug.Log("AIR");
         }
     }
+
+    void FixedUpdate()
+    {
+        Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
+
+        if (isGliding)
+        {
+            //
+            glideTimer -= Time.fixedDeltaTime;
+            if (glideTimer <= 0f)
+            {
+                isGliding = false; // stop gliding
+            }
+            else
+            {
+                //apply glide movement forward and reduce fall speed
+                Vector3 glideVelocity = transform.forward * glideForce;
+                glideVelocity.y = rb.linearVelocity.y * 0.5f; //slow down fall
+                rb.linearVelocity = glideVelocity;
+                return; //skip normal movement while gliding
+            }
+        }
+
+        
+        rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
+
+        
+        if (!dashActive)
+            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+    }
+
 
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {
@@ -248,6 +317,25 @@ public class playerMovement : MonoBehaviour
         }
    
     }
+
+    //gliding stuffs
+    public void OnGlide(InputAction.CallbackContext context)
+    {
+        if (context.performed && !onGround && !isGliding)
+        {
+            isGliding = true;
+            glideTimer = glideDuration;
+
+            // Set forward velocity for the glide
+            Vector3 forwardGlide = transform.forward * glideForce;
+            rb.linearVelocity = new Vector3(forwardGlide.x, rb.linearVelocity.y, forwardGlide.z);
+
+            Debug.Log("Glide Triggered!");
+            animator.SetInteger("jumpInt", 7); // optional animation for gliding
+        }
+    }
+
+
     /* MOVE INT
      * 1 = jump ground 
      * 2 = jump air

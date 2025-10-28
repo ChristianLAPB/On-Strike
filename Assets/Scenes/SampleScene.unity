@@ -1561,14 +1561,15 @@ MonoBehaviour:
   jumpForce: 50
   maxJumps: 2
   onGround: 1
-  fallMultiplier: 7
-  glideForce: 40
+  fallMultiplier: 5
+  glideForce: 12
   glideCooldown: 0.5
   glideDuration: 0.3
+  dashDuration: 0.1
   animator: {fileID: 2023846273}
   inMotionSound: 0
   turningRight: 0
-  turningLeft: 0
+  turningLeft: 1
 --- !u!114 &1096300970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1655,7 +1656,19 @@ MonoBehaviour:
     m_ActionId: dca3539e-4988-4fea-af98-a524ccbc3a5c
     m_ActionName: 'movement/Jump[/SwitchProControllerHID/leftShoulder]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1096300969}
+        m_TargetAssemblyTypeName: playerMovement, Assembly-CSharp
+        m_MethodName: OnGlide
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 09820cd0-77a9-479b-a865-78c3c54ace38
     m_ActionName: 'movement/Glide[/SwitchProControllerHID/rightShoulder]'
   m_NeverAutoSwitchControlSchemes: 0

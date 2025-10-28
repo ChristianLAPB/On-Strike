@@ -1551,12 +1551,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 1096300971}
   moveSpeed: 12
-  rotationSpeed: 150
+  rotationSpeed: 200
   moveDir: {x: 0, y: 0, z: 0}
   player: {fileID: 1096300968}
   acceleration: 10
   maxSpeed: 20
-  turningSpeed: 90
+  turningSpeed: 160
   drag: 1
   jumpForce: 50
   maxJumps: 2

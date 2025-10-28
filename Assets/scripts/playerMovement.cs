@@ -83,18 +83,29 @@ public class playerMovement : MonoBehaviour
         vel = moving.magnitude;
 
         //new
-       // float turningIntensity = Mathf.Abs((leftJoyStick.x + rightJoyStick.x) / 2f);
-       // float turnSlowdown = Mathf.Lerp(1f, 0.4f, turningIntensity);
+        // float turningIntensity = Mathf.Abs((leftJoyStick.x + rightJoyStick.x) / 2f);
+        // float turnSlowdown = Mathf.Lerp(1f, 0.4f, turningIntensity);
+        float forwardAmount = Mathf.Abs(averageM.y);  
+        float turnAmount = Mathf.Abs(averageM.x);
 
+        float moveScale = Mathf.Clamp01(forwardAmount - (turnAmount * 0.1f));
+        moveScale = Mathf.Lerp(0.2f, 1f, moveScale);
+        // moveSpeed *= moveScale;
 
+        float turnScale = Mathf.Lerp(1f, 2.5f, turnAmount);
 
+        float scaledMoveSpeed = moveSpeed * moveScale;
 
         if (bothSticksActive &&  leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
             //audioManager.PlaySFX(audioManager.rolling);
           //  Debug.Log("FORWARDS");
             //player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel); Can't use transform as it screws with rigidbody - MP
-            move_ = moving.normalized * moveSpeed * vel;
-
+            move_ = moving.normalized * scaledMoveSpeed * vel;
+            // if turning horizontally without forward input, reduce forward movement heavily
+            if (Mathf.Abs(averageM.x) > 0.4f && Mathf.Abs(averageM.y) < 0.3f)
+            {
+                move_ *= 0.1f; // nearly in-place pivot (10% of normal movement)
+            }
             if (Physics.SphereCast(transform.position, 0.6f, move_.normalized, out hit, 1f))
             {
                 angle = Vector3.Angle(hit.normal, Vector3.up);
@@ -122,7 +133,7 @@ public class playerMovement : MonoBehaviour
             //RIGHT
             if (bothSticksActive &&  leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
             {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * 0.75f) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * turnScale) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
                 isSteering = true;
                 animator.SetInteger("moveInt", 3);
@@ -131,7 +142,7 @@ public class playerMovement : MonoBehaviour
             else if (bothSticksActive && leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
 
             {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * 0.75f) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * turnScale) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
                 animator.SetInteger("moveInt", 4);
                 isSteering = true;
@@ -161,7 +172,7 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
         //   Debug.Log("TURN LEFT");
-            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
+            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * turnScale * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 5);
             turningLeft = true;
@@ -175,7 +186,7 @@ public class playerMovement : MonoBehaviour
         if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && isSteering == false)
         {
             //Debug.Log("TURN RIGHT");
-            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
+            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * turnScale * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 6);
             turningRight = true;

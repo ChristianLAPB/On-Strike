@@ -38,7 +38,7 @@ public class playerMovement : MonoBehaviour
 
     //glide vars
     public float fallMultiplier = 7f;         
-    public float glideForce = 40f;           
+    public float glideForce = 20f;           
     public float glideCooldown = 0.5f;
     public float glideDuration = 0.3f;
 
@@ -65,7 +65,7 @@ public class playerMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("start");
+    //    Debug.Log("start");
 
         //Debug.Log("Active map: " + GetComponent<PlayerInput>().currentActionMap.name);
         animator.SetInteger("moveInt", 1);
@@ -76,15 +76,22 @@ public class playerMovement : MonoBehaviour
     {
         RaycastHit hit;
         float playerY = transform.localEulerAngles.y;
+        bool bothSticksActive = (leftJoyStick.magnitude > 0.1f && rightJoyStick.magnitude > 0.1f);
 
         averageM = (leftJoyStick + rightJoyStick) / 2f;
         moving = new Vector3(averageM.x,0,averageM.y);
         vel = moving.magnitude;
-        
-  
-        if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
+
+        //new
+       // float turningIntensity = Mathf.Abs((leftJoyStick.x + rightJoyStick.x) / 2f);
+       // float turnSlowdown = Mathf.Lerp(1f, 0.4f, turningIntensity);
+
+
+
+
+        if (bothSticksActive &&  leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
             //audioManager.PlaySFX(audioManager.rolling);
-            Debug.Log("FORWARDS");
+          //  Debug.Log("FORWARDS");
             //player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel); Can't use transform as it screws with rigidbody - MP
             move_ = moving.normalized * moveSpeed * vel;
 
@@ -113,18 +120,18 @@ public class playerMovement : MonoBehaviour
             }
 
             //RIGHT
-            if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
+            if (bothSticksActive &&  leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
             {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * 0.75f) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
                 isSteering = true;
                 animator.SetInteger("moveInt", 3);
             }
             //LEFT
-            else if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
+            else if (bothSticksActive && leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
 
             {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed/2) * Time.deltaTime * vel, 0);
+                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * 0.75f) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
                 animator.SetInteger("moveInt", 4);
                 isSteering = true;
@@ -140,9 +147,9 @@ public class playerMovement : MonoBehaviour
           
             isSteering = false;
         }
-        if (leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5 )
+        if (bothSticksActive && leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5 )
         {
-            Debug.Log("BACKWARDS");
+       //     Debug.Log("BACKWARDS");
             //player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
             //rb.MovePosition(rb.position - transform.forward * moveSpeed * vel * Time.deltaTime);
             rb.linearVelocity = new Vector3(-transform.forward.x * moveSpeed * vel, rb.linearVelocity.y, -transform.forward.z * moveSpeed * vel);
@@ -153,7 +160,7 @@ public class playerMovement : MonoBehaviour
         //TURN LEFT
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
-           Debug.Log("TURN LEFT");
+        //   Debug.Log("TURN LEFT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 5);
@@ -185,6 +192,7 @@ public class playerMovement : MonoBehaviour
            
             rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
         }
+        if (onGround) { isGliding = false; }
 
         //fixing gravity for jump 
         if (!onGround && rb.linearVelocity.y < 0)
@@ -219,22 +227,23 @@ public class playerMovement : MonoBehaviour
     {
         Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
 
-        if (isGliding)
+        if (isGliding && !onGround)
         {
             //
-            glideTimer -= Time.fixedDeltaTime;
-            if (glideTimer <= 0f)
-            {
-                isGliding = false; // stop gliding
-            }
-            else
-            {
+           // glideTimer -= Time.fixedDeltaTime;
+            //if (glideTimer <= 0f)
+            //{
+            //    isGliding = false; // stop gliding
+           // }
+           // else
+          //  {
                 //apply glide movement forward and reduce fall speed
                 Vector3 glideVelocity = transform.forward * glideForce;
                 glideVelocity.y = rb.linearVelocity.y * 0.5f; //slow down fall
                 rb.linearVelocity = glideVelocity;
-                return; //skip normal movement while gliding
-            }
+                Debug.Log("GLIDING");
+            return; //skip normal movement while gliding
+          //  }
         }
 
         
@@ -249,13 +258,13 @@ public class playerMovement : MonoBehaviour
     public void OnLeftJoyStick(InputAction.CallbackContext context)
     {
         leftJoyStick = context.ReadValue<Vector2>();
-        Debug.Log("LEFT");
+    //    Debug.Log("LEFT");
         //turningLeft = true;
     }
     public void OnRightJoyStick(InputAction.CallbackContext context)
     {
         rightJoyStick = context.ReadValue<Vector2>();
-        Debug.Log("RIGHT");
+      //  Debug.Log("RIGHT");
         //turningRight = true;
     }
 
@@ -273,7 +282,7 @@ public class playerMovement : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("jump blocked max jumps reached.");
+              //      Debug.Log("jump blocked max jumps reached.");
                 }
           
         }
@@ -303,7 +312,7 @@ public class playerMovement : MonoBehaviour
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
         jumpCount++;
         onGround = false;
-        Debug.Log("Jump executed. jumpCount = " + jumpCount);
+       // Debug.Log("Jump executed. jumpCount = " + jumpCount);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -324,14 +333,18 @@ public class playerMovement : MonoBehaviour
         if (context.performed && !onGround && !isGliding)
         {
             isGliding = true;
-            glideTimer = glideDuration;
+            //glideTimer = glideDuration;
 
             // Set forward velocity for the glide
-            Vector3 forwardGlide = transform.forward * glideForce;
-            rb.linearVelocity = new Vector3(forwardGlide.x, rb.linearVelocity.y, forwardGlide.z);
+           // Vector3 forwardGlide = transform.forward * glideForce;
+           // rb.linearVelocity = new Vector3(forwardGlide.x, rb.linearVelocity.y, forwardGlide.z);
 
             Debug.Log("Glide Triggered!");
             animator.SetInteger("jumpInt", 7); // optional animation for gliding
+        }
+        else if(context.performed && !onGround && isGliding)
+        {
+            isGliding = false;
         }
     }
 

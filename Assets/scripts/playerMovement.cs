@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using UnityEngine.Windows;
 using static UnityEngine.GraphicsBuffer;
+using System.IO.Ports;
+using System.Collections;
 
 public class playerMovement : MonoBehaviour
 {
@@ -50,6 +52,7 @@ public class playerMovement : MonoBehaviour
     private float dashTimer = 0f;
     public float dashDuration = 0.1f; // very short dash, instant burst
 
+    public GameObject honk;
 
     bool isStill;
     public Animator animator;
@@ -59,17 +62,55 @@ public class playerMovement : MonoBehaviour
     Vector3 move_;
 
 
+    SerialPort port = new SerialPort("COM3", 9600);
+
+
+
     public bool inMotionSound = false;
     public bool turningRight = false;
     public bool turningLeft = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-    //    Debug.Log("start");
+        port.ReadTimeout = 25;
+        try
+        {
+            port.Open();
+            System.Threading.Thread.Sleep(2000);
+            Debug.Log("Arduino connected!");
+        }
+        catch
+        {
+            Debug.LogError("Can't open serial port!");
+        }
+
+        //    Debug.Log("start");
 
         //Debug.Log("Active map: " + GetComponent<PlayerInput>().currentActionMap.name);
         animator.SetInteger("moveInt", 1);
     }
+
+    public void SendLCDMessage(string message, float duration = 3f)
+    {
+        if (port.IsOpen)
+        {
+            port.WriteLine(message); // send with newline
+            StartCoroutine(ClearMessageAfter(duration));
+        }
+    }
+        private IEnumerator ClearMessageAfter(float duration)
+        {
+        yield return new WaitForSeconds(duration);
+        if (port.IsOpen)
+            port.WriteLine(" "); // send blank line to clear (Arduino handles this)
+        }
+    void OnApplicationQuit()
+    {
+        if (port.IsOpen)
+            port.Close();
+    }
+
+    ///MOVE THIS STUFF ABOVE TO OWN FILE LATER
 
     // Update is called once per frame
     void Update()
@@ -232,6 +273,27 @@ public class playerMovement : MonoBehaviour
             
             Debug.Log("AIR");
         }
+
+        //To be moved
+
+        
+       
+        if (port.IsOpen)
+        {
+            try
+            {
+                string message = port.ReadLine();
+                if (message.Trim() == "HONK")
+                {
+                    honk.SetActive(true);
+                    SendLCDMessage("honkk!");
+                }
+            }
+            catch (System.TimeoutException)
+            {
+                // no data this frame, ignore
+            }
+        }
     }
 
     void FixedUpdate()
@@ -352,6 +414,7 @@ public class playerMovement : MonoBehaviour
 
             Debug.Log("Glide Triggered!");
             animator.SetInteger("jumpInt", 7); // optional animation for gliding
+            SendLCDMessage("Im FLYING!");
         }
         else if(context.performed && !onGround && isGliding)
         {

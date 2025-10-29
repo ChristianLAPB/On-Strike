@@ -20,6 +20,7 @@ public class honking : MonoBehaviour
         if (playerMSound.inMotionSound == true)
         {
             honk.SetActive(true);
+
             Debug.Log("Started Honk");
         }
         else

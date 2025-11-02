@@ -40,9 +40,11 @@ public class playerMovement : MonoBehaviour
 
     //glide vars
     public float fallMultiplier = 7f;         
-    public float glideForce = 20f;           
+    public float glideForce = 30f;           
     public float glideCooldown = 0.5f;
     public float glideDuration = 0.3f;
+
+    private bool isGlideButtonHeld = false;
 
     private bool canGlide = true;
     private bool isGliding = false;
@@ -244,7 +246,6 @@ public class playerMovement : MonoBehaviour
            
             rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
         }
-        if (onGround) { isGliding = false; }
 
         //fixing gravity for jump 
         if (!onGround && rb.linearVelocity.y < 0)
@@ -300,31 +301,36 @@ public class playerMovement : MonoBehaviour
     {
         Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
 
-        if (isGliding && !onGround)
+        if (isGlideButtonHeld && (!onGround || moving.magnitude > 0.1f))
         {
-            //
-           // glideTimer -= Time.fixedDeltaTime;
-            //if (glideTimer <= 0f)
-            //{
-            //    isGliding = false; // stop gliding
-           // }
-           // else
-          //  {
-                //apply glide movement forward and reduce fall speed
-                Vector3 glideVelocity = transform.forward * glideForce;
-                glideVelocity.y = rb.linearVelocity.y * 0.5f; //slow down fall
-                rb.linearVelocity = glideVelocity;
-                Debug.Log("GLIDING");
-            return; //skip normal movement while gliding
-          //  }
+            if (!isGliding)
+            {
+                Debug.Log("Glide started!");
+                isGliding = true;
+            }
+
+            Vector3 glideVelocity = transform.forward * glideForce;
+            glideVelocity.y = rb.linearVelocity.y;  // keep vertical speed
+            rb.linearVelocity = glideVelocity;
+
+            animator.SetInteger("jumpInt", 7);
+            return; // skip normal movement while gliding
+        }
+        else
+        {
+            isGliding = false; // stop glide if button not held or player stops moving
         }
 
-        
         rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
 
         
         if (!dashActive)
             rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+
+        if (!onGround && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime, ForceMode.VelocityChange);
+        }
     }
 
 
@@ -403,22 +409,19 @@ public class playerMovement : MonoBehaviour
     //gliding stuffs
     public void OnGlide(InputAction.CallbackContext context)
     {
-        if (context.performed && !onGround && !isGliding)
+        if (context.performed && !isGliding)
         {
-            isGliding = true;
-            //glideTimer = glideDuration;
-
-            // Set forward velocity for the glide
-           // Vector3 forwardGlide = transform.forward * glideForce;
-           // rb.linearVelocity = new Vector3(forwardGlide.x, rb.linearVelocity.y, forwardGlide.z);
-
-            Debug.Log("Glide Triggered!");
-            animator.SetInteger("jumpInt", 7); // optional animation for gliding
-            SendLCDMessage("Im FLYING!");
+            // Start glide
+            isGlideButtonHeld = true;
+            Debug.Log("Glide started!");
+            SendLCDMessage("I'm FLYING!");
         }
-        else if(context.performed && !onGround && isGliding)
+        else if (context.canceled)
         {
+            // Stop glide immediately when releasing trigger
+            isGlideButtonHeld = false;
             isGliding = false;
+            Debug.Log("Glide ended!");
         }
     }
 

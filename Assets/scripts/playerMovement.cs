@@ -309,16 +309,18 @@ public class playerMovement : MonoBehaviour
                 isGliding = true;
             }
 
-            Vector3 glideVelocity = transform.forward * glideForce;
-            glideVelocity.y = rb.linearVelocity.y;  // keep vertical speed
-            rb.linearVelocity = glideVelocity;
+            //blend forward direction with current velocity for smoother turning
+            Vector3 glideDir = transform.forward; // always go in facing direction
+            float currentY = rb.linearVelocity.y;       // keep vertical velocity
+            Vector3 glideVelocity = glideDir * glideForce;
+            glideVelocity.y = currentY;
 
-            animator.SetInteger("jumpInt", 7);
+            rb.linearVelocity = glideVelocity; // apply glide velocity
             return; // skip normal movement while gliding
         }
         else
         {
-            isGliding = false; // stop glide if button not held or player stops moving
+            isGliding = false; //stop glide if button not held or player stops moving
         }
 
         rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
@@ -411,14 +413,14 @@ public class playerMovement : MonoBehaviour
     {
         if (context.performed && !isGliding)
         {
-            // Start glide
+            //start glide
             isGlideButtonHeld = true;
             Debug.Log("Glide started!");
             SendLCDMessage("I'm FLYING!");
         }
         else if (context.canceled)
         {
-            // Stop glide immediately when releasing trigger
+            //stop glide immediately when releasing trigger
             isGlideButtonHeld = false;
             isGliding = false;
             Debug.Log("Glide ended!");

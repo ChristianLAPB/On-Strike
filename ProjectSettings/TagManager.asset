@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Ground
   - Audio
+  - npc
+  - package
   layers:
   - Default
   - TransparentFX

@@ -7,6 +7,7 @@ using UnityEngine.Windows;
 using static UnityEngine.GraphicsBuffer;
 using System.IO.Ports;
 using System.Collections;
+using System.Collections.Generic;
 
 public class playerMovement : MonoBehaviour
 {
@@ -63,6 +64,22 @@ public class playerMovement : MonoBehaviour
     float angle;
     Vector3 move_;
 
+    private PlayerControl playerControl;
+
+    private void Awake()
+    {
+        playerControl = new PlayerControl();
+    }
+    private void OnEnable()
+    {
+        playerControl.movement.Interact.performed += OnInteraction;
+        playerControl.Enable();
+    }
+    private void OnDisable()
+    {
+        playerControl.movement.Interact.performed -= OnInteraction;
+        playerControl.Disable();
+    }
 
     SerialPort port = new SerialPort("COM3", 9600);
 
@@ -117,18 +134,46 @@ public class playerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+       
+
+        //To be moved
+
+        
+       
+        if (port.IsOpen)
+        {
+            try
+            {
+                string message = port.ReadLine();
+                if (message.Trim() == "HONK")
+                {
+                    honk.SetActive(true);
+                    SendLCDMessage("honkk!");
+                }
+            }
+            catch (System.TimeoutException)
+            {
+                // no data this frame, ignore
+            }
+        }
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
+
         RaycastHit hit;
         float playerY = transform.localEulerAngles.y;
         bool bothSticksActive = (leftJoyStick.magnitude > 0.1f && rightJoyStick.magnitude > 0.1f);
 
         averageM = (leftJoyStick + rightJoyStick) / 2f;
-        moving = new Vector3(averageM.x,0,averageM.y);
+        moving = new Vector3(averageM.x, 0, averageM.y);
         vel = moving.magnitude;
 
         //new
         // float turningIntensity = Mathf.Abs((leftJoyStick.x + rightJoyStick.x) / 2f);
         // float turnSlowdown = Mathf.Lerp(1f, 0.4f, turningIntensity);
-        float forwardAmount = Mathf.Abs(averageM.y);  
+        float forwardAmount = Mathf.Abs(averageM.y);
         float turnAmount = Mathf.Abs(averageM.x);
 
         float moveScale = Mathf.Clamp01(forwardAmount - (turnAmount * 0.1f));
@@ -139,9 +184,10 @@ public class playerMovement : MonoBehaviour
 
         float scaledMoveSpeed = moveSpeed * moveScale;
 
-        if (bothSticksActive &&  leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1) {
+        if (bothSticksActive && leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
+        {
             //audioManager.PlaySFX(audioManager.rolling);
-          //  Debug.Log("FORWARDS");
+            //  Debug.Log("FORWARDS");
             //player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel); Can't use transform as it screws with rigidbody - MP
             move_ = moving.normalized * scaledMoveSpeed * vel;
             // if turning horizontally without forward input, reduce forward movement heavily
@@ -152,14 +198,14 @@ public class playerMovement : MonoBehaviour
             if (Physics.SphereCast(transform.position, 0.6f, move_.normalized, out hit, 1f))
             {
                 angle = Vector3.Angle(hit.normal, Vector3.up);
-                if(angle > 90f && onGround)
+                if (angle > 90f && onGround)
                 {
                     move_ = Vector3.ProjectOnPlane(move_, hit.normal);
                 }
-                   
+
             }
             //rb.MovePosition(rb.position + transform.TransformDirection(move_));
-            Vector3 moveWorld = transform.TransformDirection(move_);
+            moveWorld = transform.TransformDirection(move_);
             if (!dashActive)
             {
                 rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
@@ -174,7 +220,7 @@ public class playerMovement : MonoBehaviour
             }
 
             //RIGHT
-            if (bothSticksActive &&  leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
+            if (bothSticksActive && leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
             {
                 Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * turnScale) * Time.deltaTime * vel, 0);
                 player.transform.Rotate(rotation);
@@ -198,12 +244,12 @@ public class playerMovement : MonoBehaviour
         }
         else
         {
-          
+
             isSteering = false;
         }
-        if (bothSticksActive && leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5 )
+        if (bothSticksActive && leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
         {
-       //     Debug.Log("BACKWARDS");
+            //     Debug.Log("BACKWARDS");
             //player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
             //rb.MovePosition(rb.position - transform.forward * moveSpeed * vel * Time.deltaTime);
             rb.linearVelocity = new Vector3(-transform.forward.x * moveSpeed * vel, rb.linearVelocity.y, -transform.forward.z * moveSpeed * vel);
@@ -214,7 +260,7 @@ public class playerMovement : MonoBehaviour
         //TURN LEFT
         if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
         {
-        //   Debug.Log("TURN LEFT");
+            //   Debug.Log("TURN LEFT");
             Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * turnScale * Time.deltaTime * vel, 0);
             player.transform.Rotate(rotation);
             animator.SetInteger("moveInt", 5);
@@ -243,7 +289,7 @@ public class playerMovement : MonoBehaviour
 
         if (!isGliding)
         {
-           
+
             rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
         }
 
@@ -267,39 +313,15 @@ public class playerMovement : MonoBehaviour
         }
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Armature|inAir") && onGround == false)
         {
-            if(animator.GetInteger("jumpInt") != 1)
+            if (animator.GetInteger("jumpInt") != 1)
             {
                 animator.SetInteger("jumpInt", 3);
             }
-            
+
             Debug.Log("AIR");
         }
 
-        //To be moved
 
-        
-       
-        if (port.IsOpen)
-        {
-            try
-            {
-                string message = port.ReadLine();
-                if (message.Trim() == "HONK")
-                {
-                    honk.SetActive(true);
-                    SendLCDMessage("honkk!");
-                }
-            }
-            catch (System.TimeoutException)
-            {
-                // no data this frame, ignore
-            }
-        }
-    }
-
-    void FixedUpdate()
-    {
-        Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
 
         if (isGlideButtonHeld && (!onGround || moving.magnitude > 0.1f))
         {
@@ -368,6 +390,7 @@ public class playerMovement : MonoBehaviour
           
         }
     }
+    
 
     void Jump()
     {
@@ -426,6 +449,75 @@ public class playerMovement : MonoBehaviour
             Debug.Log("Glide ended!");
         }
     }
+    private npcSystem nearbyNPC;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent<npcSystem>(out var npc))
+        {
+            nearbyNPC = npc;
+        }
+        if (other.TryGetComponent(out package pkg))
+            packageN = pkg;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.TryGetComponent<npcSystem>(out var npc) && npc == nearbyNPC)
+        {
+            nearbyNPC = null;
+        }
+        if (other.TryGetComponent(out package pkg) && pkg == packageN)
+            packageN = null;
+    }
+
+    private package packageN;
+    private packageData packageData;
+
+
+    public void OnInteraction(InputAction.CallbackContext context)
+    {
+        if (nearbyNPC != null && nearbyNPC.IsPlayerInRange())
+        {
+            nearbyNPC.Interact();
+        }
+
+        if (packageData != null && nearbyNPC != null && nearbyNPC.IsPlayerInRange())
+        {
+            DeliverPackage();
+            return;
+        }
+
+        // If player is near a package → pick up
+        if (packageN != null && packageData == null)
+        {
+            Debug.Log("PICKUP1");
+            PickUpPackage(packageN);
+            return;
+        }
+
+
+    }
+    private void PickUpPackage(package pkg)
+    {
+        packageData = pkg.data;
+        Destroy(pkg.gameObject); // Remove from scene
+        packageN = null;
+        Debug.Log($"Picked up package: {packageData.packageName}");
+        Debug.Log("PICKUP");
+    }
+
+    private void DeliverPackage()
+    {
+        Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
+        // TODO: Add NPC reward, dialogue, animation, etc.
+        packageData = null; // Clear inventory
+    }
+
+
+
+
+
 
 
     /* MOVE INT

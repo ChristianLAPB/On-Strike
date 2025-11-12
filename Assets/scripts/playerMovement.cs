@@ -53,7 +53,7 @@ public class playerMovement : MonoBehaviour
 
     private bool dashActive = false;
     private float dashTimer = 0f;
-    public float dashDuration = 0.1f; // very short dash, instant burst
+    public float dashDuration = 0.1f; // very short dash
 
     public GameObject honk;
 
@@ -63,6 +63,8 @@ public class playerMovement : MonoBehaviour
     //public InputActionReference move;
     float angle;
     Vector3 move_;
+
+    public bool freezeMoves = false;
 
     private PlayerControl playerControl;
 
@@ -88,7 +90,7 @@ public class playerMovement : MonoBehaviour
     public bool inMotionSound = false;
     public bool turningRight = false;
     public bool turningLeft = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+  
     void Start()
     {
         port.ReadTimeout = 25;
@@ -113,7 +115,7 @@ public class playerMovement : MonoBehaviour
     {
         if (port.IsOpen)
         {
-            port.WriteLine(message); // send with newline
+            port.WriteLine(message); 
             StartCoroutine(ClearMessageAfter(duration));
         }
     }
@@ -121,7 +123,7 @@ public class playerMovement : MonoBehaviour
         {
         yield return new WaitForSeconds(duration);
         if (port.IsOpen)
-            port.WriteLine(" "); // send blank line to clear (Arduino handles this)
+            port.WriteLine(" ");
         }
     void OnApplicationQuit()
     {
@@ -129,14 +131,14 @@ public class playerMovement : MonoBehaviour
             port.Close();
     }
 
-    ///MOVE THIS STUFF ABOVE TO OWN FILE LATER
+   
 
     // Update is called once per frame
     void Update()
     {
        
 
-        //To be moved
+       //Movement stuff all moved to fixed updated to keep everything standardized 
 
         
        
@@ -153,13 +155,20 @@ public class playerMovement : MonoBehaviour
             }
             catch (System.TimeoutException)
             {
-                // no data this frame, ignore
+                //
             }
         }
     }
 
     void FixedUpdate()
     {
+
+        if(freezeMoves)//disables movement for things like talking to npcs 
+        {
+            rb.linearVelocity = Vector3.zero;
+
+        }
+
         Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
 
         RaycastHit hit;
@@ -193,7 +202,7 @@ public class playerMovement : MonoBehaviour
             // if turning horizontally without forward input, reduce forward movement heavily
             if (Mathf.Abs(averageM.x) > 0.4f && Mathf.Abs(averageM.y) < 0.3f)
             {
-                move_ *= 0.1f; // nearly in-place pivot (10% of normal movement)
+                move_ *= 0.1f; 
             }
             if (Physics.SphereCast(transform.position, 0.6f, move_.normalized, out hit, 1f))
             {
@@ -331,7 +340,7 @@ public class playerMovement : MonoBehaviour
                 isGliding = true;
             }
 
-            //blend forward direction with current velocity for smoother turning
+            //this mixes forward direction with current velocity for smoother turning
             Vector3 glideDir = transform.forward; // always go in facing direction
             float currentY = rb.linearVelocity.y;       // keep vertical velocity
             Vector3 glideVelocity = glideDir * glideForce;
@@ -488,7 +497,7 @@ public class playerMovement : MonoBehaviour
             return;
         }
 
-        // If player is near a package → pick up
+        
         if (packageN != null && packageData == null)
         {
             Debug.Log("PICKUP1");
@@ -501,7 +510,7 @@ public class playerMovement : MonoBehaviour
     private void PickUpPackage(package pkg)
     {
         packageData = pkg.data;
-        Destroy(pkg.gameObject); // Remove from scene
+        Destroy(pkg.gameObject); 
         packageN = null;
         Debug.Log($"Picked up package: {packageData.packageName}");
         Debug.Log("PICKUP");
@@ -510,8 +519,13 @@ public class playerMovement : MonoBehaviour
     private void DeliverPackage()
     {
         Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
-        // TODO: Add NPC reward, dialogue, animation, etc.
-        packageData = null; // Clear inventory
+        if (nearbyNPC != null)
+        {
+            nearbyNPC.ReceivePackage(); 
+            nearbyNPC.TriggerDialogue(); 
+        }
+
+        packageData = null; //wipes inventory - will change after tutorial so he can have a carrying capacity
     }
 
 

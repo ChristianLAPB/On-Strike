@@ -470,7 +470,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/leftStick"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";ps4 controller;switchpro;Keyboard"",
+                    ""groups"": "";ps4 controller;switchpro;Keyboard;xbox"",
                     ""action"": ""LeftJoyStick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -481,7 +481,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightStick"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";ps4 controller;Keyboard;switchpro"",
+                    ""groups"": "";ps4 controller;Keyboard;switchpro;xbox"",
                     ""action"": ""RightJoyStick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -492,7 +492,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/leftShoulder"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";switchpro;ps4 controller;Keyboard"",
+                    ""groups"": "";switchpro;ps4 controller;Keyboard;xbox"",
                     ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -503,7 +503,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/rightShoulder"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;ps4 controller;switchpro"",
+                    ""groups"": "";Keyboard;ps4 controller;switchpro;xbox"",
                     ""action"": ""Glide"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -514,7 +514,7 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""path"": ""<Gamepad>/buttonSouth"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": "";Keyboard;ps4 controller;switchpro"",
+                    ""groups"": "";Keyboard;ps4 controller;switchpro;xbox"",
                     ""action"": ""Interact"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
@@ -607,6 +607,17 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
             ""devices"": [
                 {
                     ""devicePath"": ""<SwitchProControllerHID>"",
+                    ""isOptional"": false,
+                    ""isOR"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""xbox"",
+            ""bindingGroup"": ""xbox"",
+            ""devices"": [
+                {
+                    ""devicePath"": ""<XInputController>"",
                     ""isOptional"": false,
                     ""isOR"": false
                 }
@@ -1174,6 +1185,19 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         {
             if (m_switchproSchemeIndex == -1) m_switchproSchemeIndex = asset.FindControlSchemeIndex("switchpro");
             return asset.controlSchemes[m_switchproSchemeIndex];
+        }
+    }
+    private int m_xboxSchemeIndex = -1;
+    /// <summary>
+    /// Provides access to the input control scheme.
+    /// </summary>
+    /// <seealso cref="UnityEngine.InputSystem.InputControlScheme" />
+    public InputControlScheme xboxScheme
+    {
+        get
+        {
+            if (m_xboxSchemeIndex == -1) m_xboxSchemeIndex = asset.FindControlSchemeIndex("xbox");
+            return asset.controlSchemes[m_xboxSchemeIndex];
         }
     }
     /// <summary>

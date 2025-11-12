@@ -46,7 +46,7 @@ public class GameTimer : MonoBehaviour
 
     void GameOver()
     {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene(1);
     }
 
 

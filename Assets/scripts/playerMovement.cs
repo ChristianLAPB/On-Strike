@@ -1,19 +1,21 @@
 ﻿//using Input = UnityEngine.Input;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO.Ports;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using UnityEngine.Windows;
 using static UnityEngine.GraphicsBuffer;
-using System.IO.Ports;
-using System.Collections;
-using System.Collections.Generic;
 
 public class playerMovement : MonoBehaviour
 {
 
     public Rigidbody rb;
-    public float moveSpeed;  
+    public float moveSpeed;
     public float rotationSpeed = 200f;
     public Vector3 moveDir;
 
@@ -27,11 +29,15 @@ public class playerMovement : MonoBehaviour
     Vector2 averageM;
     Vector3 moving;
     float vel;
-
+    public float turningSpeedSolo = 5f;
+    public float turnAcceleration = 45f;
     public float acceleration = 10f;
+    public float deceleration = 5f;
     public float maxSpeed = 20f;
-    public float turningSpeed = 90f;
+    public float turningSpeed = 70f;
     public float drag = 1f;
+
+    public float stopTurnSpeed = 10f;
 
     //jump vars
     public float jumpForce = 7f;
@@ -40,8 +46,8 @@ public class playerMovement : MonoBehaviour
     public bool onGround = true;
 
     //glide vars
-    public float fallMultiplier = 7f;         
-    public float glideForce = 30f;           
+    public float fallMultiplier = 2f;
+    public float glideForce = 30f;
     public float glideCooldown = 0.5f;
     public float glideDuration = 0.3f;
 
@@ -49,7 +55,7 @@ public class playerMovement : MonoBehaviour
 
     private bool canGlide = true;
     private bool isGliding = false;
-    private float glideTimer = 0f; 
+    private float glideTimer = 0f;
 
     private bool dashActive = false;
     private float dashTimer = 0f;
@@ -90,7 +96,7 @@ public class playerMovement : MonoBehaviour
     public bool inMotionSound = false;
     public bool turningRight = false;
     public bool turningLeft = false;
-  
+
     void Start()
     {
         port.ReadTimeout = 25;
@@ -115,33 +121,33 @@ public class playerMovement : MonoBehaviour
     {
         if (port.IsOpen)
         {
-            port.WriteLine(message); 
+            port.WriteLine(message);
             StartCoroutine(ClearMessageAfter(duration));
         }
     }
-        private IEnumerator ClearMessageAfter(float duration)
-        {
+    private IEnumerator ClearMessageAfter(float duration)
+    {
         yield return new WaitForSeconds(duration);
         if (port.IsOpen)
             port.WriteLine(" ");
-        }
+    }
     void OnApplicationQuit()
     {
         if (port.IsOpen)
             port.Close();
     }
 
-   
+
 
     // Update is called once per frame
     void Update()
     {
-       
 
-       //Movement stuff all moved to fixed updated to keep everything standardized 
 
-        
-       
+        //Movement stuff all moved to fixed updated to keep everything standardized 
+
+
+
         if (port.IsOpen)
         {
             try
@@ -160,39 +166,286 @@ public class playerMovement : MonoBehaviour
         }
     }
 
+    public void OnLeftJoyStick(InputAction.CallbackContext context)
+    {
+        leftJoyStick = context.ReadValue<Vector2>();
+        //    Debug.Log("LEFT");
+        //turningLeft = true;
+    }
+    public void OnRightJoyStick(InputAction.CallbackContext context)
+    {
+        rightJoyStick = context.ReadValue<Vector2>();
+        //  Debug.Log("RIGHT");
+        //turningRight = true;
+    }
+    bool isGrounded;
+    public LayerMask groundMask;
+    public LayerMask wallMask;
+    void checkOnGround()
+    {
+        isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.1f , groundMask);
+    }
+
+
+    private float LSMagnitude;
+    private float RSMagnitude;
+    private float normalizedMagnitude;
+    private float LSAngle;
+    private float RSAngle;
+    private float speed;
+    private float wallCooldown = 0f;
+    private const float wallStickTime = 0.15f; // seconds to keep sliding
+
+
     void FixedUpdate()
     {
+        // The strength of the joystick movement
+        LSMagnitude = leftJoyStick.magnitude;
+        RSMagnitude = rightJoyStick.magnitude;
 
-        if(freezeMoves)//disables movement for things like talking to npcs 
+
+
+        //Get the angle for movement option limits
+        LSAngle = Mathf.Atan2(leftJoyStick.x, leftJoyStick.y) * Mathf.Rad2Deg;
+        RSAngle = Mathf.Atan2(rightJoyStick.x, rightJoyStick.y) * Mathf.Rad2Deg;
+
+        normalizedMagnitude = (LSMagnitude + RSMagnitude) / 2f;
+
+        if (LSAngle < 0) LSAngle += 360f;
+        if (RSAngle < 0) RSAngle += 360f;
+
+        Vector2 angleNorm = (leftJoyStick + rightJoyStick) / 2f;
+        if (angleNorm.magnitude > 1f)
+            angleNorm.Normalize();
+
+        
+
+        bool bothSticksActive = (LSMagnitude > 0.1f && RSMagnitude > 0.1f);
+        bool LStickActive = (LSMagnitude > 0.1f && RSMagnitude < 0.1f);
+        bool RStickActive = (LSMagnitude < 0.1f && RSMagnitude > 0.1f);
+
+        float angleRad_L = LSAngle * Mathf.Deg2Rad;
+        float angleRad_R = RSAngle * Mathf.Deg2Rad;
+
+        float forwardAmount_L = Mathf.Cos(angleRad_L); // 1 = forward, 0 = sideways, -1 = backwards
+        float forwardAmount_R = Mathf.Cos(angleRad_R);
+        float turnAmount_L = Mathf.Sin(angleRad_L);  // 1 = right, -1 = left
+        float turnAmount_R = Mathf.Sin(angleRad_R);
+        float turnAmountNorm = (turnAmount_L + turnAmount_R) / 2f; ;
+        float forwardAmountNorm = (forwardAmount_L + forwardAmount_R) / 2f;
+
+
+     
+
+
+    Vector3 localMove = new Vector3(angleNorm.x, 0f, angleNorm.y);
+        // Vector3 MoveDirection = transform.TransformDirection(localMove);
+
+        Vector3 moveInput_L = new Vector3(leftJoyStick.x, 0f, leftJoyStick.y).normalized;
+        Vector3 moveInput_R = new Vector3(rightJoyStick.x, 0f, rightJoyStick.y).normalized;
+        Vector3 moveInput_N = new Vector3(angleNorm.x, 0f, angleNorm.y).normalized;
+
+
+        float angle_N = Mathf.Atan2(angleNorm.x, angleNorm.y) * Mathf.Rad2Deg;
+        Vector3 MoveDirection = Quaternion.Euler(0, angle_N, 0) * Vector3.forward;
+
+        bool hitWallThisFrame = false;
+        bool isAgainstWall = false;
+        Debug.Log("On Ground" + onGround);
+
+        checkOnGround();
+        Vector3 inputWorld = transform.rotation * moveInput_N;
+
+        if (bothSticksActive)
         {
-            rb.linearVelocity = Vector3.zero;
+            if ((((LSAngle < 315 && LSAngle > 225) && (RSAngle > 45 && RSAngle < 135)) || ((LSAngle < 135 && LSAngle > 45) && (RSAngle > 225 && RSAngle < 315))) && isGrounded) //Stop movement  <-- --> || --> <--
+            {
+                rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
+                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
+            }
+            else if ((LSAngle < 135 || LSAngle > 225) && (RSAngle < 135 || RSAngle > 225))
+            {
+
+                bool slidingMode = wallCooldown > 0f;
+
+                //float targetSpeed = maxSpeed * normalizedMagnitude * Mathf.Max(0f, forwardAmountNorm);
+                //Vector3 targetVel = transform.rotation * moveInput_N.normalized * maxSpeed * normalizedMagnitude;
+                Vector3 targetVel = transform.rotation * moveInput_N * moveSpeed; //change movespeed to targetSpeed so it moves in place
+                Vector3 targetVel2 = targetVel;
+
+                //rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVel, acceleration * Time.fixedDeltaTime);
+
+
+
+
+                if (Physics.Raycast(transform.position, targetVel2.normalized, out RaycastHit hit, 1.2f))
+                {
+                    if (hit.collider.CompareTag("Wall"))
+                    {
+                        hitWallThisFrame = true;
+                        Debug.Log("collide");
+                        targetVel2 = Vector3.ProjectOnPlane(targetVel, hit.normal);
+                    }
+                }
+
+                if (hitWallThisFrame)
+                    wallCooldown = wallStickTime; // refresh stickiness
+                else
+                    wallCooldown -= Time.fixedDeltaTime;
+
+                float damping = slidingMode ? 0.2f : acceleration * Time.fixedDeltaTime;
+                Vector3 horizontalVel = Vector3.Lerp(
+                    new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z),
+                    targetVel,
+                    damping
+                );
+                rb.linearVelocity = new Vector3(horizontalVel.x, rb.linearVelocity.y, horizontalVel.z);
+
+
+
+
+                //TURNING
+                if (!slidingMode)
+                {
+                    float turnStrength = turnAmountNorm * normalizedMagnitude * Mathf.Deg2Rad;
+                    Vector3 turnAmount = new Vector3(0f, turnStrength * turningSpeed, 0f);
+                    rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, turnAcceleration * Time.fixedDeltaTime);
+                }
+                else
+                {
+                    // rotate along sliding velocity to avoid snapping
+                    Vector3 flatVel = new Vector3(rb.angularVelocity.x, 0f, rb.angularVelocity.z);
+                    if (flatVel.sqrMagnitude > 0.01f)
+                    {
+                        Quaternion targetRot = Quaternion.LookRotation(flatVel);
+                        rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, targetRot, 180f * Time.fixedDeltaTime));
+                    }
+
+                    // stop unwanted angular velocity
+                    rb.angularVelocity = Vector3.zero;
+                }
+
+
+                //rb.angularVelocity = new Vector3(0f, turnStrength * turningSpeed, 0f);
+            }
+
+            //Backwards
+            if ((LSAngle < 225 && LSAngle > 135) && (RSAngle < 225 && RSAngle > 135))
+            {
+                speed = moveSpeed * normalizedMagnitude;
+                //transform.position += transform.forward * speed * Time.deltaTime;
+                Vector3 targetVel = -transform.forward * speed;
+                // Debug.Log("BACKWARDS");
+                //  rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVel, acceleration * Time.fixedDeltaTime);
+                rb.linearVelocity = targetVel;
+
+            }
+
+
+
+        }
+        else if (LStickActive)
+        {
+            if (LSAngle > 315 || LSAngle < 45)
+            {
+                float turnStrength = 0;// = turnAmount_L * LSMagnitude * Mathf.Deg2Rad;
+
+                if (leftJoyStick.y > 0.1f)
+                {
+                    turnStrength = -1f;
+                }
+
+                Vector3 targetVel = transform.rotation * moveInput_N;
+
+
+                Vector3 turnAmount = new Vector3(0f, turnStrength * turningSpeedSolo, 0f);
+                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, 1f * Time.fixedDeltaTime);
+
+            }
+            else if (LSAngle > 225 && LSAngle < 315)
+            {
+                Vector3 moveDir = -transform.right;// * leftJoyStick.x;
+                Vector3 targetVel = moveDir * moveSpeed;
+                rb.linearVelocity = Vector3.Lerp(rb.linearVelocity,new Vector3(targetVel.x, rb.linearVelocity.y, targetVel.z),acceleration * Time.fixedDeltaTime);
+                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, stopTurnSpeed * Time.fixedDeltaTime);
+            }
+        }
+        else if (RStickActive)
+        {
+            if (RSAngle > 315 || RSAngle < 45)
+            {
+                float turnStrength = 0;// = turnAmount_L * LSMagnitude * Mathf.Deg2Rad;
+
+                if (rightJoyStick.y > 0.1f)
+                {
+                    turnStrength = 1f;
+                }
+
+                Vector3 targetVel = transform.rotation * moveInput_N;
+
+
+                Vector3 turnAmount = new Vector3(0f, turnStrength * turningSpeedSolo, 0f);
+                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, 1f * Time.fixedDeltaTime);
+
+            }
+            else if (LSAngle > 45 && LSAngle < 135)
+            {
+                Vector3 moveDir = transform.right;// * leftJoyStick.x;
+                Vector3 targetVel = moveDir * moveSpeed;
+                rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, new Vector3(targetVel.x, rb.linearVelocity.y, targetVel.z), acceleration * Time.fixedDeltaTime);
+                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, stopTurnSpeed * Time.fixedDeltaTime);
+            }
+        }
+        else
+            MoveDirection = Vector3.zero;
+
+
+        if (normalizedMagnitude < 0.1f)
+        {
+            rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, deceleration * Time.fixedDeltaTime);
+            rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, stopTurnSpeed * Time.fixedDeltaTime);
+
 
         }
 
-        Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
+        if ((!isGrounded || !onGround ) && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime, ForceMode.VelocityChange);
+        }
 
-        RaycastHit hit;
-        float playerY = transform.localEulerAngles.y;
-        bool bothSticksActive = (leftJoyStick.magnitude > 0.1f && rightJoyStick.magnitude > 0.1f);
+        //side angles
+        // Vector3 target = transform.right * (intensity * sideSpeed);
+        //rb.velocity = Vector3.Lerp(rb.velocity, target, acceleration * Time.deltaTime);
 
-        averageM = (leftJoyStick + rightJoyStick) / 2f;
-        moving = new Vector3(averageM.x, 0, averageM.y);
-        vel = moving.magnitude;
 
-        //new
-        // float turningIntensity = Mathf.Abs((leftJoyStick.x + rightJoyStick.x) / 2f);
-        // float turnSlowdown = Mathf.Lerp(1f, 0.4f, turningIntensity);
-        float forwardAmount = Mathf.Abs(averageM.y);
-        float turnAmount = Mathf.Abs(averageM.x);
+        if (freezeMoves)//disables movement for things like talking to npcs 
+        {
+           // rb.linearVelocity = Vector3.zero;
 
-        float moveScale = Mathf.Clamp01(forwardAmount - (turnAmount * 0.1f));
-        moveScale = Mathf.Lerp(0.2f, 1f, moveScale);
-        // moveSpeed *= moveScale;
+        }
 
-        float turnScale = Mathf.Lerp(1f, 2.5f, turnAmount);
+        //Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
 
-        float scaledMoveSpeed = moveSpeed * moveScale;
+        //RaycastHit hit;
+        //float playerY = transform.localEulerAngles.y;
+       // bool bothSticksActive = (leftJoyStick.magnitude > 0.1f && rightJoyStick.magnitude > 0.1f);
 
+        //averageM = (leftJoyStick + rightJoyStick) / 2f;
+       // moving = new Vector3(averageM.x, 0, averageM.y);
+        //vel = moving.magnitude;
+
+        
+        //float forwardAmount = Mathf.Abs(averageM.y);
+        //float turnAmount = Mathf.Abs(averageM.x);
+
+        //float moveScale = Mathf.Clamp01(forwardAmount - (turnAmount * 0.1f));
+        //moveScale = Mathf.Lerp(0.2f, 1f, moveScale);
+      
+        //float turnScale = Mathf.Lerp(1f, 2.5f, turnAmount);
+
+        //float scaledMoveSpeed = moveSpeed * moveScale;
+
+        /*
         if (bothSticksActive && leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {
             //audioManager.PlaySFX(audioManager.rolling);
@@ -296,14 +549,26 @@ public class playerMovement : MonoBehaviour
         }
 
 
+        rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
+
+
+        if (!dashActive)
+            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+
+        if (!onGround && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime, ForceMode.VelocityChange);
+        }
+        */
+
         if (!isGliding)
         {
 
-            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
+         //   rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
         }
 
         //fixing gravity for jump 
-        if (!onGround && rb.linearVelocity.y < 0)
+        if ((!isGrounded || !onGround) && rb.linearVelocity.y < 0)
         {
             rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.deltaTime, ForceMode.VelocityChange);
         }
@@ -354,31 +619,11 @@ public class playerMovement : MonoBehaviour
             isGliding = false; //stop glide if button not held or player stops moving
         }
 
-        rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
-
         
-        if (!dashActive)
-            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
-
-        if (!onGround && rb.linearVelocity.y < 0)
-        {
-            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime, ForceMode.VelocityChange);
-        }
     }
 
 
-    public void OnLeftJoyStick(InputAction.CallbackContext context)
-    {
-        leftJoyStick = context.ReadValue<Vector2>();
-    //    Debug.Log("LEFT");
-        //turningLeft = true;
-    }
-    public void OnRightJoyStick(InputAction.CallbackContext context)
-    {
-        rightJoyStick = context.ReadValue<Vector2>();
-      //  Debug.Log("RIGHT");
-        //turningRight = true;
-    }
+   
 
     //jump stuff
     public void OnJump(InputAction.CallbackContext context)

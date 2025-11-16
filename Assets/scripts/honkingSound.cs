@@ -21,12 +21,12 @@ public class honking : MonoBehaviour
         {
             honk.SetActive(true);
 
-            Debug.Log("Started Honk");
+           // Debug.Log("Started Honk");
         }
         else
         {
             honk.SetActive(false);
-            Debug.Log("Stopped Honk");
+           // Debug.Log("Stopped Honk");
         }
 
         /*if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)

@@ -1,4 +1,5 @@
 ﻿//using Input = UnityEngine.Input;
+using NUnit.Framework.Interfaces;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -62,6 +63,16 @@ public class playerMovement : MonoBehaviour
     public float dashDuration = 0.1f; // very short dash
 
     public GameObject honk;
+
+
+    public bool DL1 = true; //enable forwards
+    public bool DL2 = true; //enable backwards
+    public bool DL3 = true; // enable turning - two sticks
+    public bool DL4 = true; // enable pivot
+    public bool DL5 = true; // enable strafe 
+    public bool DL6 = true; // enable jump
+    public bool DL7 = true; // enable glide
+
 
     bool isStill;
     public Animator animator;
@@ -183,7 +194,7 @@ public class playerMovement : MonoBehaviour
     public LayerMask wallMask;
     void checkOnGround()
     {
-        isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.1f , groundMask);
+        isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.5f , groundMask);
     }
 
 
@@ -199,6 +210,12 @@ public class playerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!DL3)
+        {
+            rb.angularVelocity = Vector3.zero;
+            moveDir.x = 0f;
+
+        }
         // The strength of the joystick movement
         LSMagnitude = leftJoyStick.magnitude;
         RSMagnitude = rightJoyStick.magnitude;
@@ -235,10 +252,10 @@ public class playerMovement : MonoBehaviour
         float forwardAmountNorm = (forwardAmount_L + forwardAmount_R) / 2f;
 
 
-     
 
+        bool isStopping = false;
 
-    Vector3 localMove = new Vector3(angleNorm.x, 0f, angleNorm.y);
+        Vector3 localMove = new Vector3(angleNorm.x, 0f, angleNorm.y);
         // Vector3 MoveDirection = transform.TransformDirection(localMove);
 
         Vector3 moveInput_L = new Vector3(leftJoyStick.x, 0f, leftJoyStick.y).normalized;
@@ -251,21 +268,27 @@ public class playerMovement : MonoBehaviour
 
         bool hitWallThisFrame = false;
         bool isAgainstWall = false;
-        Debug.Log("On Ground" + onGround);
-
         checkOnGround();
+        Debug.Log("On Ground: " + isGrounded);
+
+        
         Vector3 inputWorld = transform.rotation * moveInput_N;
 
         if (bothSticksActive)
         {
-            if ((((LSAngle < 315 && LSAngle > 225) && (RSAngle > 45 && RSAngle < 135)) || ((LSAngle < 135 && LSAngle > 45) && (RSAngle > 225 && RSAngle < 315))) && isGrounded) //Stop movement  <-- --> || --> <--
+            if (( ((LSAngle < 315 && LSAngle > 225) && (RSAngle > 45 && RSAngle < 135)) || ((LSAngle < 135 && LSAngle > 45) && (RSAngle > 225 && RSAngle < 315)) ) && isGrounded) //Stop movement  <-- --> || --> <--
             {
+                Debug.Log("STOPPPPP");
                 rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
                 rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
+                isStopping = true;
+                animator.SetInteger("moveInt", 7);
+
             }
             else if ((LSAngle < 135 || LSAngle > 225) && (RSAngle < 135 || RSAngle > 225))
             {
-
+                if (!DL1) return;
+                isStopping = false;
                 bool slidingMode = wallCooldown > 0f;
 
                 //float targetSpeed = maxSpeed * normalizedMagnitude * Mathf.Max(0f, forwardAmountNorm);
@@ -273,6 +296,8 @@ public class playerMovement : MonoBehaviour
                 Vector3 targetVel = transform.rotation * moveInput_N * moveSpeed; //change movespeed to targetSpeed so it moves in place
                 Vector3 targetVel2 = targetVel;
 
+                if(!DL3)
+                    targetVel = transform.forward * moveInput_N.z * moveSpeed;
                 //rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVel, acceleration * Time.fixedDeltaTime);
 
 
@@ -305,40 +330,46 @@ public class playerMovement : MonoBehaviour
 
 
                 //TURNING
-                if (!slidingMode)
+                if(DL3)
                 {
-                    float turnStrength = turnAmountNorm * normalizedMagnitude * Mathf.Deg2Rad;
-                    Vector3 turnAmount = new Vector3(0f, turnStrength * turningSpeed, 0f);
-                    rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, turnAcceleration * Time.fixedDeltaTime);
+                    if (!slidingMode)
+                    {
+                        float turnStrength = turnAmountNorm * normalizedMagnitude * Mathf.Deg2Rad;
+                        Vector3 turnAmount = new Vector3(0f, turnStrength * turningSpeed, 0f);
+                        rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, turnAcceleration * Time.fixedDeltaTime);
+                    }
+                    else
+                    {
+                        Vector3 flatVel = new Vector3(rb.angularVelocity.x, 0f, rb.angularVelocity.z);
+                        if (flatVel.sqrMagnitude > 0.01f)
+                        {
+                            Quaternion targetRot = Quaternion.LookRotation(flatVel);
+                            rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, targetRot, 180f * Time.fixedDeltaTime));
+                        }
+
+                        rb.angularVelocity = Vector3.zero;
+                    }
                 }
                 else
                 {
-                    // rotate along sliding velocity to avoid snapping
-                    Vector3 flatVel = new Vector3(rb.angularVelocity.x, 0f, rb.angularVelocity.z);
-                    if (flatVel.sqrMagnitude > 0.01f)
-                    {
-                        Quaternion targetRot = Quaternion.LookRotation(flatVel);
-                        rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, targetRot, 180f * Time.fixedDeltaTime));
-                    }
-
-                    // stop unwanted angular velocity
                     rb.angularVelocity = Vector3.zero;
+                    rb.MoveRotation(rb.rotation);
+
                 }
 
-
-                //rb.angularVelocity = new Vector3(0f, turnStrength * turningSpeed, 0f);
             }
 
             //Backwards
-            if ((LSAngle < 225 && LSAngle > 135) && (RSAngle < 225 && RSAngle > 135))
+            if ((LSAngle < 225 && LSAngle > 135) && (RSAngle < 225 && RSAngle > 135) && DL2)
             {
+                isStopping = false;
                 speed = moveSpeed * normalizedMagnitude;
                 //transform.position += transform.forward * speed * Time.deltaTime;
                 Vector3 targetVel = -transform.forward * speed;
                 // Debug.Log("BACKWARDS");
                 //  rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, targetVel, acceleration * Time.fixedDeltaTime);
                 rb.linearVelocity = targetVel;
-
+                animator.SetInteger("moveInt", 7);
             }
 
 
@@ -346,7 +377,9 @@ public class playerMovement : MonoBehaviour
         }
         else if (LStickActive)
         {
-            if (LSAngle > 315 || LSAngle < 45)
+            isStopping = false;
+            
+            if ((LSAngle > 315 || LSAngle < 45) && DL4)
             {
                 float turnStrength = 0;// = turnAmount_L * LSMagnitude * Mathf.Deg2Rad;
 
@@ -362,7 +395,7 @@ public class playerMovement : MonoBehaviour
                 rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, 1f * Time.fixedDeltaTime);
 
             }
-            else if (LSAngle > 225 && LSAngle < 315)
+            else if ((LSAngle > 225 && LSAngle < 315) && DL5)
             {
                 Vector3 moveDir = -transform.right;// * leftJoyStick.x;
                 Vector3 targetVel = moveDir * moveSpeed;
@@ -372,7 +405,8 @@ public class playerMovement : MonoBehaviour
         }
         else if (RStickActive)
         {
-            if (RSAngle > 315 || RSAngle < 45)
+            isStopping = false;
+            if ((RSAngle > 315 || RSAngle < 45) && DL4)
             {
                 float turnStrength = 0;// = turnAmount_L * LSMagnitude * Mathf.Deg2Rad;
 
@@ -388,7 +422,7 @@ public class playerMovement : MonoBehaviour
                 rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, turnAmount, 1f * Time.fixedDeltaTime);
 
             }
-            else if (LSAngle > 45 && LSAngle < 135)
+            else if ((RSAngle > 45 && RSAngle < 135) && DL5)
             {
                 Vector3 moveDir = transform.right;// * leftJoyStick.x;
                 Vector3 targetVel = moveDir * moveSpeed;
@@ -584,6 +618,20 @@ public class playerMovement : MonoBehaviour
             animator.SetBool("boolIdle", false);
             //its moving 
             inMotionSound = true;
+            if(isStopping == false)
+            {
+                if (turnAmountNorm > 0.6f)
+                    animator.SetInteger("moveInt", 6);        // Hard right
+                else if (turnAmountNorm > 0.2f)
+                    animator.SetInteger("moveInt", 3);        // Light right
+                else if (turnAmountNorm < -0.6f)
+                    animator.SetInteger("moveInt", 5);       // Hard left
+                else if (turnAmountNorm < -0.2f)
+                    animator.SetInteger("moveInt", 4);       //light  left
+                else
+                    animator.SetInteger("moveInt", 2);
+            }
+            
         }
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Armature|inAir") && onGround == false)
         {
@@ -629,9 +677,10 @@ public class playerMovement : MonoBehaviour
     public void OnJump(InputAction.CallbackContext context)
     {
   
-
-        if (context.performed)
+        if(DL6)
         {
+            if (context.performed)
+            {
 
                 if (jumpCount < maxJumps)
                 {
@@ -639,10 +688,12 @@ public class playerMovement : MonoBehaviour
                 }
                 else
                 {
-              //      Debug.Log("jump blocked max jumps reached.");
+                    //      Debug.Log("jump blocked max jumps reached.");
                 }
-          
+
+            }
         }
+        
     }
     
 
@@ -688,20 +739,24 @@ public class playerMovement : MonoBehaviour
     //gliding stuffs
     public void OnGlide(InputAction.CallbackContext context)
     {
-        if (context.performed && !isGliding)
+        if(DL7)
         {
-            //start glide
-            isGlideButtonHeld = true;
-            Debug.Log("Glide started!");
-            SendLCDMessage("I'm FLYING!");
+            if (context.performed && !isGliding)
+            {
+                //start glide
+                isGlideButtonHeld = true;
+                Debug.Log("Glide started!");
+                SendLCDMessage("I'm FLYING!");
+            }
+            else if (context.canceled)
+            {
+                //stop glide immediately when releasing trigger
+                isGlideButtonHeld = false;
+                isGliding = false;
+                Debug.Log("Glide ended!");
+            }
         }
-        else if (context.canceled)
-        {
-            //stop glide immediately when releasing trigger
-            isGlideButtonHeld = false;
-            isGliding = false;
-            Debug.Log("Glide ended!");
-        }
+        
     }
     private npcSystem nearbyNPC;
 

@@ -73,6 +73,21 @@ public class playerMovement : MonoBehaviour
     public bool DL6 = true; // enable jump
     public bool DL7 = true; // enable glide
 
+    private float upHeldTime = 0f;
+    private float strafeHeldTime = 0f;
+    private float stopHeldTime = 0f;
+
+    public float requiredUpTime = 5f;
+    public float requiredStrafeTime = 5f;
+    public float requiredStopTime = 5f;
+
+    public bool tutorialUpCheck = false;
+    public bool tutorialStrafeCheck = false;
+    public bool tutorialStopCheck = false;
+
+    public bool timeCheckUp = false;
+    public bool timeCheckStrafe = false;
+    public bool timeCheckStop = false;
 
     bool isStill;
     public Animator animator;
@@ -362,6 +377,15 @@ public class playerMovement : MonoBehaviour
             //Backwards
             if ((LSAngle < 225 && LSAngle > 135) && (RSAngle < 225 && RSAngle > 135) && DL2)
             {
+                if (timeCheckStop == true)
+                {
+                    stopHeldTime += Time.fixedDeltaTime;
+                    if (stopHeldTime >= requiredStopTime && !tutorialStopCheck)
+                    {
+                        tutorialStopCheck = true;
+                        timeCheckStop = false;
+                    }
+                }
                 isStopping = false;
                 speed = moveSpeed * normalizedMagnitude;
                 //transform.position += transform.forward * speed * Time.deltaTime;
@@ -386,6 +410,16 @@ public class playerMovement : MonoBehaviour
                 if (leftJoyStick.y > 0.1f)
                 {
                     turnStrength = -1f;
+                    if(timeCheckUp == true)
+                    {
+                        upHeldTime += Time.fixedDeltaTime;
+                        if (upHeldTime >= requiredUpTime && !tutorialUpCheck)
+                        {
+                            tutorialUpCheck = true;
+                            timeCheckUp = false;
+                        }
+                    }
+                    
                 }
 
                 Vector3 targetVel = transform.rotation * moveInput_N;
@@ -397,6 +431,16 @@ public class playerMovement : MonoBehaviour
             }
             else if ((LSAngle > 225 && LSAngle < 315) && DL5)
             {
+                if (timeCheckStrafe == true)
+                {
+                    strafeHeldTime += Time.fixedDeltaTime;
+                    if (strafeHeldTime >= requiredStrafeTime && !tutorialStrafeCheck)
+                    {
+                        tutorialStrafeCheck = true;
+                        timeCheckStrafe = false;
+                    }
+                }
+
                 Vector3 moveDir = -transform.right;// * leftJoyStick.x;
                 Vector3 targetVel = moveDir * moveSpeed;
                 rb.linearVelocity = Vector3.Lerp(rb.linearVelocity,new Vector3(targetVel.x, rb.linearVelocity.y, targetVel.z),acceleration * Time.fixedDeltaTime);
@@ -413,6 +457,16 @@ public class playerMovement : MonoBehaviour
                 if (rightJoyStick.y > 0.1f)
                 {
                     turnStrength = 1f;
+                    if (timeCheckUp == true)
+                    {
+                        upHeldTime += Time.fixedDeltaTime;
+                        if (upHeldTime >= requiredUpTime && !tutorialUpCheck)
+                        {
+                            tutorialUpCheck = true;
+                            timeCheckUp = false;
+                        }
+                    }
+                   
                 }
 
                 Vector3 targetVel = transform.rotation * moveInput_N;
@@ -424,6 +478,16 @@ public class playerMovement : MonoBehaviour
             }
             else if ((RSAngle > 45 && RSAngle < 135) && DL5)
             {
+                if (timeCheckStrafe == true)
+                {
+                    strafeHeldTime += Time.fixedDeltaTime;
+                    if (strafeHeldTime >= requiredStrafeTime && !tutorialStrafeCheck)
+                    {
+                        tutorialStrafeCheck = true;
+                        timeCheckStrafe = false;
+                    }
+                }
+
                 Vector3 moveDir = transform.right;// * leftJoyStick.x;
                 Vector3 targetVel = moveDir * moveSpeed;
                 rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, new Vector3(targetVel.x, rb.linearVelocity.y, targetVel.z), acceleration * Time.fixedDeltaTime);

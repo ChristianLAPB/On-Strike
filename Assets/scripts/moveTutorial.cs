@@ -9,29 +9,32 @@ public class moveTutorial : MonoBehaviour
 {
 
     public TMP_Text dialogueText;
+    public TMP_Text dialogueText2;
     public float typeSpeed = 0.05f;
     public Transform player;
 
     public playerMovement playerMovement_;
 
 
-    private enum Step { Forward, Backward, Turn, Pivot, Strafe, Jump, Glide, Done }
+    private enum Step { Forward, Backward, Turn, Stop, Pivot, Strafe, Jump, Glide, Done }
     private Step currentStep = Step.Forward;
 
     private Vector3 stepForwardDir;
     private Vector3 stepStartPos;
 
+    public int turnRingNum = 0;
 
+    bool firstTextDone = false;
     public float requiredForwardDistance = 10f;
     public float requiredBackwardDistance = 10f;
 
-    public void ShowText(string message)
+    public void ShowText(string message, System.Action OnFinish = null)
     {
         StopAllCoroutines(); // stop previous typing
-        StartCoroutine(TypeText(message));
+        StartCoroutine(TypeText(message, OnFinish));
     }
 
-    private IEnumerator TypeText(string message)
+    private IEnumerator TypeText(string message, System.Action OnFinish = null)
     {
         dialogueText.text = "";
         foreach (char c in message)
@@ -39,7 +42,39 @@ public class moveTutorial : MonoBehaviour
             dialogueText.text += c;
             yield return new WaitForSeconds(typeSpeed);
         }
+        firstTextDone = true;
+        OnFinish?.Invoke();
     }
+
+    public void ShowText2(string message)
+    {
+        StopAllCoroutines(); // stop previous typing
+        StartCoroutine(TypeText2(message));
+    }
+    private IEnumerator TypeText2(string message)
+    {
+        dialogueText2.text = "";
+        foreach (char c in message)
+        {
+            dialogueText2.text += c;
+            yield return new WaitForSeconds(typeSpeed);
+        }
+    }
+    public GameObject ringTurn1;
+    public GameObject ringTurn2;
+    public GameObject ringTurn3;
+
+    public GameObject ringJump1;
+    public GameObject ringJump2;
+    public GameObject ringJump3;
+
+    public GameObject ringGlide1;
+    public GameObject ringGlide2;
+    public GameObject ringGlide3;
+
+    public GameObject pillar1;
+    public GameObject pillar2;
+    public GameObject pillar3;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,7 +93,17 @@ public class moveTutorial : MonoBehaviour
         playerMovement_.DL6 = false;
         playerMovement_.DL7 = false;
 
+        ringTurn1.SetActive(false);
+        ringTurn2.SetActive(false);
+        ringTurn3.SetActive(false);
 
+        ringJump1.SetActive(false);
+        ringJump2.SetActive(false);
+        ringJump3.SetActive(false);
+
+        ringGlide1.SetActive(false);
+        ringGlide2.SetActive(false);
+        ringGlide3.SetActive(false);
     }
 
     // Update is called once per frame
@@ -90,26 +135,96 @@ public class moveTutorial : MonoBehaviour
                 if (backwardsMoved >= requiredBackwardDistance)
                 {
                     currentStep = Step.Turn;
-                    Debug.Log("Backward done! Tutorial step complete!");
+                    ShowText("Push both sticks left or right to turn. Push Diagonally up for smaller turns!", () => ShowText2("Try to pass through the 3 rings!"));
                     stepStartPos = player.position;
                     stepForwardDir = player.forward;
+                    playerMovement_.DL3 = true;
+
+                    ringTurn1.SetActive(true);
+                    ringTurn2.SetActive(true);
+                    ringTurn3.SetActive(true);
                 }
                 break;
             case Step.Turn:
-                if (backwardsMoved >= requiredForwardDistance)
+                
+                // if (firstTextDone == true);
+                {
+                   // ShowText2("Try to pass through the 3 rings!");
+                    firstTextDone = false;
+                }
+
+                if (turnRingNum == 3)
+                {
+                    currentStep = Step.Stop;
+                    ringTurn1.SetActive(false);
+                    ringTurn2.SetActive(false);
+                    ringTurn3.SetActive(false);
+                    ShowText("Stop by pushing the two sticks together or away from each other");
+                    playerMovement_.timeCheckStop = true;
+
+
+
+                }
+                break;
+            case Step.Stop:
+                if (playerMovement_.tutorialStopCheck == true)
                 {
                     currentStep = Step.Pivot;
-                    Debug.Log("Backward done! Tutorial step complete!");
+                    ShowText("Now Lets Pivot! Move only one stick forwards to pivot");
+                    playerMovement_.DL4 = true;
+                    playerMovement_.timeCheckUp = true;
+
                 }
                 break;
             case Step.Pivot:
-                if (backwardsMoved >= requiredForwardDistance)
+                if (playerMovement_.tutorialUpCheck == true)
+                {
+                    currentStep = Step.Jump;
+                    ShowText("Strafe by moving L stick left or R stick right");
+                    playerMovement_.DL5 = true;
+                    
+                }
+                break;
+            case Step.Jump:
+                if (playerMovement_.tutorialStrafeCheck == true)
+                {
+                    currentStep = Step.Glide;
+                    ShowText("Jump with L1. You can double jump!");
+                    playerMovement_.DL6 = true;
+                    
+                }
+                break;
+            case Step.Glide:
+                if (playerMovement_.tutorialUpCheck == true)//change
                 {
                     currentStep = Step.Done;
-                    Debug.Log("Backward done! Tutorial step complete!");
+                    ShowText("Glide while in the air with R1");
+                    playerMovement_.DL7 = true;
+                }
+                break;
+            case Step.Done:
+                if (playerMovement_.tutorialUpCheck == true)
+                {
+                    currentStep = Step.Done;
+                    ShowText("You are done! now WAKE UP!!!");
                 }
                 break;
         }
         
     }
+    /*
+    void OnTriggerEnter(Collider other)
+    {
+        Debug.Log("1223132Went through Ring!!");
+        // Check if the entering object has a specific tag
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Went through Ring!!");
+            turnRingNum += 1;
+            other.gameObject.SetActive(false);
+        }
+    }
+    */
+    
+
 }

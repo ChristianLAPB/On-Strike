@@ -296,6 +296,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7140128878017400442, guid: 11c742ef9fba30e4ea01f2a75e59f527, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.37
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 11c742ef9fba30e4ea01f2a75e59f527, type: 3}
       propertyPath: m_Name
       value: twinTowers (1)
@@ -354,11 +358,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -9170565789791740311, guid: 11c742ef9fba30e4ea01f2a75e59f527, type: 3}
   m_PrefabInstance: {fileID: 10150997}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &10151002 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -9150557480968393743, guid: 11c742ef9fba30e4ea01f2a75e59f527, type: 3}
-  m_PrefabInstance: {fileID: 10150997}
-  m_PrefabAsset: {fileID: 0}
 --- !u!64 &10151003
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -409,7 +408,7 @@ MeshCollider:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 10151002}
+  m_GameObject: {fileID: 1921343231}
   m_Material: {fileID: 13400000, guid: 2fccca260bcfffb4ea553295dd1580af, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -37410,6 +37409,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5076798556035486163, guid: 393bace893ae0714f864c79fac56e4bc, type: 3}
+--- !u!1 &1921343231 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -9150557480968393743, guid: 11c742ef9fba30e4ea01f2a75e59f527, type: 3}
+  m_PrefabInstance: {fileID: 10150997}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1927052020
 GameObject:
   m_ObjectHideFlags: 0

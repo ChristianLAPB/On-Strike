@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class ring : MonoBehaviour
 {
-
+  
     public moveTutorial moveTutorial_;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,8 +23,20 @@ public class ring : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Went through Ring!!");
-            moveTutorial_.turnRingNum += 1;
             
+
+            if(moveTutorial_.turnYN == true)
+            {
+                moveTutorial_.turnRingNum += 1;
+            }
+            else if(moveTutorial_.jumpYN == true)
+            {
+                moveTutorial_.jumpRingNum += 1;
+            }
+            else if(moveTutorial_.glideYN == true)
+            {
+                moveTutorial_.glideRingNum += 1;
+            }
         }
     }
 

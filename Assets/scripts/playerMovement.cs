@@ -17,11 +17,12 @@ public class playerMovement : MonoBehaviour
 
     public Rigidbody rb;
     public float moveSpeed;
-    public float rotationSpeed = 200f;
+    public float rotationSpeed = 150f;
     public Vector3 moveDir;
 
     public GameObject player;
 
+    public deliverySystem deliverySystem;
     AudioManager audioManager;
 
     private Vector2 leftJoyStick;
@@ -30,12 +31,12 @@ public class playerMovement : MonoBehaviour
     Vector2 averageM;
     Vector3 moving;
     float vel;
-    public float turningSpeedSolo = 5f;
+    public float turningSpeedSolo = 3f;
     public float turnAcceleration = 45f;
     public float acceleration = 10f;
     public float deceleration = 5f;
     public float maxSpeed = 20f;
-    public float turningSpeed = 70f;
+    public float turningSpeed = 55f;
     public float drag = 1f;
 
     public float stopTurnSpeed = 10f;
@@ -78,8 +79,8 @@ public class playerMovement : MonoBehaviour
     private float stopHeldTime = 0f;
 
     public float requiredUpTime = 5f;
-    public float requiredStrafeTime = 5f;
-    public float requiredStopTime = 5f;
+    public float requiredStrafeTime = 2f;
+    public float requiredStopTime = 2f;
 
     public bool tutorialUpCheck = false;
     public bool tutorialStrafeCheck = false;
@@ -298,6 +299,15 @@ public class playerMovement : MonoBehaviour
                 rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
                 isStopping = true;
                 animator.SetInteger("moveInt", 7);
+                if (timeCheckStop == true)
+                {
+                    stopHeldTime += Time.fixedDeltaTime;
+                    if (stopHeldTime >= requiredStopTime && !tutorialStopCheck)
+                    {
+                        tutorialStopCheck = true;
+                        timeCheckStop = false;
+                    }
+                }
 
             }
             else if ((LSAngle < 135 || LSAngle > 225) && (RSAngle < 135 || RSAngle > 225))
@@ -893,7 +903,14 @@ public class playerMovement : MonoBehaviour
     }
 
 
+    public void OnPhone(InputAction.CallbackContext context)
+    {
+        if (deliverySystem.phoneOpen == false)
+            deliverySystem.phoneOpen = true;
+        else
+            deliverySystem.phoneOpen = false;
 
+    }
 
 
 

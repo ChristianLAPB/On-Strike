@@ -23,6 +23,12 @@ public class moveTutorial : MonoBehaviour
     private Vector3 stepStartPos;
 
     public int turnRingNum = 0;
+    public int jumpRingNum = 0;
+    public int glideRingNum = 0;
+
+    public bool turnYN = false;
+    public bool glideYN = false;
+    public bool jumpYN = false;
 
     bool firstTextDone = false;
     public float requiredForwardDistance = 10f;
@@ -143,6 +149,7 @@ public class moveTutorial : MonoBehaviour
                     ringTurn1.SetActive(true);
                     ringTurn2.SetActive(true);
                     ringTurn3.SetActive(true);
+                    turnYN = true;
                 }
                 break;
             case Step.Turn:
@@ -156,6 +163,7 @@ public class moveTutorial : MonoBehaviour
                 if (turnRingNum == 3)
                 {
                     currentStep = Step.Stop;
+                    turnYN = false;
                     ringTurn1.SetActive(false);
                     ringTurn2.SetActive(false);
                     ringTurn3.SetActive(false);
@@ -182,31 +190,45 @@ public class moveTutorial : MonoBehaviour
                     currentStep = Step.Jump;
                     ShowText("Strafe by moving L stick left or R stick right");
                     playerMovement_.DL5 = true;
-                    
+                    playerMovement_.timeCheckStrafe = true;
+
                 }
                 break;
             case Step.Jump:
                 if (playerMovement_.tutorialStrafeCheck == true)
                 {
                     currentStep = Step.Glide;
-                    ShowText("Jump with L1. You can double jump!");
+                    ShowText("Jump with L1. You can double jump!, Try to jump in the 3 rings!");
                     playerMovement_.DL6 = true;
-                    
+                    ringJump1.SetActive(true);
+                    ringJump2.SetActive(true);
+                    ringJump3.SetActive(true);
+                    jumpYN = true;
                 }
                 break;
             case Step.Glide:
-                if (playerMovement_.tutorialUpCheck == true)//change
+                if (jumpRingNum == 3)//change
                 {
                     currentStep = Step.Done;
-                    ShowText("Glide while in the air with R1");
+                    ShowText("Glide while in the air with R1, Try for the ring in the center!");
                     playerMovement_.DL7 = true;
+                    jumpYN = false;
+                    ringJump1.SetActive(false);
+                    ringJump2.SetActive(false);
+                    ringJump3.SetActive(false);
+
+                    ringGlide1.SetActive(true);
+                    glideYN = true;
                 }
                 break;
             case Step.Done:
-                if (playerMovement_.tutorialUpCheck == true)
+                if (glideRingNum == 1)
                 {
+                    glideYN = false;
                     currentStep = Step.Done;
+                    ringGlide1.SetActive(false);
                     ShowText("You are done! now WAKE UP!!!");
+                    //this only shows the "Y" idk why i assume it breaks before it ends?
                 }
                 break;
         }

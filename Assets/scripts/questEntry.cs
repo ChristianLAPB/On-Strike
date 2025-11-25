@@ -1,5 +1,9 @@
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+
+//Code for the quest system was made following youyube tutorial: https://www.youtube.com/watch?v=_hA3y45P4Ow
 
 [CreateAssetMenu(fileName = "questEntry", menuName = "Quests/Quest")]
 public class questEntry : ScriptableObject
@@ -9,6 +13,7 @@ public class questEntry : ScriptableObject
     public string deliveryGiverName;
     public string deliveryDescription;
 
+    public List<DeliveryObjective> objectives;
     public GameObject deliverable;
     public GameObject deliveryGiver;
     public string deliverableLocation;
@@ -22,22 +27,62 @@ public class questEntry : ScriptableObject
     public float rewardMoney;
     public Texture2D birdIcon;
 
-    private void OnEnable()
+    private void OnValidate()
     {
         if(string.IsNullOrEmpty(deliveryID))
         {
             deliveryID = deliveryName + Guid.NewGuid().ToString();
         }
     }
-    [System.Serializable]
-    public class QuestProgress
-    {
-        public questEntry delivery;
 
-        public QuestProgress(questEntry delivery)
+   
+
+}
+[System.Serializable]
+public class DeliveryObjective
+{
+    public string objectiveID; //Match an object ID
+    public string objectiveText;
+    public ObjectiveType type;
+    public int requiredAmount;
+    public int currentAmount;
+
+    public bool IsCompleted => currentAmount >= requiredAmount;
+
+}
+
+public enum ObjectiveType { pickupItem }
+
+[System.Serializable]
+public class DeliveryProgress
+{
+    public questEntry delivery;
+    public List<DeliveryObjective> objectives;
+
+    public DeliveryProgress(questEntry delivery)
+    {
+        this.delivery = delivery;
+        objectives = new List<DeliveryObjective>();
+
+        foreach (var obj in delivery.objectives)
         {
-            this.delivery = delivery;
+            objectives.Add(new DeliveryObjective
+            {
+                objectiveID = obj.objectiveID,
+                objectiveText = obj.objectiveText,
+                type = obj.type,
+                requiredAmount = obj.requiredAmount,
+                currentAmount = 0
+            }
+
+            );
+
         }
     }
+
+    public bool IsCompleted => objectives.TrueForAll(x => x.IsCompleted);
+
+    public string DeliveryID => delivery.deliveryID;
+
 
 }

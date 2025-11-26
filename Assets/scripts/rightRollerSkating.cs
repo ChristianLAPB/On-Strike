@@ -13,13 +13,14 @@ public class rightRollerSkating : MonoBehaviour
 
     void Update()
     {
-        if (playerMSound.inMotionSound == true)
-        {
+            Debug.Log("In Motion");
             if (playerMSound.onGround == true)
             {
-                if (playerMSound.turningRight == true)
+                Debug.Log("On Ground");
+                if (playerMSound.turnDirection == 1)
                 {
                     turningRight.SetActive(true);
+                    Debug.Log("Right Audio On");
                 }
                 else
                 {
@@ -30,10 +31,5 @@ public class rightRollerSkating : MonoBehaviour
             {
                 turningRight.SetActive(false);
             }
-        }
-        else
-        {
-            turningRight.SetActive(false);
-        }
     }
 }

@@ -5,6 +5,6 @@ public class Instructions : MonoBehaviour
 {
     public void Back()
     {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(0);
     }
 }

@@ -18,17 +18,25 @@ public class rollerSKating : MonoBehaviour
     {
         if (playerMSound.inMotionSound == true)
         {
-            if(playerMSound.onGround == true)
+            if (playerMSound.onGround == true)
             {
-                if(playerMSound.turningRight == true || playerMSound.turningLeft == true)
+                if (playerMSound.turnDirection == 0)
                 {
-                    rolling.SetActive(false);
-                    Debug.Log("Stopped Roller Skates");
+                    if (playerMSound.turningRight == true || playerMSound.turningLeft == true)
+                    {
+                        rolling.SetActive(false);
+                        Debug.Log("Stopped Roller Skates");
+                    }
+                    else
+                    {
+                        rolling.SetActive(true);
+                        Debug.Log("Started Roller Skates");
+                    }
                 }
                 else
                 {
-                    rolling.SetActive(true);
-                    Debug.Log("Started Roller Skates");
+                    rolling.SetActive(false);
+                    Debug.Log("Hard Turning");
                 }
             }
             else

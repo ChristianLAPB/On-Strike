@@ -56,7 +56,7 @@ public class playerMovement : MonoBehaviour
     private bool isGlideButtonHeld = false;
 
     private bool canGlide = true;
-    private bool isGliding = false;
+    public bool isGliding = false;
     private float glideTimer = 0f;
 
     private bool dashActive = false;
@@ -233,6 +233,7 @@ public class playerMovement : MonoBehaviour
     private float wallCooldown = 0f;
     private const float wallStickTime = 0.15f; // seconds to keep sliding
 
+    public float turnDirection = 0;
 
     void FixedUpdate()
     {
@@ -376,6 +377,7 @@ public class playerMovement : MonoBehaviour
                 //TURNING
                 if(DL3)
                 {
+                    
                     if (!slidingMode)
                     {
                         float turnStrength = turnAmountNorm * normalizedMagnitude * Mathf.Deg2Rad;
@@ -714,15 +716,30 @@ public class playerMovement : MonoBehaviour
             if(isStopping == false)
             {
                 if (turnAmountNorm > 0.6f)
+                {
                     animator.SetInteger("moveInt", 6);        // Hard right
+                    turnDirection = 1;
+                }
                 else if (turnAmountNorm > 0.2f)
+                {
                     animator.SetInteger("moveInt", 3);        // Light right
+                    turnDirection = 0;
+                }
                 else if (turnAmountNorm < -0.6f)
+                {
                     animator.SetInteger("moveInt", 5);       // Hard left
+                    turnDirection = -1;
+                }
                 else if (turnAmountNorm < -0.2f)
+                {
                     animator.SetInteger("moveInt", 4);       //light  left
+                    turnDirection = 0;
+                }
                 else
+                {
                     animator.SetInteger("moveInt", 2);
+                    turnDirection = 0;
+                }
             }
             
         }

@@ -13,18 +13,11 @@ public class leftRollerSkating :MonoBehaviour
 
     void Update()
     {
-        if (playerMSound.inMotionSound == true)
+        if (playerMSound.onGround == true)
         {
-            if (playerMSound.onGround == true)
+            if (playerMSound.turnDirection == -1)
             {
-                if (playerMSound.turningLeft == true)
-                {
-                    turningLeft.SetActive(true);
-                }
-                else
-                {
-                    turningLeft.SetActive(false);
-                }
+                turningLeft.SetActive(true);
             }
             else
             {

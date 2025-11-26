@@ -18454,6 +18454,7 @@ GameObject:
   - component: {fileID: 944399446}
   - component: {fileID: 944399445}
   - component: {fileID: 944399444}
+  - component: {fileID: 944399448}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: MainCamera
@@ -18670,6 +18671,14 @@ MonoBehaviour:
     CameraRadius: 0.948
     DampingIntoCollision: 1.79
     DampingFromCollision: 0.58
+--- !u!81 &944399448
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944399441}
+  m_Enabled: 1
 --- !u!1 &947259199
 GameObject:
   m_ObjectHideFlags: 0
@@ -31909,6 +31918,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1530159551}
   m_Mesh: {fileID: 70948873267775455, guid: 0f472a5bd212a784d860fba5c1404db8, type: 3}
+--- !u!1 &1542217813 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7549543096141044415, guid: fc7421b63393c06448201e974bfa2b67, type: 3}
+  m_PrefabInstance: {fileID: 1739869498}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1542217817
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542217813}
+  m_Material: {fileID: 13400000, guid: 2fccca260bcfffb4ea553295dd1580af, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7320831402014279671, guid: fc7421b63393c06448201e974bfa2b67, type: 3}
 --- !u!1 &1543066812
 GameObject:
   m_ObjectHideFlags: 0
@@ -37903,6 +37939,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7370732649708709665, guid: fc7421b63393c06448201e974bfa2b67, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1739869550}
+    - targetCorrespondingSourceObject: {fileID: 7549543096141044415, guid: fc7421b63393c06448201e974bfa2b67, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1542217817}
     - targetCorrespondingSourceObject: {fileID: -5622296190470658448, guid: fc7421b63393c06448201e974bfa2b67, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1739869549}

@@ -5,6 +5,8 @@ public class package : MonoBehaviour
 
     public packageData data;
 
+    public questEntry sourceDelivery;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

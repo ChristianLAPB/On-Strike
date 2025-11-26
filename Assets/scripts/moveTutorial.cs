@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using UnityEngine.Windows;
 
 
@@ -82,6 +83,9 @@ public class moveTutorial : MonoBehaviour
     public GameObject pillar2;
     public GameObject pillar3;
 
+    private bool doneTextShown = false;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -141,7 +145,7 @@ public class moveTutorial : MonoBehaviour
                 if (backwardsMoved >= requiredBackwardDistance)
                 {
                     currentStep = Step.Turn;
-                    ShowText("Push both sticks left or right to turn. Push Diagonally up for smaller turns!", () => ShowText2("Try to pass through the 3 rings!"));
+                    ShowText("Push both sticks left or right to turn. Push Diagonally up for smaller turns! Try to pass through the 3 rings!", () => ShowText2("Try to pass through the 3 rings!"));
                     stepStartPos = player.position;
                     stepForwardDir = player.forward;
                     playerMovement_.DL3 = true;
@@ -222,13 +226,18 @@ public class moveTutorial : MonoBehaviour
                 }
                 break;
             case Step.Done:
-                if (glideRingNum == 1)
+                if (glideRingNum == 1 && !doneTextShown)
                 {
                     glideYN = false;
                     currentStep = Step.Done;
                     ringGlide1.SetActive(false);
-                    ShowText("You are done! now WAKE UP!!!");
+                    ShowText("You are done! now WAKE UP!!!", () =>
+                    {
+                        // This runs after the text finishes
+                        SceneManager.LoadScene("Tutorial"); // put your scene name here
+                    });
                     //this only shows the "Y" idk why i assume it breaks before it ends?
+                    doneTextShown = true;
                 }
                 break;
         }

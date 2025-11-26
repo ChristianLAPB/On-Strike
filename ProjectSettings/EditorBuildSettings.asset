@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/Tutorial.unity
-    guid: 65dd3e3cca4c7da48b502fee89834613
+    path: Assets/Scenes/Homescreen.unity
+    guid: d84f37f2336ac48548d52cb77db1cb77
   - enabled: 1
     path: Assets/Scenes/GameOver.unity
     guid: 3398376a3cd3a416c8a0a0054d9a80c2
@@ -18,8 +18,8 @@ EditorBuildSettings:
     path: Assets/Scenes/dream_start.unity
     guid: 0549789d7026fe34298f4949311a91f0
   - enabled: 1
-    path: Assets/Scenes/Homescreen.unity
-    guid: d84f37f2336ac48548d52cb77db1cb77
+    path: Assets/Scenes/Tutorial.unity
+    guid: 65dd3e3cca4c7da48b502fee89834613
   - enabled: 1
     path: Assets/Scenes/Instructions.unity
     guid: 4412903872c744fa1925856f34f3fc46

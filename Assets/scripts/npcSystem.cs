@@ -12,19 +12,34 @@ public class npcSystem : MonoBehaviour
     public Dialogue deliveryDialogue;
     public Dialogue afterDeliveryDialogue;
 
+    public bool deliveryCompleted = false;
     private dialogueManager manager;
     private GameObject player;
+
+
+    public bool playerInRange = false;
+    private bool hasTalked = false;
+    public bool hasPackage = false;
+    public bool hasPackageTalked = false;
+
+    public questEntry deliveryToGive;
+
+    public bool giveDeliveryOnFirstTalk = true;
 
     void Start()
     {
         manager = FindFirstObjectByType<dialogueManager>();
         player = GameObject.FindGameObjectWithTag("Player");
+
+        hasTalked = false;
+        hasPackage = false;
+        hasPackageTalked = false;
+        deliveryCompleted = false;
+        playerInRange = false;
+
+
     }
 
-    public bool playerInRange = false;
-    private bool hasTalked = false;
-    private bool hasPackage = false;
-    private bool hasPackageTalked = false;
 
 
     public void Interact()
@@ -52,21 +67,27 @@ public class npcSystem : MonoBehaviour
     {
         //FindFirstObjectByType<dialogueManager>().StartDialogue(dialogue);
         //manager.StartDialogue(dialogue);
+        Debug.Log("DeliveryComplete?: " + deliveryCompleted);
 
         Dialogue dialogueOption = null;
-        if (hasPackage && !hasPackageTalked && deliveryDialogue != null) //Delivery talk
+        if (deliveryCompleted && !hasPackageTalked && deliveryDialogue != null) //Delivery talk
         {
+            Debug.Log("TEXTAFTERDEL");
             dialogueOption = deliveryDialogue;
             hasPackageTalked = true; //Will only play once when the player initally brings package
+
+            
         }
-        else if (hasPackage && hasPackageTalked && afterDeliveryDialogue != null) //After delivery talk
+        else if (deliveryCompleted && hasPackageTalked && afterDeliveryDialogue != null) //After delivery talk
         {
+            Debug.Log("TEXTAFTERDEL__2");
             dialogueOption = afterDeliveryDialogue;
         }
         else if (!hasTalked && dialogue != null)// First talk
         {
             dialogueOption = dialogue;
             hasTalked = true;
+            TryGiveDelivery(dialogue); //Give the quest if there is one
         }
         else if (afterFirstDialogue != null)
         {
@@ -75,6 +96,22 @@ public class npcSystem : MonoBehaviour
 
         manager.StartDialogue(dialogueOption);
     }
+
+
+    private void TryGiveDelivery(Dialogue dialogue)
+    {
+        if (dialogue.delivery == null) return;
+
+        var deliveryManager = FindFirstObjectByType<deliverySystem>();
+
+        deliveryManager.AddDelivery(dialogue.delivery);
+
+        deliveryManager.SpawnPackageForDelivery(dialogue.delivery);
+
+ 
+    }
+
+
 
     public void ReceivePackage()
     {

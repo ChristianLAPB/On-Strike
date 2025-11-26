@@ -100,6 +100,8 @@ public class playerMovement : MonoBehaviour
     public bool freezeMoves = false;
 
     private PlayerControl playerControl;
+    public dialogueManager dialogueManager;
+
 
     private void Awake()
     {
@@ -169,7 +171,15 @@ public class playerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
 
+        if (dialogueManager.dialogeActive)
+        {
+            // Stop all movement
+            rb.linearVelocity = Vector3.zero;
+
+            return;
+        }
 
         //Movement stuff all moved to fixed updated to keep everything standardized 
 
@@ -226,6 +236,15 @@ public class playerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (dialogueManager.dialogeActive)
+        {
+            // Stop all movement
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            return;
+        }
+
+
         if (!DL3)
         {
             rb.angularVelocity = Vector3.zero;
@@ -832,6 +851,7 @@ public class playerMovement : MonoBehaviour
         }
         
     }
+   
     private npcSystem nearbyNPC;
 
     private void OnTriggerEnter(Collider other)
@@ -881,15 +901,32 @@ public class playerMovement : MonoBehaviour
 
 
     }
+
+    public questEntry currentPackageDelivery;
+
     private void PickUpPackage(package pkg)
     {
         packageData = pkg.data;
-        Destroy(pkg.gameObject); 
+        currentPackageDelivery = pkg.sourceDelivery;
+        Destroy(pkg.gameObject);
+
+        var deliveryManager = FindFirstObjectByType<deliverySystem>();
+        deliveryManager.MarkObjectivePickedUp(currentPackageDelivery);
+
+
+        if (currentPackageDelivery.deliveryGiver != null)
+        {
+            npcSystem giver = currentPackageDelivery.deliveryGiver.GetComponent<npcSystem>();
+            if (giver != null)
+            {
+                giver.ReceivePackage();
+            }
+        }
         packageN = null;
         Debug.Log($"Picked up package: {packageData.packageName}");
         Debug.Log("PICKUP");
     }
-
+    /*
     private void DeliverPackage()
     {
         Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
@@ -900,6 +937,27 @@ public class playerMovement : MonoBehaviour
         }
 
         packageData = null; //wipes inventory - will change after tutorial so he can have a carrying capacity
+    }*/
+    
+
+    public void DeliverPackage()
+    {
+        if (currentPackageDelivery == null) return;
+
+        Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
+
+        // Complete the delivery objective
+        var deliveryManager = FindFirstObjectByType<deliverySystem>();
+        deliveryManager.MarkObjectiveCompleted(currentPackageDelivery);
+
+        packageData = null;
+        currentPackageDelivery = null;
+
+        nearbyNPC.hasPackage = false;
+        nearbyNPC.hasPackageTalked = false;
+        nearbyNPC.deliveryCompleted = true;
+
+        nearbyNPC.TriggerDialogue();
     }
 
 

@@ -1,0 +1,218 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4863797292844907786
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2781208
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2781208
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2781208
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -382.66998
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.58
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -63.81
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.51146114
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.85930634
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -118.478
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_Name
+      value: duck_mama_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      propertyPath: m_TagString
+      value: npc
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1262777505179063098}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 540775369341219452}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8337047767136316682}
+    - targetCorrespondingSourceObject: {fileID: -42076320733947015, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8877971024249303073}
+  m_SourcePrefab: {fileID: 100100000, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+--- !u!1 &4329417268991911539 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -42076320733947015, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+  m_PrefabInstance: {fileID: 4863797292844907786}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &8877971024249303073
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4329417268991911539}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.006887048
+  m_Height: 0.03365673
+  m_Direction: 1
+  m_Center: {x: 0.00000012023075, y: 0.012534258, z: -0.00075553136}
+--- !u!1 &5746245746220056667 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 93b6d0dcc44983541a347b2f478a35c9, type: 3}
+  m_PrefabInstance: {fileID: 4863797292844907786}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1262777505179063098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746245746220056667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0c57390168fb4f9b05e8607d2a4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue:
+    name: Mom
+    sentences:
+    - Hey sleepy head! It's about time you get up. You got a job do to!
+    - You do realize that ever since the postal strike you are the only delivery
+      boy in town?
+    - Now before you go off I need you to get my package. I think they left it behind
+      the building in the truck again...
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterFirstDialogue:
+    name: Mom
+    sentences:
+    - What? Did you forget?
+    - Please pick up my delivery, it should be on the other side of our bulding.
+      Maybe in the truck still?
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryDialogue:
+    name: Mom
+    sentences:
+    - My Package! Thank you!
+    - Alright you can go now, the truck should of left by now in case it was blocking
+      your way.
+    - Unfortunatly this is just the Alpha day build so you can't yet :(
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterDeliveryDialogue:
+    name: Mom
+    sentences:
+    - 'Stay tunned for next demo day!!!
+
+      Hope you enjoyed playing!'
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryCompleted: 0
+  playerInRange: 0
+  hasPackage: 0
+  hasPackageTalked: 0
+  deliveryToGive: {fileID: 0}
+  giveDeliveryOnFirstTalk: 1
+--- !u!136 &540775369341219452
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746245746220056667}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 4.5828967
+  m_Height: 9.16579
+  m_Direction: 1
+  m_Center: {x: 0.00000087748407, y: 1.7177924, z: 1.4798325}
+--- !u!95 &8337047767136316682
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5746245746220056667}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7f292a2101719da4d9e8041e712bb250, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

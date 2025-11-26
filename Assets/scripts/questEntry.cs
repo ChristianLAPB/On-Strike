@@ -14,6 +14,11 @@ public class questEntry : ScriptableObject
     public string deliveryDescription;
 
     public List<DeliveryObjective> objectives;
+
+    //public GameObject packagePrefab;
+    //public packageData packageData;
+
+
     public GameObject deliverable;
     public GameObject deliveryGiver;
     public string deliverableLocation;

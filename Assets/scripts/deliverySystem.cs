@@ -21,11 +21,20 @@ public class deliverySystem : MonoBehaviour
     public int testDeliveryAmount;
     private List<DeliveryProgress> testDeliverys = new();
 
+    private deliverySystem deliveryManager;
 
+    
+    dialogueManager manager; 
+    GameObject player; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for(int i = 0; i < testDeliveryAmount; i++)
+        manager = FindFirstObjectByType<dialogueManager>();
+        player = GameObject.FindGameObjectWithTag("Player");
+        deliveryManager = FindFirstObjectByType<deliverySystem>();
+
+
+        for (int i = 0; i < testDeliveryAmount; i++)
         {
             testDeliverys.Add(new DeliveryProgress(testDelivery));
         }
@@ -59,18 +68,95 @@ public class deliverySystem : MonoBehaviour
 
         }
     }
-    // Update is called once per frame
+
+    public void MarkObjectiveCompleted(questEntry delivery)
+    {
+        var progress = testDeliverys.Find(d => d.delivery == delivery);
+        if (progress == null) return;
+
+        foreach (var obj in progress.objectives)
+        {
+            if (obj.type == ObjectiveType.pickupItem)
+            {
+                obj.currentAmount = obj.requiredAmount;
+            }
+        }
+
+        UpdateDeliveryUI();
+    }
+
+    public void AddDelivery(questEntry newDelivery)
+    {
+        if (newDelivery == null)
+        {
+            Debug.LogWarning("Tried to add a null questEntry to delivery system.");
+            return;
+        }
+        testDeliverys.Add(new DeliveryProgress(newDelivery));
+        Debug.Log($"Added new delivery: {newDelivery.deliveryName}");
+        UpdateDeliveryUI();
+    }
+
+    public void MarkObjectivePickedUp(questEntry delivery)
+    {
+        var progress = testDeliverys.Find(d => d.delivery == delivery);
+        if (progress == null) return;
+
+        foreach (var obj in progress.objectives)
+        {
+            if (obj.type == ObjectiveType.pickupItem)
+            {
+                obj.currentAmount = obj.requiredAmount; // Mark 1/1 picked up
+            }
+        }
+
+        UpdateDeliveryUI();
+    }
+
+    public void SpawnPackageForDelivery(questEntry delivery)
+    {
+
+        if (delivery.deliverable == null)
+        {
+            Debug.LogWarning("Quest has no deliverable package prefab assigned.");
+            return;
+        }
+
+        GameObject go;
+
+        if (!delivery.deliverable.scene.IsValid()) 
+        {
+            go = Instantiate(delivery.deliverable);
+        }
+        else // It’s a SCENE object
+        {
+            go = delivery.deliverable;
+            go.SetActive(true);
+        }
+        package pkg = go.GetComponent<package>();
+        
+        if (pkg != null)
+        {
+            pkg.sourceDelivery = delivery;
+        }
+
+    }
+
+    public Animator animator;
+   
+  
     void Update()
     {
-        if (phoneOpen)
+        if (manager.dialogeActive)
         {
-
-            phone.SetActive(true);
+            phone.SetActive(false);
+            phoneOpen = false;
         }
+        else if (phoneOpen)
+            phone.SetActive(true);
         else
             phone.SetActive(false);
-
-
+        
     }
 
     public void OnPhone(InputAction.CallbackContext context)

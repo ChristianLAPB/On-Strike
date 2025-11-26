@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667698e6edccabc45bc0196549613f6a, type: 3}
+  m_Name: SISTERFINAL
+  m_EditorClassIdentifier: 
+  deliveryID: 8bd03f32-969a-4873-90d8-e76c771df53d
+  deliveryName: 
+  deliveryGiverName: 
+  deliveryDescription: 
+  objectives: []
+  deliverable: {fileID: 0}
+  deliveryGiver: {fileID: 0}
+  deliverableLocation: 
+  deliveryGiverLocation: 
+  timeLimit: 0
+  orderPickupLimit: 0
+  orderColor: {r: 0, g: 0, b: 0, a: 0}
+  orderDifficulty: 0
+  rewardMoney: 0
+  birdIcon: {fileID: 0}

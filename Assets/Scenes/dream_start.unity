@@ -734,6 +734,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f33fc8beef6f6ce4192907e4916ed892, type: 3}
+--- !u!114 &577727647 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6771421534485425448, guid: fcf8eaf3a7548da48ae2b5db68b8aca4, type: 3}
+  m_PrefabInstance: {fileID: 1444243406}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01fea80e1ae37834fa180cf22245c6e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &585565204
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,6 +960,14 @@ PrefabInstance:
       propertyPath: rotationSpeed
       value: 130
       objectReference: {fileID: 0}
+    - target: {fileID: 3678699425120304154, guid: 02f7b6fc4903a03419fb6166568fbd88, type: 3}
+      propertyPath: requiredUpTime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3678699425120304154, guid: 02f7b6fc4903a03419fb6166568fbd88, type: 3}
+      propertyPath: dialogueManager
+      value: 
+      objectReference: {fileID: 577727647}
     - target: {fileID: 3678699425120304154, guid: 02f7b6fc4903a03419fb6166568fbd88, type: 3}
       propertyPath: groundMask.m_Bits
       value: 64
@@ -2278,10 +2297,10 @@ MonoBehaviour:
   CameraSide: 1
   CameraDistance: 2
   AvoidObstacles:
-    Enabled: 0
+    Enabled: 1
     CollisionFilter:
       serializedVersion: 2
-      m_Bits: 1
+      m_Bits: 192
     IgnoreTag: 
     CameraRadius: 0.2
     DampingIntoCollision: 0

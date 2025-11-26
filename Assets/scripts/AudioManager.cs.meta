@@ -11,6 +11,7 @@ MonoImporter:
   - leftRolling: {fileID: 8300000, guid: 2c723d450defc2c4ca0b6e9b40e43ca3, type: 3}
   - honking: {fileID: 8300000, guid: c09c12959f522834bb51bafd9286c3e7, type: 3}
   - flapping: {fileID: 8300000, guid: f9dc655b205b885498f44cd1d6da03f2, type: 3}
+  - background: {fileID: 8300000, guid: b7a5c16aa8928f247ae7a33085e2ae49, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

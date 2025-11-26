@@ -2089,6 +2089,7 @@ GameObject:
   - component: {fileID: 1856111542}
   - component: {fileID: 1856111541}
   - component: {fileID: 1856111539}
+  - component: {fileID: 1856111543}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: MainCamera
@@ -2305,6 +2306,14 @@ MonoBehaviour:
     CameraRadius: 0.2
     DampingIntoCollision: 0
     DampingFromCollision: 0.5
+--- !u!81 &1856111543
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1856111536}
+  m_Enabled: 1
 --- !u!1001 &1884008676
 PrefabInstance:
   m_ObjectHideFlags: 0

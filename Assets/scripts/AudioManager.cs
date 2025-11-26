@@ -11,6 +11,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip leftRolling;
     public AudioClip honking;
     public AudioClip flapping;
+    public AudioClip background;
     //public AudioClip background;
 
     /*private void Start()

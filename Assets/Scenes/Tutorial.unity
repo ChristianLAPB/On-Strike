@@ -12937,6 +12937,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -1675988283309299151, guid: 32a491c2736854e46862a35541a9f659, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.94
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 32a491c2736854e46862a35541a9f659, type: 3}
       propertyPath: m_Name
       value: basketballNets

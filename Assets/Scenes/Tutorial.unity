@@ -48915,6 +48915,18 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6949404492290963085, guid: 7491e72208d3ac24ab1843ae3ab2fe07, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6949404492290963085, guid: 7491e72208d3ac24ab1843ae3ab2fe07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0100001255
+      objectReference: {fileID: 0}
+    - target: {fileID: -3329392719308419883, guid: 7491e72208d3ac24ab1843ae3ab2fe07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.49
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7491e72208d3ac24ab1843ae3ab2fe07, type: 3}
       propertyPath: m_Name
       value: birdmart

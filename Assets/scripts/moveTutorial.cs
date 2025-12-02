@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.Windows;
-
+using UnityEngine.EventSystems;
 
 public class moveTutorial : MonoBehaviour
 {
@@ -34,6 +34,7 @@ public class moveTutorial : MonoBehaviour
     bool firstTextDone = false;
     public float requiredForwardDistance = 10f;
     public float requiredBackwardDistance = 10f;
+
 
     public void ShowText(string message, System.Action OnFinish = null)
     {
@@ -256,6 +257,7 @@ public class moveTutorial : MonoBehaviour
         }
     }
     */
-    
+
+ 
 
 }

@@ -1718,7 +1718,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 1000
+  MaxDistance: 500
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -25041,7 +25041,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 1000
+  MaxDistance: 500
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -50643,7 +50643,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: c09c12959f522834bb51bafd9286c3e7, type: 3}
     - target: {fileID: 4872238483368342905, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
       propertyPath: MaxDistance
-      value: 1000
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 4872238483368342905, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
       propertyPath: rolloffMode

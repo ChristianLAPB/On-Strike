@@ -125,7 +125,7 @@ public class playerMovement : MonoBehaviour
     public bool inMotionSound = false;
     public bool turningRight = false;
     public bool turningLeft = false;
-
+    public bool pickUpPackage = false;
     void Start()
     {
         port.ReadTimeout = 25;
@@ -923,6 +923,7 @@ public class playerMovement : MonoBehaviour
 
     private void PickUpPackage(package pkg)
     {
+        pickUpPackage = true;
         packageData = pkg.data;
         currentPackageDelivery = pkg.sourceDelivery;
         Destroy(pkg.gameObject);
@@ -973,6 +974,7 @@ public class playerMovement : MonoBehaviour
         nearbyNPC.hasPackage = false;
         nearbyNPC.hasPackageTalked = false;
         nearbyNPC.deliveryCompleted = true;
+        pickUpPackage = false;
 
         nearbyNPC.TriggerDialogue();
     }

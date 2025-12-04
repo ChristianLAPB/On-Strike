@@ -38,6 +38,17 @@ public class deliverySystem : MonoBehaviour
         {
             testDeliverys.Add(new DeliveryProgress(testDelivery));
         }
+
+        foreach (var progress in testDeliverys)
+        {
+            if (progress.delivery.startImmediately)
+            {
+                SpawnPackageForDelivery(progress.delivery);
+            }
+        }
+
+
+
         UpdateDeliveryUI();
     }
 
@@ -81,6 +92,7 @@ public class deliverySystem : MonoBehaviour
                 obj.currentAmount = obj.requiredAmount;
             }
         }
+        testDeliverys.Remove(progress);
 
         UpdateDeliveryUI();
     }

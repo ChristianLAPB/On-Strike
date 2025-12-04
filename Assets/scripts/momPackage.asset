@@ -33,3 +33,4 @@ MonoBehaviour:
   orderDifficulty: 0
   rewardMoney: 0
   birdIcon: {fileID: 0}
+  spawnPoint: {fileID: 0}

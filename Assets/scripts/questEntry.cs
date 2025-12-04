@@ -13,6 +13,10 @@ public class questEntry : ScriptableObject
     public string deliveryGiverName;
     public string deliveryDescription;
 
+
+    public bool startImmediately = false;
+
+
     public List<DeliveryObjective> objectives;
 
     //public GameObject packagePrefab;
@@ -32,6 +36,9 @@ public class questEntry : ScriptableObject
 
     public float rewardMoney;
     public Texture2D birdIcon;
+
+
+    public Transform spawnPoint;
 
     private void OnValidate()
     {

@@ -18,13 +18,20 @@ public class npcSystem : MonoBehaviour
 
     public int NPCID;
 
+    public DeliveryMarker packageMarker;
+    public DeliveryMarker birdMarker;
+
+    compass compass;
 
     public bool playerInRange = false;
     private bool hasTalked = false;
     public bool hasPackage = false;
     public bool hasPackageTalked = false;
 
+
+
     public questEntry deliveryToGive;
+    //public questEntry expectedDelivery;
 
     public bool giveDeliveryOnFirstTalk = true;
 
@@ -39,6 +46,7 @@ public class npcSystem : MonoBehaviour
         deliveryCompleted = false;
         playerInRange = false;
 
+        compass = FindFirstObjectByType<compass>();
 
     }
 
@@ -75,6 +83,7 @@ public class npcSystem : MonoBehaviour
         if (deliveryCompleted && !hasPackageTalked && deliveryDialogue != null) //Delivery talk
         {
             Debug.Log("TEXTAFTERDEL");
+            compass.RemoveDeliveryMarker(birdMarker);
             dialogueOption = deliveryDialogue;
             hasPackageTalked = true; //Will only play once when the player initally brings package
 
@@ -110,7 +119,9 @@ public class npcSystem : MonoBehaviour
 
         deliveryManager.SpawnPackageForDelivery(dialogue.delivery);
 
- 
+        if (packageMarker != null)
+            compass.AddDeliveryMarker(packageMarker);
+
     }
 
 
@@ -119,6 +130,7 @@ public class npcSystem : MonoBehaviour
     {
         hasPackage = true;
         hasPackageTalked = false;
+       // compass.RemoveDeliveryMarker(birdMarker);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -141,5 +153,12 @@ public class npcSystem : MonoBehaviour
         return playerInRange;
     }
 
+    public void OnCorrectPackagePickedUp()
+    {
+        Debug.Log("SHOWBIRDICON_2");
+        compass.AddDeliveryMarker(birdMarker);
+        compass.RemoveDeliveryMarker(packageMarker);
+    }
+    
 
 }

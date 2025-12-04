@@ -38,6 +38,17 @@ public class deliverySystem : MonoBehaviour
         {
             testDeliverys.Add(new DeliveryProgress(testDelivery));
         }
+
+        foreach (var progress in testDeliverys)
+        {
+            if (progress.delivery.startImmediately)
+            {
+                SpawnPackageForDelivery(progress.delivery);
+            }
+        }
+
+
+
         UpdateDeliveryUI();
     }
 
@@ -81,6 +92,7 @@ public class deliverySystem : MonoBehaviour
                 obj.currentAmount = obj.requiredAmount;
             }
         }
+        testDeliverys.Remove(progress);
 
         UpdateDeliveryUI();
     }
@@ -124,9 +136,11 @@ public class deliverySystem : MonoBehaviour
 
         GameObject go;
 
+        
+       
         if (!delivery.deliverable.scene.IsValid()) 
         {
-            go = Instantiate(delivery.deliverable);
+            go = Instantiate(delivery.deliverable );
         }
         else // It’s a SCENE object
         {
@@ -138,6 +152,7 @@ public class deliverySystem : MonoBehaviour
         if (pkg != null)
         {
             pkg.sourceDelivery = delivery;
+            pkg.deliveryNPC = delivery.deliveryGiver.GetComponent<npcSystem>();
         }
 
     }

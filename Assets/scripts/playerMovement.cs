@@ -934,18 +934,63 @@ public class playerMovement : MonoBehaviour
         var deliveryManager = FindFirstObjectByType<deliverySystem>();
         deliveryManager.MarkObjectivePickedUp(currentPackageDelivery);
 
-
+        /*
         if (currentPackageDelivery.deliveryGiver != null)
         {
+            Debug.Log("SHOWBIRDICON_000");
             npcSystem giver = currentPackageDelivery.deliveryGiver.GetComponent<npcSystem>();
             if (giver != null)
             {
+                Debug.Log("SHOWBIRDICON_111");
+                giver.OnCorrectPackagePickedUp();
                 giver.ReceivePackage();
             }
+        }*/
+
+        npcSystem[] npcs = FindObjectsByType<npcSystem>(
+        FindObjectsInactive.Include,
+        FindObjectsSortMode.None
+        );
+
+        foreach (var npc in npcs)
+        {
+            if (npc.deliveryToGive == currentPackageDelivery)
+            {
+                npc.ReceivePackage();             // Mark hasPackage true
+                npc.OnCorrectPackagePickedUp();   // Add marker
+                break; // stop after first match
+            }
         }
+
+        if (pkg.deliveryNPC != null)
+        {
+            Debug.Log("SHOWBIRDICON_2");
+            pkg.deliveryNPC.OnCorrectPackagePickedUp();
+        }
+            
+
         packageN = null;
         Debug.Log($"Picked up package: {packageData.packageName}");
         Debug.Log("PICKUP");
+    }
+
+    private void NotifyPickup(questEntry delivery)
+    {
+        // Find all NPCs
+        npcSystem[] npcs = FindObjectsByType<npcSystem>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None
+                );
+
+        foreach (var npc in npcs)
+        {
+            // If this NPC is responsible for this delivery
+            if (npc.deliveryToGive == delivery)
+            {
+                npc.OnCorrectPackagePickedUp();
+                return;
+            }
+        }
     }
     /*
     private void DeliverPackage()
@@ -959,7 +1004,7 @@ public class playerMovement : MonoBehaviour
 
         packageData = null; //wipes inventory - will change after tutorial so he can have a carrying capacity
     }*/
-    
+
 
     public void DeliverPackage()
     {

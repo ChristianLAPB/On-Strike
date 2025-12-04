@@ -26,7 +26,7 @@ public class compass : MonoBehaviour
     {
         compassUnit = compassImage.rectTransform.rect.width / 360f;
 
-        AddDeliveryMarker(one);
+       // AddDeliveryMarker(one);
     }
 
    public void AddDeliveryMarker (DeliveryMarker deliveryMarker)
@@ -39,6 +39,18 @@ public class compass : MonoBehaviour
 
     }
 
+    public void RemoveDeliveryMarker(DeliveryMarker deliveryMarker)
+    {
+        if (deliveryMarkers.Contains(deliveryMarker))
+        {
+            if (deliveryMarker.image != null)
+            {
+                Destroy(deliveryMarker.image.gameObject);
+            }
+
+            deliveryMarkers.Remove(deliveryMarker);
+        }
+    }
 
     private void Update()
     {

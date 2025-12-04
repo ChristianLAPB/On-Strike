@@ -35,4 +35,6 @@ MonoBehaviour:
   rewardMoney: 0
   birdIcon: {fileID: 0}
   packageMarkerID: 2
+  runtimeMarker: {fileID: 0}
   spawnPoint: {fileID: 0}
+  markerColor: {r: 0.84313726, g: 0.5254902, b: 0.84313726, a: 1}

@@ -223,7 +223,15 @@ public class playerMovement : MonoBehaviour
         isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.5f , groundMask);
     }
     
-    public questEntry currentPackageDelivery1;
+    
+
+    
+   
+   
+
+
+
+
 
     private float LSMagnitude;
     private float RSMagnitude;
@@ -554,142 +562,7 @@ public class playerMovement : MonoBehaviour
 
         }
 
-        //Vector3 moveWorld = transform.TransformDirection(moving.normalized * moveSpeed * vel);
-
-        //RaycastHit hit;
-        //float playerY = transform.localEulerAngles.y;
-       // bool bothSticksActive = (leftJoyStick.magnitude > 0.1f && rightJoyStick.magnitude > 0.1f);
-
-        //averageM = (leftJoyStick + rightJoyStick) / 2f;
-       // moving = new Vector3(averageM.x, 0, averageM.y);
-        //vel = moving.magnitude;
-
         
-        //float forwardAmount = Mathf.Abs(averageM.y);
-        //float turnAmount = Mathf.Abs(averageM.x);
-
-        //float moveScale = Mathf.Clamp01(forwardAmount - (turnAmount * 0.1f));
-        //moveScale = Mathf.Lerp(0.2f, 1f, moveScale);
-      
-        //float turnScale = Mathf.Lerp(1f, 2.5f, turnAmount);
-
-        //float scaledMoveSpeed = moveSpeed * moveScale;
-
-        /*
-        if (bothSticksActive && leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
-        {
-            //audioManager.PlaySFX(audioManager.rolling);
-            //  Debug.Log("FORWARDS");
-            //player.transform.Translate(moving.normalized * moveSpeed * Time.deltaTime * vel); Can't use transform as it screws with rigidbody - MP
-            move_ = moving.normalized * scaledMoveSpeed * vel;
-            // if turning horizontally without forward input, reduce forward movement heavily
-            if (Mathf.Abs(averageM.x) > 0.4f && Mathf.Abs(averageM.y) < 0.3f)
-            {
-                move_ *= 0.1f; 
-            }
-            if (Physics.SphereCast(transform.position, 0.6f, move_.normalized, out hit, 1f))
-            {
-                angle = Vector3.Angle(hit.normal, Vector3.up);
-                if (angle > 90f && onGround)
-                {
-                    move_ = Vector3.ProjectOnPlane(move_, hit.normal);
-                }
-
-            }
-            //rb.MovePosition(rb.position + transform.TransformDirection(move_));
-            moveWorld = transform.TransformDirection(move_);
-            if (!dashActive)
-            {
-                rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
-            }
-            else
-            {
-                dashTimer -= Time.deltaTime;
-                if (dashTimer <= 0f)
-                {
-                    dashActive = false;
-                }
-            }
-
-            //RIGHT
-            if (bothSticksActive && leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
-            {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * turnScale) * Time.deltaTime * vel, 0);
-                player.transform.Rotate(rotation);
-                isSteering = true;
-                animator.SetInteger("moveInt", 3);
-            }
-            //LEFT
-            else if (bothSticksActive && leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && leftJoyStick.y > 0.5 && rightJoyStick.y > 0.5)
-
-            {
-                Vector3 rotation = new Vector3(0, averageM.x * (rotationSpeed * turnScale) * Time.deltaTime * vel, 0);
-                player.transform.Rotate(rotation);
-                animator.SetInteger("moveInt", 4);
-                isSteering = true;
-            }
-            else
-            {
-                animator.SetInteger("moveInt", 2);
-                isSteering = false;
-            }
-        }
-        else
-        {
-
-            isSteering = false;
-        }
-        if (bothSticksActive && leftJoyStick.y < -0.5 && rightJoyStick.y < -0.5)
-        {
-            //     Debug.Log("BACKWARDS");
-            //player.transform.Translate(Vector3.back * moveSpeed * Time.deltaTime * vel);
-            //rb.MovePosition(rb.position - transform.forward * moveSpeed * vel * Time.deltaTime);
-            rb.linearVelocity = new Vector3(-transform.forward.x * moveSpeed * vel, rb.linearVelocity.y, -transform.forward.z * moveSpeed * vel);
-            animator.SetInteger("moveInt", 7);
-
-        }
-
-        //TURN LEFT
-        if (leftJoyStick.x < -0.2 && rightJoyStick.x < -0.2 && isSteering == false)
-        {
-            //   Debug.Log("TURN LEFT");
-            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * turnScale * Time.deltaTime * vel, 0);
-            player.transform.Rotate(rotation);
-            animator.SetInteger("moveInt", 5);
-            turningLeft = true;
-
-        }
-        else
-        {
-            turningLeft = false;
-        }
-        //TURN RIGHT
-        if (leftJoyStick.x > 0.2 && rightJoyStick.x > 0.2 && isSteering == false)
-        {
-            //Debug.Log("TURN RIGHT");
-            Vector3 rotation = new Vector3(0, averageM.x * rotationSpeed * turnScale * Time.deltaTime * vel, 0);
-            player.transform.Rotate(rotation);
-            animator.SetInteger("moveInt", 6);
-            turningRight = true;
-
-        }
-        else
-        {
-            turningRight = false;
-        }
-
-
-        rb.linearVelocity = new Vector3(moveWorld.x, rb.linearVelocity.y, moveWorld.z);
-
-
-        if (!dashActive)
-            rb.linearVelocity *= (1f - drag * Time.fixedDeltaTime);
-
-        if (!onGround && rb.linearVelocity.y < 0)
-        {
-            rb.AddForce(Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime, ForceMode.VelocityChange);
-        }
-        */
 
         if (!isGliding)
         {
@@ -896,14 +769,28 @@ public class playerMovement : MonoBehaviour
     private packageData packageData;
 
 
+
+    //NEW----------------
+
+
+    private List<packageData> carriedPackages = new List<packageData>();
+    public List<questEntry> currentPackageDeliveries = new List<questEntry>();
+
+
     public void OnInteraction(InputAction.CallbackContext context)
     {
 
         //attempt to deliver a package - it will see if this is the right package in the function
-        if (packageData != null && nearbyNPC != null && nearbyNPC.IsPlayerInRange())
+        if (nearbyNPC != null && nearbyNPC.IsPlayerInRange())
         {
-            DeliverPackage();
-            return;
+            //DeliverPackage();
+            //return;
+            /*
+            bool delivered = DeliverPackage();
+            if (delivered)
+                return;*/
+            bool delivered = DeliverPackageToNPC(nearbyNPC);
+            if (delivered) return;
         }
 
         //talk to NPC
@@ -913,7 +800,7 @@ public class playerMovement : MonoBehaviour
         }
 
         //Pick up a package
-        if (packageN != null && packageData == null)
+        if (packageN != null)
         {
             Debug.Log("PICKUP1");
             PickUpPackage(packageN);
@@ -923,17 +810,49 @@ public class playerMovement : MonoBehaviour
 
     }
 
+    private bool DeliverPackageToNPC(npcSystem npc)
+    {
+        if (carriedPackages.Count == 0) return false;
+
+        for (int i = 0; i < currentPackageDeliveries.Count; i++)
+        {
+            if (currentPackageDeliveries[i].deliveryGiverID == npc.NPCID)
+            {
+                var deliveryManager = FindFirstObjectByType<deliverySystem>();
+                deliveryManager.MarkObjectiveCompleted(currentPackageDeliveries[i]);
+
+                carriedPackages.RemoveAt(i);
+                currentPackageDeliveries.RemoveAt(i);
+
+                npc.hasPackage = false;
+                npc.hasPackageTalked = false;
+                npc.deliveryCompleted = true;
+                npc.TriggerDialogue();
+
+                Debug.Log($"Delivered package to NPC {npc.NPCID}");
+                return true;
+            }
+        }
+
+        Debug.Log("No matching package for this NPC");
+        return false;
+    }
+
     public questEntry currentPackageDelivery;
 
     private void PickUpPackage(package pkg)
     {
         pickUpPackage = true;
-        packageData = pkg.data;
-        currentPackageDelivery = pkg.sourceDelivery;
+        //packageData = pkg.data;
+        //currentPackageDelivery = pkg.sourceDelivery;
+        carriedPackages.Add(pkg.data);
+        currentPackageDeliveries.Add(pkg.sourceDelivery);
+
         Destroy(pkg.gameObject);
 
         var deliveryManager = FindFirstObjectByType<deliverySystem>();
-        deliveryManager.MarkObjectivePickedUp(currentPackageDelivery);
+        //deliveryManager.MarkObjectivePickedUp(currentPackageDelivery);
+        deliveryManager.MarkObjectivePickedUp(pkg.sourceDelivery);
 
         /*
         if (currentPackageDelivery.deliveryGiver != null)
@@ -955,7 +874,8 @@ public class playerMovement : MonoBehaviour
 
         foreach (var npc in npcs)
         {
-            if (npc.deliveryToGive == currentPackageDelivery)
+            //if (npc.deliveryToGive == currentPackageDelivery)
+            if (npc.deliveryToGive == pkg.sourceDelivery)
             {
                 npc.ReceivePackage();             // Mark hasPackage true
                 npc.OnCorrectPackagePickedUp();   // Add marker
@@ -1015,16 +935,16 @@ public class playerMovement : MonoBehaviour
     }*/
 
 
-    public void DeliverPackage()
+    public bool DeliverPackage()
     {
-        if (currentPackageDelivery == null) return;
+        if (currentPackageDelivery == null) return false;
 
 
         //THIS is if the package is NOT the right one
         if (nearbyNPC == null || nearbyNPC.NPCID != currentPackageDelivery.deliveryGiverID)
         {
             Debug.Log("This NPC is NOT the delivery target!!!");
-            return;
+            return false;
         }
 
 
@@ -1043,6 +963,8 @@ public class playerMovement : MonoBehaviour
         pickUpPackage = false;
 
         nearbyNPC.TriggerDialogue();
+
+        return true;
     }
 
 

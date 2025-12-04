@@ -28,7 +28,7 @@ public class npcSystem : MonoBehaviour
     public bool hasPackage = false;
     public bool hasPackageTalked = false;
 
-
+    
 
     public questEntry deliveryToGive;
     //public questEntry expectedDelivery;
@@ -99,7 +99,7 @@ public class npcSystem : MonoBehaviour
             dialogueOption = dialogue;
             hasTalked = true;
 
-            if (giveDeliveryOnFirstTalk)
+            if (giveDeliveryOnFirstTalk && deliveryToGive != null)
             {
                 TryGiveDelivery(dialogue);
             }
@@ -133,7 +133,7 @@ public class npcSystem : MonoBehaviour
 
     public void ReceivePackage()
     {
-        hasPackage = true;
+       // hasPackage = true;
         hasPackageTalked = false;
        // compass.RemoveDeliveryMarker(birdMarker);
     }

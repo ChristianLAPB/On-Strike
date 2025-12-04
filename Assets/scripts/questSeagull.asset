@@ -19,13 +19,13 @@ MonoBehaviour:
   startImmediately: 1
   objectives:
   - objectiveID: 1003
-    objectiveText: get bread
+    objectiveText: Get some Fries
     type: 0
     requiredAmount: 1
     currentAmount: 0
-  deliveryGiverID: 0
+  deliveryGiverID: 3
   deliverable: {fileID: 8392246089307718543, guid: 8f15c9b4db771844fab8932392b4e169, type: 3}
-  deliveryGiver: {fileID: 0}
+  deliveryGiver: {fileID: 8470583364553183255, guid: 34a2ed94792126e4bbd29c2146f17f16, type: 3}
   deliverableLocation: 
   deliveryGiverLocation: 
   timeLimit: 0
@@ -34,4 +34,5 @@ MonoBehaviour:
   orderDifficulty: 0
   rewardMoney: 0
   birdIcon: {fileID: 0}
+  packageMarkerID: 3
   spawnPoint: {fileID: 0}

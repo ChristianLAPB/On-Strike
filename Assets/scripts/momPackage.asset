@@ -16,6 +16,7 @@ MonoBehaviour:
   deliveryName: Moms Package
   deliveryGiverName: Mom
   deliveryDescription: Get package behind building
+  startImmediately: 0
   objectives:
   - objectiveID: 1001
     objectiveText: Amazon Package
@@ -33,4 +34,5 @@ MonoBehaviour:
   orderDifficulty: 0
   rewardMoney: 0
   birdIcon: {fileID: 0}
+  packageMarkerID: 1
   spawnPoint: {fileID: 0}

@@ -16,6 +16,7 @@ MonoBehaviour:
   deliveryName: Sister Ice Cream
   deliveryGiverName: Sister
   deliveryDescription: Get Ice Cream from beach
+  startImmediately: 0
   objectives:
   - objectiveID: 1002
     objectiveText: Ice cream
@@ -33,3 +34,5 @@ MonoBehaviour:
   orderDifficulty: 0
   rewardMoney: 0
   birdIcon: {fileID: 0}
+  packageMarkerID: 2
+  spawnPoint: {fileID: 0}

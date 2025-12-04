@@ -10,6 +10,8 @@ using Unity.VisualScripting;
 public class deliverySystem : MonoBehaviour
 {
 
+    public questEntry currentPackageDelivery;
+
     public GameObject phone;
     public bool phoneOpen = false;
 
@@ -23,7 +25,13 @@ public class deliverySystem : MonoBehaviour
 
     private deliverySystem deliveryManager;
 
+    public List<questEntry> allDeliveries;
+
     
+
+    compass compass;
+
+
     dialogueManager manager; 
     GameObject player; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -32,7 +40,7 @@ public class deliverySystem : MonoBehaviour
         manager = FindFirstObjectByType<dialogueManager>();
         player = GameObject.FindGameObjectWithTag("Player");
         deliveryManager = FindFirstObjectByType<deliverySystem>();
-
+        compass = FindFirstObjectByType<compass>();
 
         for (int i = 0; i < testDeliveryAmount; i++)
         {
@@ -41,12 +49,44 @@ public class deliverySystem : MonoBehaviour
 
         foreach (var progress in testDeliverys)
         {
+            Debug.Log(progress);
             if (progress.delivery.startImmediately)
             {
                 SpawnPackageForDelivery(progress.delivery);
+               
             }
         }
+        foreach (var quest in allDeliveries)
+        {
+            var progress = new DeliveryProgress(quest);
+            testDeliverys.Add(progress);
 
+            // Spawn immediately-starting quests
+            if (quest.startImmediately)
+            {
+                
+                SpawnPackageForDelivery(quest);
+
+                if (quest.runtimeMarker != null)
+                {
+                    var compassInstance = FindFirstObjectByType<compass>();
+                    compassInstance.AddDeliveryMarker(quest.runtimeMarker);
+                }
+                /*
+                var marker = MarkerRegistry.Instance.GetMarker(quest.packageMarkerID);
+                if (marker != null)
+                {
+                    compass.AddDeliveryMarker(marker);
+                    quest.runtimeMarker = marker;
+                   
+                }
+                else
+                {
+                    Debug.LogWarning("Marker not found: " + quest.packageMarkerID);
+                }*/
+            }
+            
+        }
 
 
         UpdateDeliveryUI();

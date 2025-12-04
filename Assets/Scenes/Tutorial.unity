@@ -6736,6 +6736,17 @@ MonoBehaviour:
   testDeliveryAmount: 0
   allDeliveries:
   - {fileID: 11400000, guid: ae374ade74adb704096165805fd72627, type: 2}
+  - {fileID: 11400000, guid: 01c1c28c667194c41827d4e00e09d87a, type: 2}
+  - {fileID: 11400000, guid: 9bd088393b9ab2342adc0eb62a276c56, type: 2}
+  - {fileID: 11400000, guid: 5a38d3c417f5ad64f98d83dfc7204839, type: 2}
+  - {fileID: 11400000, guid: a0308cd6194183c439cc3bca8e083f93, type: 2}
+  - {fileID: 11400000, guid: ebd1a252efabdc349b8b72becdc731f2, type: 2}
+  - {fileID: 11400000, guid: b9d4f898a34e04a4b857f4fbe1fc0830, type: 2}
+  - {fileID: 11400000, guid: 8ad6c9e10a8451a4c8580a89afb98239, type: 2}
+  - {fileID: 11400000, guid: 80640076f4f9c7e4b8a6098df36c3c49, type: 2}
+  - {fileID: 11400000, guid: eaa6d43812cac8947b304cea91fb711f, type: 2}
+  - {fileID: 11400000, guid: 4bacc3cf217526046a7d2770fa812415, type: 2}
+  - {fileID: 11400000, guid: 1ad6d2088cbbe7949aa541c4d44d0547, type: 2}
   animator1: {fileID: 858073173}
   deliveriesCompleted: 0
   deliveryAmount: {fileID: 621459384}
@@ -54046,7 +54057,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fed994c6b9b8c6548aed1fac5f0d3517, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -58.57
+      value: -58.7
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: fed994c6b9b8c6548aed1fac5f0d3517, type: 3}
       propertyPath: m_LocalRotation.w

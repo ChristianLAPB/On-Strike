@@ -31,8 +31,11 @@ public class deliverySystem : MonoBehaviour
 
     public Animator animator1;
 
+    public int deliveriesCompleted = 0;
+
     compass compass;
 
+    public TMP_Text deliveryAmount;
 
     dialogueManager manager; 
     GameObject player; 
@@ -145,7 +148,7 @@ public class deliverySystem : MonoBehaviour
             }
         }
         testDeliverys.Remove(progress);
-
+        deliveriesCompleted += 1;
         UpdateDeliveryUI();
     }
 
@@ -230,8 +233,11 @@ public class deliverySystem : MonoBehaviour
             phone.SetActive(false);
             animator1.SetBool("isOpen", false);
         }
-           
-        
+
+
+        deliveryAmount.text = "Deliveries completed: " + deliveriesCompleted.ToString();
+
+
     }
 
     public void OnPhone(InputAction.CallbackContext context)

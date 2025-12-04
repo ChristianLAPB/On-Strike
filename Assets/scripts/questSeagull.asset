@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: questSeagull
   m_EditorClassIdentifier: 
   deliveryID: 003
-  deliveryName: Get some Bread
+  deliveryName: Fries For Seagull
   deliveryGiverName: Seagull
-  deliveryDescription: Get some bread
+  deliveryDescription: Get some Fries
   startImmediately: 1
   objectives:
   - objectiveID: 1003
@@ -35,4 +35,6 @@ MonoBehaviour:
   rewardMoney: 0
   birdIcon: {fileID: 0}
   packageMarkerID: 3
+  runtimeMarker: {fileID: 0}
   spawnPoint: {fileID: 0}
+  markerColor: {r: 0.7137255, g: 0.9607843, b: 0.85882354, a: 1}

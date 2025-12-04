@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 488140146425882022}
   - component: {fileID: 4759536022399577077}
   - component: {fileID: 2448622240437861944}
+  - component: {fileID: 1987406381631484811}
   m_Layer: 0
   m_Name: Package 1
   m_TagString: package
@@ -71,6 +72,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data: {fileID: 11400000, guid: 7913f372ec540bf4c8313987ea76b7d1, type: 2}
   sourceDelivery: {fileID: 0}
+  deliveryNPC: {fileID: 1262777505179063098, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
+--- !u!114 &1987406381631484811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8833968071158416348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b86ac057e2d5c46b70c8cb41d9c1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: 10b0477e4932ba247b34931c684dc8de, type: 3}
+  image: {fileID: 0}
 --- !u!1001 &6613420796954449363
 PrefabInstance:
   m_ObjectHideFlags: 0

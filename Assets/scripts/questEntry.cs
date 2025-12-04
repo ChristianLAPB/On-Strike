@@ -33,6 +33,9 @@ public class questEntry : ScriptableObject
     public float rewardMoney;
     public Texture2D birdIcon;
 
+
+    public Transform spawnPoint;
+
     private void OnValidate()
     {
         if(string.IsNullOrEmpty(deliveryID))

@@ -124,9 +124,11 @@ public class deliverySystem : MonoBehaviour
 
         GameObject go;
 
+        
+       
         if (!delivery.deliverable.scene.IsValid()) 
         {
-            go = Instantiate(delivery.deliverable);
+            go = Instantiate(delivery.deliverable );
         }
         else // It’s a SCENE object
         {
@@ -138,6 +140,7 @@ public class deliverySystem : MonoBehaviour
         if (pkg != null)
         {
             pkg.sourceDelivery = delivery;
+            pkg.deliveryNPC = delivery.deliveryGiver.GetComponent<npcSystem>();
         }
 
     }

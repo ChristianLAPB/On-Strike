@@ -1,11 +1,13 @@
 using NUnit.Framework;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.AccessControl;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro;
-using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class deliverySystem : MonoBehaviour
 {
@@ -27,7 +29,7 @@ public class deliverySystem : MonoBehaviour
 
     public List<questEntry> allDeliveries;
 
-    
+    public Animator animator1;
 
     compass compass;
 
@@ -67,12 +69,7 @@ public class deliverySystem : MonoBehaviour
                 
                 SpawnPackageForDelivery(quest);
 
-                if (quest.runtimeMarker != null)
-                {
-                    var compassInstance = FindFirstObjectByType<compass>();
-                    compassInstance.AddDeliveryMarker(quest.runtimeMarker);
-                }
-                /*
+
                 var marker = MarkerRegistry.Instance.GetMarker(quest.packageMarkerID);
                 if (marker != null)
                 {
@@ -83,7 +80,7 @@ public class deliverySystem : MonoBehaviour
                 else
                 {
                     Debug.LogWarning("Marker not found: " + quest.packageMarkerID);
-                }*/
+                }
             }
             
         }
@@ -104,16 +101,31 @@ public class deliverySystem : MonoBehaviour
         foreach (var delivery in testDeliverys)
         {
             GameObject entry = Instantiate(deliveryEntrePrefab, deliveryListContent);
+
+            
+
             TMP_Text deliveryNameText = entry.transform.Find("deliveryNameText").GetComponent<TMP_Text>();
             Transform objectiveList = entry.transform.Find("ObjectiveList");
 
-            deliveryNameText.text = delivery.delivery.name;
+            deliveryNameText.text = delivery.delivery.deliveryName;
 
-            foreach(var objective in delivery.objectives)
+            Image colorBlock = entry.transform.Find("deliveryNameText/colorBlock")?.GetComponent<Image>();
+            if (colorBlock != null)
             {
+                Debug.Log("colorBlock found!");
+                colorBlock.color = delivery.delivery.markerColor;
+            }
+            else
+            {
+                Debug.Log("colorBlock not found!");
+            }
+            foreach (var objective in delivery.objectives)
+            {
+                
                 GameObject objTextGo = Instantiate(objectiveTextPrefab, objectiveList);
                 TMP_Text objText = objTextGo.GetComponent<TMP_Text>();
                 objText.text = $"{objective.objectiveText} ({objective.currentAmount}/{objective.requiredAmount})";
+
             }
 
 
@@ -197,7 +209,7 @@ public class deliverySystem : MonoBehaviour
 
     }
 
-    public Animator animator;
+   
    
   
     void Update()
@@ -206,11 +218,19 @@ public class deliverySystem : MonoBehaviour
         {
             phone.SetActive(false);
             phoneOpen = false;
+            animator1.SetBool("isOpen", false);
         }
         else if (phoneOpen)
+        {
             phone.SetActive(true);
+            animator1.SetBool("isOpen", true);
+        }
         else
+        {
             phone.SetActive(false);
+            animator1.SetBool("isOpen", false);
+        }
+           
         
     }
 

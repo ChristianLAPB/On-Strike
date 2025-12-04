@@ -51,7 +51,7 @@ public class questEntry : ScriptableObject
         }
     }
 
-   
+    public Color markerColor;
 
 }
 [System.Serializable]

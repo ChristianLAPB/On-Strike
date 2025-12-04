@@ -37,6 +37,9 @@ public class questEntry : ScriptableObject
     public float rewardMoney;
     public Texture2D birdIcon;
 
+    public string packageMarkerID;
+
+    public DeliveryMarker runtimeMarker;
 
     public Transform spawnPoint;
 

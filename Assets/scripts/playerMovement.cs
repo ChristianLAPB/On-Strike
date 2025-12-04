@@ -222,7 +222,8 @@ public class playerMovement : MonoBehaviour
     {
         isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.5f , groundMask);
     }
-
+    
+    public questEntry currentPackageDelivery1;
 
     private float LSMagnitude;
     private float RSMagnitude;
@@ -961,18 +962,26 @@ public class playerMovement : MonoBehaviour
                 break; // stop after first match
             }
         }
+        compass compassInstance = FindFirstObjectByType<compass>();
+        if (pkg.sourceDelivery.runtimeMarker != null)
+        {
+            compassInstance.RemoveDeliveryMarker(pkg.sourceDelivery.runtimeMarker);
+            pkg.sourceDelivery.runtimeMarker = null;
+        }
 
         if (pkg.deliveryNPC != null)
         {
             Debug.Log("SHOWBIRDICON_2");
             pkg.deliveryNPC.OnCorrectPackagePickedUp();
         }
-            
+        
 
         packageN = null;
         Debug.Log($"Picked up package: {packageData.packageName}");
         Debug.Log("PICKUP");
     }
+
+    
 
     private void NotifyPickup(questEntry delivery)
     {

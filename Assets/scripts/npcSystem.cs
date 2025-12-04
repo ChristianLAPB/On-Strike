@@ -98,7 +98,12 @@ public class npcSystem : MonoBehaviour
         {
             dialogueOption = dialogue;
             hasTalked = true;
-            TryGiveDelivery(dialogue); //Give the quest if there is one
+
+            if (giveDeliveryOnFirstTalk)
+            {
+                TryGiveDelivery(dialogue);
+            }
+             //Give the quest if there is one
         }
         else if (afterFirstDialogue != null)
         {

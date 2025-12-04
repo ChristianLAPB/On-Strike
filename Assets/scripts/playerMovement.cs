@@ -897,18 +897,21 @@ public class playerMovement : MonoBehaviour
 
     public void OnInteraction(InputAction.CallbackContext context)
     {
-        if (nearbyNPC != null && nearbyNPC.IsPlayerInRange())
-        {
-            nearbyNPC.Interact();
-        }
 
+        //attempt to deliver a package - it will see if this is the right package in the function
         if (packageData != null && nearbyNPC != null && nearbyNPC.IsPlayerInRange())
         {
             DeliverPackage();
             return;
         }
 
-        
+        //talk to NPC
+        if (nearbyNPC != null && nearbyNPC.IsPlayerInRange())
+        {
+            nearbyNPC.Interact();
+        }
+
+        //Pick up a package
         if (packageN != null && packageData == null)
         {
             Debug.Log("PICKUP1");
@@ -961,6 +964,15 @@ public class playerMovement : MonoBehaviour
     public void DeliverPackage()
     {
         if (currentPackageDelivery == null) return;
+
+
+        //THIS is if the package is NOT the right one
+        if (nearbyNPC == null || nearbyNPC.NPCID != currentPackageDelivery.deliveryGiverID)
+        {
+            Debug.Log("This NPC is NOT the delivery target!!!");
+            return;
+        }
+
 
         Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
 

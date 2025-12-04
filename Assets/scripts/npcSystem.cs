@@ -16,6 +16,8 @@ public class npcSystem : MonoBehaviour
     private dialogueManager manager;
     private GameObject player;
 
+    public int NPCID;
+
 
     public bool playerInRange = false;
     private bool hasTalked = false;

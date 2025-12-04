@@ -31168,7 +31168,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 899432248}
   m_HandleRect: {fileID: 899432247}
   m_Direction: 0
-  m_Value: -0.000005385455
+  m_Value: 0
   m_Size: 0.9716794
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -50626,9 +50626,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1262777505179063098, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
+      propertyPath: NPCID
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262777505179063098, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
       propertyPath: dialogue.delivery
       value: 
       objectReference: {fileID: 11400000, guid: 6a21cab53dab70142a4a6d922e6021b5, type: 2}
+    - target: {fileID: 1262777505179063098, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
+      propertyPath: giveDeliveryOnFirstTalk
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1262777505179063098, guid: ae40bc7443d8c2742bd3fbbf4287ec10, type: 3}
       propertyPath: deliveryDialogue.sentences.Array.size
       value: 2
@@ -50725,6 +50733,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3752856927261051182, guid: f2ce313bd4a66b4469f3c5212e087708, type: 3}
+      propertyPath: NPCID
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3752856927261051182, guid: f2ce313bd4a66b4469f3c5212e087708, type: 3}
+      propertyPath: deliveryCompleted
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3752856927261051182, guid: f2ce313bd4a66b4469f3c5212e087708, type: 3}
       propertyPath: deliveryDialogue.name
       value: Sister

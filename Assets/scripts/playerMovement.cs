@@ -42,7 +42,7 @@ public class playerMovement : MonoBehaviour
     public float stopTurnSpeed = 10f;
 
     //jump vars
-    public float jumpForce = 7f;
+    public float jumpForce = 65f;
     public int maxJumps = 2;
     private int jumpCount = 0;
     public bool onGround = true;
@@ -694,6 +694,8 @@ public class playerMovement : MonoBehaviour
         Vector3 v = rb.linearVelocity;
         v.y = 0f;
         rb.linearVelocity = v;
+
+
         if (onGround == true)
         {
             animator.SetInteger("jumpInt", 1);
@@ -702,7 +704,18 @@ public class playerMovement : MonoBehaviour
         {
             animator.SetInteger("jumpInt", 2);
         }
+
+
         rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+
+        Vector3 horizontal = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+
+        if (horizontal.magnitude < 1f) 
+        {
+            float forwardBoost = 5f;   
+            rb.AddForce(transform.forward * forwardBoost, ForceMode.Impulse);
+        }
+
         jumpCount++;
         onGround = false;
        // Debug.Log("Jump executed. jumpCount = " + jumpCount);

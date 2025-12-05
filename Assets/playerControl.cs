@@ -470,6 +470,33 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""LeftTriggerB"",
+                    ""type"": ""Button"",
+                    ""id"": ""f5ec7efd-890d-4161-b822-5c223db1ad38"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""RightTriggerB"",
+                    ""type"": ""Button"",
+                    ""id"": ""14947ece-81a3-4286-98d4-accbbb8850bf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""CameraH"",
+                    ""type"": ""Value"",
+                    ""id"": ""ea79cdfe-c27d-4e18-b004-5498090b7525"",
+                    ""expectedControlType"": ""Axis"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -538,6 +565,61 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
                     ""action"": ""Phone"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5dd30f37-e5ae-4820-91c0-5ad1d352c5f8"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";xbox;switchpro;ps4 controller;Keyboard"",
+                    ""action"": ""LeftTriggerB"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1835f458-f59b-421c-901c-f971b496260b"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";ps4 controller;switchpro;xbox;Keyboard"",
+                    ""action"": ""RightTriggerB"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""0d22bc33-5f56-4f20-82b4-26428cd7c31f"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraH"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""977fe366-646e-4610-a791-ce93b34f31dc"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraH"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""4f9f6131-553e-4536-a0e2-ad6798adf738"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CameraH"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         },
@@ -656,6 +738,9 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         m_movement_Glide = m_movement.FindAction("Glide", throwIfNotFound: true);
         m_movement_Interact = m_movement.FindAction("Interact", throwIfNotFound: true);
         m_movement_Phone = m_movement.FindAction("Phone", throwIfNotFound: true);
+        m_movement_LeftTriggerB = m_movement.FindAction("LeftTriggerB", throwIfNotFound: true);
+        m_movement_RightTriggerB = m_movement.FindAction("RightTriggerB", throwIfNotFound: true);
+        m_movement_CameraH = m_movement.FindAction("CameraH", throwIfNotFound: true);
         // New action map
         m_Newactionmap = asset.FindActionMap("New action map", throwIfNotFound: true);
         m_Newactionmap_Newaction = m_Newactionmap.FindAction("New action", throwIfNotFound: true);
@@ -847,6 +932,9 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
     private readonly InputAction m_movement_Glide;
     private readonly InputAction m_movement_Interact;
     private readonly InputAction m_movement_Phone;
+    private readonly InputAction m_movement_LeftTriggerB;
+    private readonly InputAction m_movement_RightTriggerB;
+    private readonly InputAction m_movement_CameraH;
     /// <summary>
     /// Provides access to input actions defined in input action map "movement".
     /// </summary>
@@ -882,6 +970,18 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "movement/Phone".
         /// </summary>
         public InputAction @Phone => m_Wrapper.m_movement_Phone;
+        /// <summary>
+        /// Provides access to the underlying input action "movement/LeftTriggerB".
+        /// </summary>
+        public InputAction @LeftTriggerB => m_Wrapper.m_movement_LeftTriggerB;
+        /// <summary>
+        /// Provides access to the underlying input action "movement/RightTriggerB".
+        /// </summary>
+        public InputAction @RightTriggerB => m_Wrapper.m_movement_RightTriggerB;
+        /// <summary>
+        /// Provides access to the underlying input action "movement/CameraH".
+        /// </summary>
+        public InputAction @CameraH => m_Wrapper.m_movement_CameraH;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -926,6 +1026,15 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
             @Phone.started += instance.OnPhone;
             @Phone.performed += instance.OnPhone;
             @Phone.canceled += instance.OnPhone;
+            @LeftTriggerB.started += instance.OnLeftTriggerB;
+            @LeftTriggerB.performed += instance.OnLeftTriggerB;
+            @LeftTriggerB.canceled += instance.OnLeftTriggerB;
+            @RightTriggerB.started += instance.OnRightTriggerB;
+            @RightTriggerB.performed += instance.OnRightTriggerB;
+            @RightTriggerB.canceled += instance.OnRightTriggerB;
+            @CameraH.started += instance.OnCameraH;
+            @CameraH.performed += instance.OnCameraH;
+            @CameraH.canceled += instance.OnCameraH;
         }
 
         /// <summary>
@@ -955,6 +1064,15 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
             @Phone.started -= instance.OnPhone;
             @Phone.performed -= instance.OnPhone;
             @Phone.canceled -= instance.OnPhone;
+            @LeftTriggerB.started -= instance.OnLeftTriggerB;
+            @LeftTriggerB.performed -= instance.OnLeftTriggerB;
+            @LeftTriggerB.canceled -= instance.OnLeftTriggerB;
+            @RightTriggerB.started -= instance.OnRightTriggerB;
+            @RightTriggerB.performed -= instance.OnRightTriggerB;
+            @RightTriggerB.canceled -= instance.OnRightTriggerB;
+            @CameraH.started -= instance.OnCameraH;
+            @CameraH.performed -= instance.OnCameraH;
+            @CameraH.canceled -= instance.OnCameraH;
         }
 
         /// <summary>
@@ -1296,6 +1414,27 @@ public partial class @PlayerControl: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPhone(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "LeftTriggerB" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLeftTriggerB(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RightTriggerB" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRightTriggerB(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CameraH" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCameraH(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "New action map" which allows adding and removing callbacks.

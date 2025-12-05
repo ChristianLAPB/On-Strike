@@ -7,6 +7,7 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Timeline;
 using UnityEngine.UI;
 
 public class deliverySystem : MonoBehaviour
@@ -37,6 +38,19 @@ public class deliverySystem : MonoBehaviour
 
     public TMP_Text deliveryAmount;
 
+
+    public float minSpawnDelay = 10f;
+    public float maxSpawnDelay = 20f;
+
+    private List<questEntry> pendingInstantDeliveries = new();
+    private bool isSpawningDeliveries = false;
+
+
+    private List<DeliveryProgress> pendingDeliveries = new();
+    private List<DeliveryProgress> activeDeliveries = new();
+
+
+
     dialogueManager manager; 
     GameObject player; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -44,53 +58,114 @@ public class deliverySystem : MonoBehaviour
     {
         manager = FindFirstObjectByType<dialogueManager>();
         player = GameObject.FindGameObjectWithTag("Player");
-        deliveryManager = FindFirstObjectByType<deliverySystem>();
+        deliveryManager = this;
         compass = FindFirstObjectByType<compass>();
 
+        foreach(var quest in allDeliveries)
+{
+            var progress = new DeliveryProgress(quest);
+
+            if (quest.startImmediately)
+                pendingDeliveries.Add(progress); // will be staggered
+            else
+                testDeliverys.Add(progress);      // normal deliveries
+
+        }
+
+        /*
+        // Build the list ONCE
+        testDeliverys.Clear();
+
+        // Add test deliveries
         for (int i = 0; i < testDeliveryAmount; i++)
         {
             testDeliverys.Add(new DeliveryProgress(testDelivery));
         }
 
+        // Add all main deliveries
+        foreach (var quest in allDeliveries)
+        {
+            testDeliverys.Add(new DeliveryProgress(quest));
+        }
+
+        // Now process startImmediately deliveries
         foreach (var progress in testDeliverys)
         {
-            Debug.Log(progress);
             if (progress.delivery.startImmediately)
             {
                 SpawnPackageForDelivery(progress.delivery);
-               
-            }
-        }
-        foreach (var quest in allDeliveries)
-        {
-            var progress = new DeliveryProgress(quest);
-            testDeliverys.Add(progress);
 
-            // Spawn immediately-starting quests
-            if (quest.startImmediately)
-            {
-                
-                SpawnPackageForDelivery(quest);
-
-
-                var marker = MarkerRegistry.Instance.GetMarker(quest.packageMarkerID);
+                // Add marker for package
+                var marker = MarkerRegistry.Instance.GetMarker(progress.delivery.packageMarkerID);
                 if (marker != null)
                 {
                     compass.AddDeliveryMarker(marker);
-                    quest.runtimeMarker = marker;
-                   
-                }
-                else
-                {
-                    Debug.LogWarning("Marker not found: " + quest.packageMarkerID);
+                    progress.delivery.runtimeMarker = marker;
                 }
             }
-            
         }
-
+        */
+        StartCoroutine(StaggerStartImmediateDeliveries());
 
         UpdateDeliveryUI();
+
     }
+
+    [SerializeField] private float delayBetweenStarts = 10f; // seconds
+
+    private void AddDeliveryMarkerForDelivery(questEntry delivery)
+    {
+        // Get the original scene marker from the registry
+        var originalMarker = MarkerRegistry.Instance.GetMarker(delivery.packageMarkerID);
+        if (originalMarker == null)
+        {
+            Debug.LogWarning("Marker not found: " + delivery.packageMarkerID);
+            return;
+        }
+
+        // Instantiate a new copy in the scene
+        DeliveryMarker runtimeMarker = Instantiate(originalMarker, originalMarker.transform.parent);
+
+        // Assign it to the delivery
+        delivery.runtimeMarker = runtimeMarker;
+
+        // Add it to the compass
+        compass.AddDeliveryMarker(runtimeMarker);
+    }
+
+    private IEnumerator StaggerStartImmediateDeliveries()
+    {
+        while (pendingDeliveries.Count > 0)
+        {
+            var next = pendingDeliveries[0];
+            pendingDeliveries.RemoveAt(0);
+
+            activeDeliveries.Add(next);
+            testDeliverys.Add(next); // add to main list for UI
+
+            // Spawn package
+            SpawnPackageForDelivery(next.delivery);
+
+            // Show the marker when it becomes available
+            var marker = MarkerRegistry.Instance.GetMarker(next.delivery.packageMarkerID);
+            if (marker != null)
+            {
+                compass.AddDeliveryMarker(marker);
+                next.delivery.runtimeMarker = marker;
+            }
+            else
+            {
+                Debug.LogWarning("Marker not found: " + next.delivery.packageMarkerID);
+            }
+
+            // Update UI
+            UpdateDeliveryUI();
+
+            yield return new WaitForSeconds(delayBetweenStarts);
+        }
+    }
+
+
 
     public void UpdateDeliveryUI()
     {

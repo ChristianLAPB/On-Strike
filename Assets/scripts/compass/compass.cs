@@ -31,14 +31,25 @@ public class compass : MonoBehaviour
 
    public void AddDeliveryMarker (DeliveryMarker deliveryMarker)
     {
+
+        if (deliveryMarker.image != null)
+        {
+            Debug.LogWarning("Tried to add marker twice: " + deliveryMarker.markerID);
+            return;
+        }
+
         GameObject newMarker = Instantiate(iconPrefab, compassImage.transform);
         deliveryMarker.image = newMarker.GetComponent<Image>();
         deliveryMarker.image.sprite = deliveryMarker.icon;
 
-        deliveryMarkers.Add(deliveryMarker);    
+        deliveryMarkers.Add(deliveryMarker);
+        
+       // DeliveryMarker marker = ScriptableObject.Instantiate(deliveryMarker);
+
+       
 
     }
-
+    
     public void RemoveDeliveryMarker(DeliveryMarker deliveryMarker)
     {
         if (deliveryMarkers.Contains(deliveryMarker))

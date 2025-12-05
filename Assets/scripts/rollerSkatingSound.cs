@@ -48,7 +48,7 @@ public class rollerSKating : MonoBehaviour
         else
         {
             rolling.SetActive(false);
-            Debug.Log("Stopped Roller Skates");
+       //     Debug.Log("Stopped Roller Skates");
         }
         /*if (leftJoyStick.y > 0.1 && rightJoyStick.y > 0.1)
         {

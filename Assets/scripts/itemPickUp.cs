@@ -17,13 +17,20 @@ public class itemPickUp : MonoBehaviour
     {
         if (playerMSound.pickUpPackage == true)
         {
-            itemPickedUp.SetActive(true);
-            Debug.Log("item sound played");
+           // if (itemPickedUp != null)
+            {
+                itemPickedUp.SetActive(true);
+                Debug.Log("item sound played");
+            }
         }
         else
         {
-            itemPickedUp.SetActive(false);
-            Debug.Log("item sound not played");
+          //  if (itemPickedUp != null)
+            {
+                itemPickedUp.SetActive(false);
+                Debug.Log("item sound not played");
+            }
+            
         }
     }
 }

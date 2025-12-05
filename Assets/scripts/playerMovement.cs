@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO.Ports;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -120,7 +121,9 @@ public class playerMovement : MonoBehaviour
 
     SerialPort port = new SerialPort("COM3", 9600);
 
+    public AudioClip honkClip;
 
+    public AudioSource audioSource;
 
     public bool inMotionSound = false;
     public bool turningRight = false;
@@ -128,7 +131,7 @@ public class playerMovement : MonoBehaviour
     public bool pickUpPackage = false;
     void Start()
     {
-        port.ReadTimeout = 25;
+        port.ReadTimeout = 15;
         try
         {
             port.Open();
@@ -190,10 +193,11 @@ public class playerMovement : MonoBehaviour
             try
             {
                 string message = port.ReadLine();
-                if (message.Trim() == "HONK")
+                if (message.Trim() == "H")
                 {
                     honk.SetActive(true);
                     SendLCDMessage("honkk!");
+                    audioSource.PlayOneShot(honkClip);
                 }
             }
             catch (System.TimeoutException)
@@ -314,7 +318,7 @@ public class playerMovement : MonoBehaviour
         bool hitWallThisFrame = false;
         bool isAgainstWall = false;
         checkOnGround();
-        Debug.Log("On Ground: " + isGrounded);
+      //  Debug.Log("On Ground: " + isGrounded);
 
         
         Vector3 inputWorld = transform.rotation * moveInput_N;
@@ -783,9 +787,6 @@ public class playerMovement : MonoBehaviour
 
 
 
-    //NEW----------------
-
-
     private List<packageData> carriedPackages = new List<packageData>();
     public List<questEntry> currentPackageDeliveries = new List<questEntry>();
 
@@ -796,12 +797,7 @@ public class playerMovement : MonoBehaviour
         //attempt to deliver a package - it will see if this is the right package in the function
         if (nearbyNPC != null && nearbyNPC.IsPlayerInRange())
         {
-            //DeliverPackage();
-            //return;
-            /*
-            bool delivered = DeliverPackage();
-            if (delivered)
-                return;*/
+          
             bool delivered = DeliverPackageToNPC(nearbyNPC);
             if (delivered) return;
         }
@@ -864,7 +860,7 @@ public class playerMovement : MonoBehaviour
         Destroy(pkg.gameObject);
 
         var deliveryManager = FindFirstObjectByType<deliverySystem>();
-        //deliveryManager.MarkObjectivePickedUp(currentPackageDelivery);
+       
         deliveryManager.MarkObjectivePickedUp(pkg.sourceDelivery);
 
         /*
@@ -890,9 +886,9 @@ public class playerMovement : MonoBehaviour
             //if (npc.deliveryToGive == currentPackageDelivery)
             if (npc.deliveryToGive == pkg.sourceDelivery)
             {
-                npc.ReceivePackage();             // Mark hasPackage true
-                npc.OnCorrectPackagePickedUp();   // Add marker
-                break; // stop after first match
+                npc.ReceivePackage();           
+                npc.OnCorrectPackagePickedUp();   
+                break; // stop after first match onnly one
             }
         }
         compass compassInstance = FindFirstObjectByType<compass>();
@@ -915,25 +911,6 @@ public class playerMovement : MonoBehaviour
     }
 
     
-
-    private void NotifyPickup(questEntry delivery)
-    {
-        // Find all NPCs
-        npcSystem[] npcs = FindObjectsByType<npcSystem>(
-            FindObjectsInactive.Include,
-            FindObjectsSortMode.None
-                );
-
-        foreach (var npc in npcs)
-        {
-            // If this NPC is responsible for this delivery
-            if (npc.deliveryToGive == delivery)
-            {
-                npc.OnCorrectPackagePickedUp();
-                return;
-            }
-        }
-    }
     /*
     private void DeliverPackage()
     {
@@ -953,7 +930,7 @@ public class playerMovement : MonoBehaviour
         if (currentPackageDelivery == null) return false;
 
 
-        //THIS is if the package is NOT the right one
+        //THIS is if the package is NOT the right one!!!
         if (nearbyNPC == null || nearbyNPC.NPCID != currentPackageDelivery.deliveryGiverID)
         {
             Debug.Log("This NPC is NOT the delivery target!!!");

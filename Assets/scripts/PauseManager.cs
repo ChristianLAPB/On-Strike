@@ -13,8 +13,8 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {
-        //press x or a to pause
-        if (UnityEngine.InputSystem.Gamepad.current?.buttonSouth.wasPressedThisFrame == true)
+        //press left to pause
+        if (UnityEngine.InputSystem.Gamepad.current?.buttonWest.wasPressedThisFrame == true)
         {
             TogglePause();
         }

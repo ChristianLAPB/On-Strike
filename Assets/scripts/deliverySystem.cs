@@ -32,6 +32,8 @@ public class deliverySystem : MonoBehaviour
     public Animator animator1;
 
     public int deliveriesCompleted = 0;
+    public static int finalDeliveriesCompleted = 0;
+
 
     compass compass;
 
@@ -149,6 +151,7 @@ public class deliverySystem : MonoBehaviour
         }
         testDeliverys.Remove(progress);
         deliveriesCompleted += 1;
+        finalDeliveriesCompleted = deliveriesCompleted;
         UpdateDeliveryUI();
     }
 
@@ -197,7 +200,7 @@ public class deliverySystem : MonoBehaviour
         {
             go = Instantiate(delivery.deliverable );
         }
-        else // It’s a SCENE object
+        else // Itï¿½s a SCENE object
         {
             go = delivery.deliverable;
             go.SetActive(true);

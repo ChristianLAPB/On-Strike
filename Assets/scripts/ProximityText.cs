@@ -5,7 +5,7 @@ public class ProximityText : MonoBehaviour
 {
     public Canvas worldCanvas;
     public TMP_Text promptText;
-    public string message = "Press X to interact";
+    public string message = "Press X or A to interact";
 
     public bool faceCamera = true;
 

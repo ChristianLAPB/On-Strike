@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4768e7255cee448a533579f1966ca4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -376.04
+      value: -554
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4768e7255cee448a533579f1966ca4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4768e7255cee448a533579f1966ca4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -45.31
+      value: 94
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a4768e7255cee448a533579f1966ca4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -98,7 +98,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2

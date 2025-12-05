@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7713662771677330703
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -331.36
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35669994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -67.52
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      propertyPath: m_Name
+      value: NPC_eagle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3526117778362257234}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9175403190603944500}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7782664048569144122}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1623580845500055674}
+  m_SourcePrefab: {fileID: 100100000, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+--- !u!1 &7479641968892854366 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4b39feac1b864e2418b131f90bec6686, type: 3}
+  m_PrefabInstance: {fileID: 7713662771677330703}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3526117778362257234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479641968892854366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0c57390168fb4f9b05e8607d2a4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue:
+    name: Eagle
+    sentences:
+    - 'Hey you! Canadian bird! Did you hear about the fair by the pier? There''s
+      going to be a firework show! '
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterFirstDialogue:
+    name: Eagle
+    sentences:
+    - Know what? I should get a firework and participate. I am a big loud American
+      after all!!!!!!! I don't know where I'd find one though...
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryDialogue:
+    name: Eagle
+    sentences:
+    - 'No way! You found one! Thanks Canadian bird! '
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterDeliveryDialogue:
+    name: Eagle
+    sentences:
+    - Hopefully I don't shoot this at someone.
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryCompleted: 0
+  NPCID: 9
+  packageMarker: {fileID: 0}
+  birdMarker: {fileID: 7782664048569144122}
+  playerInRange: 0
+  hasPackage: 0
+  hasPackageTalked: 0
+  deliveryToGive: {fileID: 11400000, guid: b9d4f898a34e04a4b857f4fbe1fc0830, type: 2}
+  giveDeliveryOnFirstTalk: 1
+--- !u!136 &9175403190603944500
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479641968892854366}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 4.7584867
+  m_Height: 9.5169735
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.0955548, z: 0}
+--- !u!114 &7782664048569144122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479641968892854366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b86ac057e2d5c46b70c8cb41d9c1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: 63f435e35846e9046ace1ae030bd5083, type: 3}
+  image: {fileID: 0}
+  markerID: 
+--- !u!82 &1623580845500055674
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7479641968892854366}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: dd51c10befe53e54586ac39915280d34, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 75
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

@@ -1,0 +1,256 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2253595515384859407
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -344.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35669994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -31.2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      propertyPath: m_Name
+      value: NPC_raven
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7575632062164438151}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 419644157426162066}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4487519823204177915}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5357848913728999203}
+  m_SourcePrefab: {fileID: 100100000, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+--- !u!1 &1407103302132348510 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e6c6e5af5c9002a42a39a3fb85e7879b, type: 3}
+  m_PrefabInstance: {fileID: 2253595515384859407}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7575632062164438151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407103302132348510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0c57390168fb4f9b05e8607d2a4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue:
+    name: Raven
+    sentences:
+    - Hi, I just got accepted into Carleton University I can't wait!
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterFirstDialogue:
+    name: Raven
+    sentences:
+    - Apparently it's quite far away...
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryDialogue:
+    name: Raven
+    sentences:
+    - YAY! Merch just what I want before I head to uni!
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterDeliveryDialogue:
+    name: Raven
+    sentences:
+    - Yay I love Carleton
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryCompleted: 0
+  NPCID: 14
+  packageMarker: {fileID: 0}
+  birdMarker: {fileID: 4487519823204177915}
+  playerInRange: 0
+  hasPackage: 0
+  hasPackageTalked: 0
+  deliveryToGive: {fileID: 11400000, guid: 4bacc3cf217526046a7d2770fa812415, type: 2}
+  giveDeliveryOnFirstTalk: 1
+--- !u!136 &419644157426162066
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407103302132348510}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 4.7584867
+  m_Height: 9.5169735
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.0955548, z: 0}
+--- !u!114 &4487519823204177915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407103302132348510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b86ac057e2d5c46b70c8cb41d9c1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: 811bd37bc8268fe4aab45987ae7b4b82, type: 3}
+  image: {fileID: 0}
+  markerID: 
+--- !u!82 &5357848913728999203
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407103302132348510}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 4293b8507b052b843aed375f11dcb51e, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 75
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

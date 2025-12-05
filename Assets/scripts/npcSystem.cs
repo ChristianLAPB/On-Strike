@@ -28,7 +28,7 @@ public class npcSystem : MonoBehaviour
     public bool hasPackage = false;
     public bool hasPackageTalked = false;
 
-    
+    private deliverySystem deliveryManager;
 
     public questEntry deliveryToGive;
     //public questEntry expectedDelivery;
@@ -47,7 +47,7 @@ public class npcSystem : MonoBehaviour
         playerInRange = false;
 
         compass = FindFirstObjectByType<compass>();
-
+        deliveryManager = FindFirstObjectByType<deliverySystem>();
     }
 
 
@@ -86,8 +86,11 @@ public class npcSystem : MonoBehaviour
             compass.RemoveDeliveryMarker(birdMarker);
             dialogueOption = deliveryDialogue;
             hasPackageTalked = true; //Will only play once when the player initally brings package
+            if (NPCID == 2)
+            {
+                deliveryManager.StartStaggeredDeliveries();
+            }
 
-            
         }
         else if (deliveryCompleted && hasPackageTalked && afterDeliveryDialogue != null) //After delivery talk
         {

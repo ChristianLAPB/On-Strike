@@ -384,6 +384,33 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "LeftTriggerB",
+                    "type": "Button",
+                    "id": "f5ec7efd-890d-4161-b822-5c223db1ad38",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RightTriggerB",
+                    "type": "Button",
+                    "id": "14947ece-81a3-4286-98d4-accbbb8850bf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CameraH",
+                    "type": "Value",
+                    "id": "ea79cdfe-c27d-4e18-b004-5498090b7525",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -452,6 +479,61 @@
                     "action": "Phone",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5dd30f37-e5ae-4820-91c0-5ad1d352c5f8",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";xbox;switchpro;ps4 controller;Keyboard",
+                    "action": "LeftTriggerB",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1835f458-f59b-421c-901c-f971b496260b",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";ps4 controller;switchpro;xbox;Keyboard",
+                    "action": "RightTriggerB",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "0d22bc33-5f56-4f20-82b4-26428cd7c31f",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraH",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "977fe366-646e-4610-a791-ce93b34f31dc",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraH",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "4f9f6131-553e-4536-a0e2-ad6798adf738",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CameraH",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         },

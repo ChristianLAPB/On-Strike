@@ -52,10 +52,13 @@ public class deliverySystem : MonoBehaviour
     private List<DeliveryProgress> activeDeliveries = new();
 
 
+    [SerializeField] private int triggerNPCID = 2; 
+    private bool canStartStaggered = false;
+
 
     dialogueManager manager; 
     GameObject player; 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
         manager = FindFirstObjectByType<dialogueManager>();
@@ -68,14 +71,13 @@ public class deliverySystem : MonoBehaviour
             var progress = new DeliveryProgress(quest);
 
             if (quest.startImmediately)
-                pendingDeliveries.Add(progress); // will be staggered
+                pendingDeliveries.Add(progress); 
             else
-                testDeliverys.Add(progress);      // normal deliveries
+                testDeliverys.Add(progress);     
 
         }
 
         /*
-        // Build the list ONCE
         testDeliverys.Clear();
 
         // Add test deliveries
@@ -107,32 +109,20 @@ public class deliverySystem : MonoBehaviour
             }
         }
         */
-        StartCoroutine(StaggerStartImmediateDeliveries());
+       // StartCoroutine(StaggerStartImmediateDeliveries());
 
         UpdateDeliveryUI();
 
     }
 
-    [SerializeField] private float delayBetweenStarts = 10f; // seconds
+    [SerializeField] private float delayBetweenStarts = 10f;
 
-    private void AddDeliveryMarkerForDelivery(questEntry delivery)
+    private Coroutine staggerCoroutine;
+
+    public void StartStaggeredDeliveries()
     {
-        // Get the original scene marker from the registry
-        var originalMarker = MarkerRegistry.Instance.GetMarker(delivery.packageMarkerID);
-        if (originalMarker == null)
-        {
-            Debug.LogWarning("Marker not found: " + delivery.packageMarkerID);
-            return;
-        }
-
-        // Instantiate a new copy in the scene
-        DeliveryMarker runtimeMarker = Instantiate(originalMarker, originalMarker.transform.parent);
-
-        // Assign it to the delivery
-        delivery.runtimeMarker = runtimeMarker;
-
-        // Add it to the compass
-        compass.AddDeliveryMarker(runtimeMarker);
+        if (staggerCoroutine == null)
+            staggerCoroutine = StartCoroutine(StaggerStartImmediateDeliveries());
     }
 
     private IEnumerator StaggerStartImmediateDeliveries()
@@ -143,12 +133,12 @@ public class deliverySystem : MonoBehaviour
             pendingDeliveries.RemoveAt(0);
 
             activeDeliveries.Add(next);
-            testDeliverys.Add(next); // add to main list for UI
+            testDeliverys.Add(next); //its For the UI
 
-            // Spawn package
+         
             SpawnPackageForDelivery(next.delivery);
 
-            // Show the marker when it becomes available
+           
             var marker = MarkerRegistry.Instance.GetMarker(next.delivery.packageMarkerID);
             if (marker != null)
             {
@@ -160,7 +150,7 @@ public class deliverySystem : MonoBehaviour
                 Debug.LogWarning("Marker not found: " + next.delivery.packageMarkerID);
             }
 
-            // Update UI
+       
             UpdateDeliveryUI();
 
             yield return new WaitForSeconds(delayBetweenStarts);
@@ -171,7 +161,7 @@ public class deliverySystem : MonoBehaviour
 
     public void UpdateDeliveryUI()
     {
-        //Destory old entries
+       
         foreach (Transform child in deliveryListContent)
         {
             Destroy(child.gameObject);

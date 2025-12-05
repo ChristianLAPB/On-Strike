@@ -1,0 +1,259 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1534472969131550967
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -327.89
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.35669994
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -80.37
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      propertyPath: m_Name
+      value: NPC_toucan
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7639300681672904974}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4728247140803557185}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7957301215282865321}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 201152029335154067}
+  m_SourcePrefab: {fileID: 100100000, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+--- !u!1 &1840532819211408806 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 86acba8226694ee46887315a1b130ccb, type: 3}
+  m_PrefabInstance: {fileID: 1534472969131550967}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7639300681672904974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840532819211408806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0c57390168fb4f9b05e8607d2a4e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogue:
+    name: Toucan
+    sentences:
+    - My cousin Sam is so annoying. He's got his face all over these boxes of FruitLoops.
+      He's not even that good looking...
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterFirstDialogue:
+    name: Toucan
+    sentences:
+    - 'Speaking of which.. Can you go get me some more FruitLoops. I hate looking
+      at Sam''s stupid face but they taste sooooooo good. '
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryDialogue:
+    name: Toucan
+    sentences:
+    - Hey thanks! Why did they have to make his face so big
+    giveQuest: 0
+    delivery: {fileID: 0}
+  afterDeliveryDialogue:
+    name: Toucan
+    sentences:
+    - I wonder if something were to perchance happen to Sam... they'd have to put
+      me on the box? I am the only other Toucan in town.....
+    giveQuest: 0
+    delivery: {fileID: 0}
+  deliveryCompleted: 0
+  NPCID: 8
+  packageMarker: {fileID: 0}
+  birdMarker: {fileID: 7957301215282865321}
+  playerInRange: 0
+  hasPackage: 0
+  hasPackageTalked: 0
+  deliveryToGive: {fileID: 11400000, guid: ebd1a252efabdc349b8b72becdc731f2, type: 2}
+  giveDeliveryOnFirstTalk: 1
+--- !u!136 &4728247140803557185
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840532819211408806}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 4.7584867
+  m_Height: 9.5169735
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.0955548, z: 0}
+--- !u!114 &7957301215282865321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840532819211408806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b86ac057e2d5c46b70c8cb41d9c1bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: d413ff39fa351d94cb806d8b456136e8, type: 3}
+  image: {fileID: 0}
+  markerID: 
+--- !u!82 &201152029335154067
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840532819211408806}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 2c417c0b3a63d064589663da7af6d72a, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 75
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

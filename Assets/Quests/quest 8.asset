@@ -25,7 +25,7 @@ MonoBehaviour:
     currentAmount: 0
   deliveryGiverID: 8
   deliverable: {fileID: 6617981913852645017, guid: 72fceb722a649da4ab768e7d92f03c8e, type: 3}
-  deliveryGiver: {fileID: 0}
+  deliveryGiver: {fileID: 1840532819211408806, guid: 82a4ad26daaf389499ee131b6e2b549c, type: 3}
   deliverableLocation: 
   deliveryGiverLocation: 
   timeLimit: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
   orderDifficulty: 0
   rewardMoney: 0
   birdIcon: {fileID: 0}
-  packageMarkerID: 
+  packageMarkerID: 8
   runtimeMarker: {fileID: 0}
   spawnPoint: {fileID: 0}
   markerColor: {r: 0.77254903, g: 0.47058824, b: 0.20784314, a: 1}

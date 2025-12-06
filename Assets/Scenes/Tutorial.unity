@@ -20250,7 +20250,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1495925328}
   m_HandleRect: {fileID: 1495925327}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -40573,7 +40573,7 @@ Transform:
   m_GameObject: {fileID: 1098237977}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.5794818, z: -0, w: 0.81498516}
-  m_LocalPosition: {x: 12.57, y: 3.65, z: 55.58}
+  m_LocalPosition: {x: 12.03, y: 3.65, z: 52.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -52883,8 +52883,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 899432248}
   m_HandleRect: {fileID: 899432247}
   m_Direction: 0
-  m_Value: -0.0000089757905
-  m_Size: 0.9716795
+  m_Value: -0.0000035902904
+  m_Size: 0.97167933
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -73392,6 +73392,63 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 9166877649217168947, guid: 0c592d7b46b2827439e15074eff89bc9, type: 3}
+--- !u!1001 &1887589098
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -295.43
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.77
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -216.65
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.52488077
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.8511758
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -116.68
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
+      propertyPath: m_Name
+      value: IceCream
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c7d97a6c72388264f94e0230bdaca2aa, type: 3}
 --- !u!1 &1890305817
 GameObject:
   m_ObjectHideFlags: 0
@@ -84757,3 +84814,4 @@ SceneRoots:
   - {fileID: 987812401}
   - {fileID: 2069745276}
   - {fileID: 69797201}
+  - {fileID: 1887589098}

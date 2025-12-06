@@ -29,7 +29,7 @@ public class npcSystem : MonoBehaviour
     public bool hasPackageTalked = false;
 
     private deliverySystem deliveryManager;
-
+    public playerMovement player2;
     public questEntry deliveryToGive;
     //public questEntry expectedDelivery;
 
@@ -37,6 +37,9 @@ public class npcSystem : MonoBehaviour
 
     void Start()
     {
+        player2 = FindFirstObjectByType<playerMovement>();
+
+
         manager = FindFirstObjectByType<dialogueManager>();
         player = GameObject.FindGameObjectWithTag("Player");
 
@@ -86,9 +89,25 @@ public class npcSystem : MonoBehaviour
             compass.RemoveDeliveryMarker(birdMarker);
             dialogueOption = deliveryDialogue;
             hasPackageTalked = true; //Will only play once when the player initally brings package
+            if (NPCID == 1)
+            {
+                player2.SendLCDMessage("She's kinda lazy");
+            }
             if (NPCID == 2)
             {
                 deliveryManager.StartStaggeredDeliveries();
+            }
+            if (NPCID == 7)
+            {
+                player2.SendLCDMessage("Does she like me");
+            }
+            if (NPCID == 4)
+            {
+                player2.SendLCDMessage("He scares me");
+            }
+            if (NPCID == 5)
+            {
+                player2.SendLCDMessage("whats with him");
             }
 
         }
@@ -96,6 +115,14 @@ public class npcSystem : MonoBehaviour
         {
             Debug.Log("TEXTAFTERDEL__2");
             dialogueOption = afterDeliveryDialogue;
+            if (NPCID == 1)
+            {
+                player2.SendLCDMessage("She's kinda lazy");
+            }
+            if (NPCID == 1)
+            {
+                player2.SendLCDMessage("Check the phone");
+            }
         }
         else if (!hasTalked && dialogue != null)// First talk
         {
@@ -106,11 +133,29 @@ public class npcSystem : MonoBehaviour
             {
                 TryGiveDelivery(dialogue);
             }
-             //Give the quest if there is one
+
+            if (NPCID == 1)
+            {
+                player2.SendLCDMessage("I love my mom!!");
+            }
+
+            if (NPCID == 7)
+            {
+                player2.SendLCDMessage("Damn she baddie");
+            }
+            if (NPCID == 2)
+            {
+                player2.SendLCDMessage("oh... you");
+            }
+            //Give the quest if there is one
         }
         else if (afterFirstDialogue != null)
         {
             dialogueOption = afterFirstDialogue;
+            if (NPCID == 2)
+            {
+                player2.SendLCDMessage("do it yourself");
+            }
         }
 
         manager.StartDialogue(dialogueOption);

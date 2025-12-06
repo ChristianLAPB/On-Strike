@@ -5,7 +5,7 @@ using TMPro;
 
 public class GameTimer : MonoBehaviour
 {
-    public float timeRemaining = 300f;
+    public float timeRemaining = 600f;
     public TMP_Text timerText;
     public GameObject gameOverMenu;
 

@@ -67,6 +67,8 @@ public class playerMovement : MonoBehaviour
     public GameObject honk;
 
 
+    
+
     public bool DL1 = true; //enable forwards
     public bool DL2 = true; //enable backwards
     public bool DL3 = true; // enable turning - two sticks
@@ -192,13 +194,42 @@ public class playerMovement : MonoBehaviour
         {
             try
             {
-                string message = port.ReadLine();
-                if (message.Trim() == "H")
+                string message = port.ReadLine().Trim();
+                // Expecting something like "1,0" or "0,1"
+                string[] parts = message.Split(',');
+
+                if (parts.Length == 2)
                 {
-                    honk.SetActive(true);
-                    SendLCDMessage("honkk!");
-                    audioSource.PlayOneShot(honkClip);
+                    bool buttonPressed = parts[0] == "1";
+                    bool hallActive = parts[1] == "1";
+
+                    // --- Button pressed ---
+                    if (buttonPressed)
+                    {
+                        //honk.SetActive(true);
+                        audioSource.PlayOneShot(honkClip);
+                        SendLCDMessage("honkk!");
+                        Debug.Log("Button pressed!");
+                    }
+
+                    // --- Hall sensor triggered ---
+                    if (hallActive)
+                    {
+                        Debug.Log("Magnet detected!");
+                        SendLCDMessage("I love smoking!!!!");
+                        moveSpeed = 30f;
+                        // Do whatever you want in Unity here!
+                    }
+                    
                 }
+
+                //string message = port.ReadLine();
+                //if (message.Trim() == "H")
+                //{
+                //    honk.SetActive(true);
+                //    SendLCDMessage("honkk!");
+                //    
+                //}
             }
             catch (System.TimeoutException)
             {

@@ -28971,7 +28971,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4697c36c54ccf44f8a981b668fc4da53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeRemaining: 300
+  timeRemaining: 600
   timerText: {fileID: 76775288}
   gameOverMenu: {fileID: 0}
 --- !u!4 &818803106

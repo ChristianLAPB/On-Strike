@@ -9,6 +9,13 @@ public class Instructions : MonoBehaviour
 
     void OnEnable()
     {
+        // Disable gameplay input first
+        var gameplay = InputSystem.actions.FindActionMap("movement");
+        if (gameplay != null)
+        {
+            gameplay.Disable();
+        }
+
         var ui = InputSystem.actions.FindActionMap("UI", true);
         ui.Enable();
 

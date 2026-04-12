@@ -25,24 +25,24 @@ public class rollerSKating : MonoBehaviour
                     if (playerMSound.turningRight == true || playerMSound.turningLeft == true)
                     {
                         rolling.SetActive(false);
-                        Debug.Log("Stopped Roller Skates");
+                        //Debug.Log("Stopped Roller Skates");
                     }
                     else
                     {
                         rolling.SetActive(true);
-                        Debug.Log("Started Roller Skates");
+                        //Debug.Log("Started Roller Skates");
                     }
                 }
                 else
                 {
                     rolling.SetActive(false);
-                    Debug.Log("Hard Turning");
+                    //Debug.Log("Hard Turning");
                 }
             }
             else
             {
                 rolling.SetActive(false);
-                Debug.Log("Stopped Roller Skates");
+                //Debug.Log("Stopped Roller Skates");
             }
         }
         else

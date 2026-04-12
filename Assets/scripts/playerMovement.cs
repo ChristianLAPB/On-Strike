@@ -66,9 +66,6 @@ public class playerMovement : MonoBehaviour
 
     public GameObject honk;
 
-
-    
-
     public bool DL1 = true; //enable forwards
     public bool DL2 = true; //enable backwards
     public bool DL3 = true; // enable turning - two sticks
@@ -102,22 +99,63 @@ public class playerMovement : MonoBehaviour
 
     public bool freezeMoves = false;
 
-    private PlayerControl playerControl;
+    private static PlayerControl playerControl;
     public dialogueManager dialogueManager;
 
 
     private void Awake()
     {
-        playerControl = new PlayerControl();
+        if (playerControl == null)
+            playerControl = new PlayerControl();
     }
     private void OnEnable()
     {
+        playerControl.movement.Jump.performed -= OnJump;
+        playerControl.movement.Jump.performed += OnJump;
+
+        playerControl.movement.LeftJoyStick.performed -= OnLeftJoyStick;
+        playerControl.movement.LeftJoyStick.performed += OnLeftJoyStick;
+
+        playerControl.movement.LeftJoyStick.canceled -= OnLeftJoyStick;
+        playerControl.movement.LeftJoyStick.canceled += OnLeftJoyStick;
+
+        playerControl.movement.RightJoyStick.performed -= OnRightJoyStick;
+        playerControl.movement.RightJoyStick.performed += OnRightJoyStick;
+
+        playerControl.movement.RightJoyStick.canceled -= OnRightJoyStick;
+        playerControl.movement.RightJoyStick.canceled += OnRightJoyStick;
+
+        playerControl.movement.Glide.performed -= OnGlide;
+        playerControl.movement.Glide.performed += OnGlide;
+
+        playerControl.movement.Glide.canceled -= OnGlide;
+        playerControl.movement.Glide.canceled += OnGlide;
+
+        playerControl.movement.Phone.performed -= OnPhone;
+        playerControl.movement.Phone.performed += OnPhone;
+
+        playerControl.movement.Interact.performed -= OnInteraction;
         playerControl.movement.Interact.performed += OnInteraction;
+
         playerControl.Enable();
     }
     private void OnDisable()
     {
+        playerControl.movement.LeftJoyStick.performed -= OnLeftJoyStick;
+        playerControl.movement.LeftJoyStick.canceled -= OnLeftJoyStick;
+
+        playerControl.movement.RightJoyStick.performed -= OnRightJoyStick;
+        playerControl.movement.RightJoyStick.canceled -= OnRightJoyStick;
+
+        playerControl.movement.Jump.performed -= OnJump;
+
+        playerControl.movement.Glide.performed -= OnGlide;
+        playerControl.movement.Glide.canceled -= OnGlide;
+
         playerControl.movement.Interact.performed -= OnInteraction;
+
+        playerControl.movement.Phone.performed -= OnPhone;
+
         playerControl.Disable();
     }
 
@@ -257,16 +295,6 @@ public class playerMovement : MonoBehaviour
     {
         isGrounded = Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, 0.5f , groundMask);
     }
-    
-    
-
-    
-   
-   
-
-
-
-
 
     private float LSMagnitude;
     private float RSMagnitude;
@@ -690,31 +718,25 @@ public class playerMovement : MonoBehaviour
     }
 
 
-   
+    private float lastJumpTime = 0f;
+    private float jumpCooldown = 0.15f;
 
     //jump stuff
     public void OnJump(InputAction.CallbackContext context)
     {
-  
-        if(DL6)
+        if (!context.performed) return;
+
+        if (Time.time - lastJumpTime < jumpCooldown)
+            return;
+
+        lastJumpTime = Time.time;
+
+        if (DL6 && jumpCount < maxJumps)
         {
-            if (context.performed)
-            {
-
-                if (jumpCount < maxJumps)
-                {
-                    Jump();
-                }
-                else
-                {
-                    //      Debug.Log("jump blocked max jumps reached.");
-                }
-
-            }
+            Jump();
         }
-        
     }
-    
+
 
     void Jump()
     {

@@ -53,15 +53,11 @@ public class npcSystem : MonoBehaviour
         deliveryManager = FindFirstObjectByType<deliverySystem>();
     }
 
-
-
     public void Interact()
     {
         if (playerInRange)
         {
             Debug.Log("interact with npc");
-            
-           
 
             if (manager.dialogeActive)
             {
@@ -156,6 +152,12 @@ public class npcSystem : MonoBehaviour
             {
                 player2.SendLCDMessage("do it yourself");
             }
+        }
+
+        if (dialogueOption == null)
+        {
+            Debug.LogError("DialogueOption is NULL on NPC " + NPCID);
+            return;
         }
 
         manager.StartDialogue(dialogueOption);

@@ -259,8 +259,6 @@ public class deliverySystem : MonoBehaviour
 
         GameObject go;
 
-        
-       
         if (!delivery.deliverable.scene.IsValid()) 
         {
             go = Instantiate(delivery.deliverable );
@@ -280,9 +278,6 @@ public class deliverySystem : MonoBehaviour
 
     }
 
-   
-   
-  
     void Update()
     {
         if (manager.dialogeActive)

@@ -55,20 +55,18 @@ public class npcSystem : MonoBehaviour
 
     public void Interact()
     {
-        if (playerInRange)
+        if (!playerInRange)
+            return;
+
+        Debug.Log("interact with npc");
+
+        if (manager.dialogeActive)
         {
-            Debug.Log("interact with npc");
-
-            if (manager.dialogeActive)
-            {
-                manager.DisplayNextSentence();
-            }
-            else
-            {
-                TriggerDialogue();
-            }
-
+            manager.DisplayNextSentence();
+            return;
         }
+
+        TriggerDialogue();
     }
 
 
@@ -78,13 +76,22 @@ public class npcSystem : MonoBehaviour
         //manager.StartDialogue(dialogue);
         Debug.Log("DeliveryComplete?: " + deliveryCompleted);
 
+        Debug.Log("NPC " + NPCID +
+          " | hasTalked=" + hasTalked +
+          " | deliveryCompleted=" + deliveryCompleted +
+          " | hasPackageTalked=" + hasPackageTalked);
+
+        Debug.Log("StartDialogue called with: " + dialogue.name);
+        Debug.Log("Sentence count: " + dialogue.sentences.Length);
+
         Dialogue dialogueOption = null;
         if (deliveryCompleted && !hasPackageTalked && deliveryDialogue != null) //Delivery talk
         {
             Debug.Log("TEXTAFTERDEL");
-            compass.RemoveDeliveryMarker(birdMarker);
             dialogueOption = deliveryDialogue;
+            manager.StartDialogue(dialogueOption);
             hasPackageTalked = true; //Will only play once when the player initally brings package
+            compass.RemoveDeliveryMarker(birdMarker);
             if (NPCID == 1)
             {
                 player2.SendLCDMessage("She's kinda lazy");
@@ -111,6 +118,7 @@ public class npcSystem : MonoBehaviour
         {
             Debug.Log("TEXTAFTERDEL__2");
             dialogueOption = afterDeliveryDialogue;
+            manager.StartDialogue(dialogueOption);
             if (NPCID == 1)
             {
                 player2.SendLCDMessage("She's kinda lazy");
@@ -122,13 +130,20 @@ public class npcSystem : MonoBehaviour
         }
         else if (!hasTalked && dialogue != null)// First talk
         {
-            dialogueOption = dialogue;
+            Debug.Log("FIRST DIALOGUE");
+
             hasTalked = true;
+
+            dialogueOption = dialogue;
+
+            manager.StartDialogue(dialogueOption);
 
             if (giveDeliveryOnFirstTalk && deliveryToGive != null)
             {
                 TryGiveDelivery(dialogue);
             }
+
+            // Start dialogue AFTER giving delivery
 
             if (NPCID == 1)
             {
@@ -144,9 +159,11 @@ public class npcSystem : MonoBehaviour
                 player2.SendLCDMessage("oh... you");
             }
             //Give the quest if there is one
+            return;
         }
         else if (afterFirstDialogue != null)
         {
+            Debug.Log("AFTER FIRST DIALOGUE");
             dialogueOption = afterFirstDialogue;
             if (NPCID == 2)
             {
@@ -159,8 +176,9 @@ public class npcSystem : MonoBehaviour
             Debug.LogError("DialogueOption is NULL on NPC " + NPCID);
             return;
         }
-
-        manager.StartDialogue(dialogueOption);
+        Debug.Log("Dialogue name: " + dialogueOption.name);
+        Debug.Log("Sentence count actual: " + dialogueOption.sentences.Length);
+        //manager.StartDialogue(dialogueOption);
     }
 
 
@@ -210,10 +228,27 @@ public class npcSystem : MonoBehaviour
 
     public void OnCorrectPackagePickedUp()
     {
-        Debug.Log("SHOWBIRDICON_2");
-        compass.AddDeliveryMarker(birdMarker);
-        compass.RemoveDeliveryMarker(packageMarker);
+        Debug.Log("SHOWBIRDICON_2 on NPC " + NPCID);
+
+        if (compass == null)
+            compass = FindFirstObjectByType<compass>();
+
+        if (compass == null)
+        {
+            Debug.LogError("Compass NULL");
+            return;
+        }
+
+        if (birdMarker != null)
+        {
+            compass.AddDeliveryMarker(birdMarker);
+        }
+
+        if (packageMarker != null)
+        {
+            compass.RemoveDeliveryMarker(packageMarker);
+        }
     }
-    
+
 
 }

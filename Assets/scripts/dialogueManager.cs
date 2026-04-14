@@ -25,8 +25,10 @@ public class dialogueManager : MonoBehaviour
     }
 
 
-    public void StartDialogue (Dialogue dialogue)
+    public void StartDialogue(Dialogue dialogue)
     {
+        Debug.Log("StartDialogue called with: " + dialogue.name);
+        Debug.Log("Sentence count: " + dialogue.sentences.Length);
 
         animator.SetBool("isOpen", true);
 
@@ -34,31 +36,46 @@ public class dialogueManager : MonoBehaviour
         if (playerMovement != null)
             playerMovement.freezeMoves = true;
 
-
         textName.text = dialogue.name;
 
         sentences.Clear();
-;
+
         foreach (string sentence in dialogue.sentences)
         {
             sentences.Enqueue(sentence);
         }
-        dialogeActive = true;
-        DisplayNextSentence();
 
+        Debug.Log("Queue count after load: " + sentences.Count);
+
+        dialogeActive = true;
+
+        DisplayNextSentence();
+        StartCoroutine(BlockImmediateAdvance());
     }
+    private bool canAdvance = true;
+
+    IEnumerator BlockImmediateAdvance()
+    {
+        canAdvance = false;
+        yield return new WaitForSeconds(0.1f);
+        canAdvance = true;
+    }
+
     public void DisplayNextSentence()
     {
+        if (!canAdvance)
+            return;
+
         if (sentences.Count == 0)
         {
             EndDialogue();
             return;
         }
+
         string sentence = sentences.Dequeue();
-       // Debug.Log(sentence);
-       //textDialogue.text = sentence;
-       StopAllCoroutines();
-       StartCoroutine(TypeSentence(sentence));
+
+        StopAllCoroutines();
+        StartCoroutine(TypeSentence(sentence));
     }
 
     IEnumerator TypeSentence(string sentence)

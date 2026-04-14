@@ -18,7 +18,7 @@ public class itemPickUp : MonoBehaviour
     {
         if (playerMSound.pickUpPackage == true)
         {
-            audioSource.PlayOneShot(pickUp);
+            //audioSource.PlayOneShot(pickUp);
 
             Debug.Log("item sound played");
 

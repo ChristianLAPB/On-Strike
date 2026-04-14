@@ -8,10 +8,13 @@ public class PauseManager : MonoBehaviour
 {
     public GameObject pauseMenu;
     public GameObject controlsMenu;
+    public GameObject gameoverMenu;
     public GameObject firstSelectedButton;
     public GameObject pauseButtonUI;
     public GameObject pauseFirstButton;
     public GameObject controlsBackButton;
+
+    public deliverySystem deliverySystem;
 
     private bool isPaused = false;
 
@@ -42,6 +45,12 @@ public class PauseManager : MonoBehaviour
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
             TogglePause();
+        }
+        if (deliverySystem.deliveriesCompleted == 14)
+        {
+            Time.timeScale = 1f;
+
+            gameoverMenu.SetActive(true);
         }
     }
 
@@ -115,10 +124,11 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(2);
     }
     public void Home()
     {
+        Time.timeScale = 1f;
 
         SceneManager.LoadScene(0);
     }

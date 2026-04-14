@@ -30,6 +30,6 @@ public class skipButton : MonoBehaviour
 
     public void LoadScene()
     {
-        SceneManager.LoadScene(3);
+        SceneManager.LoadScene(2);
     }
 }

@@ -951,13 +951,6 @@ public class playerMovement : MonoBehaviour
             pkg.sourceDelivery.runtimeMarker = null;
         }
 
-        if (pkg.deliveryNPC != null)
-        {
-            Debug.Log("SHOWBIRDICON_2");
-            pkg.deliveryNPC.OnCorrectPackagePickedUp();
-        }
-        
-
         packageN = null;
         Debug.Log($"Picked up package: {packageData.packageName}");
         Debug.Log("PICKUP");

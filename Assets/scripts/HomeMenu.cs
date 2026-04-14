@@ -25,7 +25,7 @@ public class HomeMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene(1);
     }
 
     public void OpenControlsMenu()
@@ -59,5 +59,20 @@ public class HomeMenu : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(pauseFirstButton);
     }
+
+    public void QuitGame()
+    {
+        Time.timeScale = 1f;
+
+        #if UNITY_WEBGL
+                Debug.Log("Quit not supported in WebGL");
+        #endif
+        #if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+        #else
+                Application.Quit();
+        #endif
+    }
 }
+
 

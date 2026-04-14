@@ -7,7 +7,7 @@ public class GameTimer : MonoBehaviour
 {
     public float timeRemaining = 600f;
     public TMP_Text timerText;
-    public GameObject gameOverMenu;
+    public GameObject gameoverMenu;
 
     private bool timerIsRunning = true;
 
@@ -46,7 +46,9 @@ public class GameTimer : MonoBehaviour
 
     void GameOver()
     {
-        SceneManager.LoadScene(1);
+        Time.timeScale = 1f;
+
+        gameoverMenu.SetActive(true);
     }
 
 

@@ -1,35 +1,36 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class PauseManager : MonoBehaviour
 {
     public GameObject pauseMenu;
     public GameObject controlsMenu;
-    public GameObject gameoverMenu;
     public GameObject firstSelectedButton;
     public GameObject pauseButtonUI;
     public GameObject pauseFirstButton;
     public GameObject controlsBackButton;
 
     public deliverySystem deliverySystem;
+    public TMP_Text deliveriesText;
 
     private bool isPaused = false;
 
     void OnEnable()
     {
-        var ui = InputSystem.actions.FindActionMap("UI", true);
-        ui.Enable();
+        //var ui = InputSystem.actions.FindActionMap("UI", true);
+        //ui.Enable();
 
         EventSystem.current.SetSelectedGameObject(firstSelectedButton);
     }
     void Start()
     {
         // Enable UI input when scene loads
-        var ui = InputSystem.actions.FindActionMap("UI", true);
-        ui.Enable();
+        //var ui = InputSystem.actions.FindActionMap("UI", true);
+        //ui.Enable();
 
         // Select first button
         EventSystem.current.SetSelectedGameObject(firstSelectedButton);
@@ -45,12 +46,6 @@ public class PauseManager : MonoBehaviour
         if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
             TogglePause();
-        }
-        if (deliverySystem.deliveriesCompleted == 14)
-        {
-            Time.timeScale = 1f;
-
-            gameoverMenu.SetActive(true);
         }
     }
 

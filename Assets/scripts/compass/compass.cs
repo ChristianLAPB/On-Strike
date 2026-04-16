@@ -29,38 +29,48 @@ public class compass : MonoBehaviour
        // AddDeliveryMarker(one);
     }
 
-   public void AddDeliveryMarker (DeliveryMarker deliveryMarker)
+    public void AddDeliveryMarker(DeliveryMarker deliveryMarker)
     {
+        if (deliveryMarker == null)
+            return;
 
         if (deliveryMarker.image != null)
         {
-            Debug.LogWarning("Tried to add marker twice: " + deliveryMarker.markerID);
+            //Debug.LogWarning("Marker already exists: " + deliveryMarker.markerID);
             return;
         }
 
         GameObject newMarker = Instantiate(iconPrefab, compassImage.transform);
+
         deliveryMarker.image = newMarker.GetComponent<Image>();
+
+        if (deliveryMarker.image == null)
+        {
+            //Debug.LogError("Icon prefab missing Image component!");
+            return;
+        }
+
         deliveryMarker.image.sprite = deliveryMarker.icon;
 
         deliveryMarkers.Add(deliveryMarker);
-        
-       // DeliveryMarker marker = ScriptableObject.Instantiate(deliveryMarker);
 
-       
-
+        //Debug.Log("Marker added: " + deliveryMarker.markerID);
     }
-    
+
     public void RemoveDeliveryMarker(DeliveryMarker deliveryMarker)
     {
-        if (deliveryMarkers.Contains(deliveryMarker))
-        {
-            if (deliveryMarker.image != null)
-            {
-                Destroy(deliveryMarker.image.gameObject);
-            }
+        if (deliveryMarker == null)
+            return;
 
-            deliveryMarkers.Remove(deliveryMarker);
+        if (deliveryMarker.image != null)
+        {
+            Destroy(deliveryMarker.image.gameObject);
+
+            //VERY IMPORTANT
+            deliveryMarker.image = null;
         }
+
+        deliveryMarkers.Remove(deliveryMarker);
     }
 
     private void Update()

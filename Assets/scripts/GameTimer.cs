@@ -1,7 +1,9 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using TMPro;
+using System.Collections;
 
 public class GameTimer : MonoBehaviour
 {
@@ -10,12 +12,11 @@ public class GameTimer : MonoBehaviour
     public GameObject gameoverMenu;
 
     private bool timerIsRunning = true;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    
-    }
+    public GameObject firstSelectedButton;
+    private bool gameOverShown = false;
+    public TMP_Text deliveriesText;
+    public deliverySystem deliverySystem;
+    public playerMovement player;
 
     // Update is called once per frame
     void Update()
@@ -25,7 +26,7 @@ public class GameTimer : MonoBehaviour
             timeRemaining -= Time.deltaTime;
             DisplayTime(timeRemaining);
         }
-        if (timeRemaining <= 0f)
+        if (!gameOverShown && timeRemaining <= 0f)
         {
             //times up
             timeRemaining = 0f;
@@ -46,9 +47,23 @@ public class GameTimer : MonoBehaviour
 
     void GameOver()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = 0f;
+
+        player.enabled = false;   //stop player input
+
+        deliveriesText.text = "Deliveries Completed: " + deliverySystem.deliveriesCompleted;
 
         gameoverMenu.SetActive(true);
+
+        StartCoroutine(SelectButton());
+    }
+
+    IEnumerator SelectButton()
+    {
+        yield return null;
+
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(firstSelectedButton);
     }
 
 

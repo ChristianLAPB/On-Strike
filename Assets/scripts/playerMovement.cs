@@ -56,12 +56,12 @@ public class playerMovement : MonoBehaviour
 
     private bool isGlideButtonHeld = false;
 
-    private bool canGlide = true;
+    //private bool canGlide = true;
     public bool isGliding = false;
-    private float glideTimer = 0f;
+    //private float glideTimer = 0f;
 
-    private bool dashActive = false;
-    private float dashTimer = 0f;
+    //private bool dashActive = false;
+    //private float dashTimer = 0f;
     public float dashDuration = 0.1f; // very short dash
 
     public GameObject honk;
@@ -92,7 +92,7 @@ public class playerMovement : MonoBehaviour
 
     bool isStill;
     public Animator animator;
-    bool isSteering = false;
+    //bool isSteering = false;
     //public InputActionReference move;
     float angle;
     Vector3 move_;
@@ -176,11 +176,11 @@ public class playerMovement : MonoBehaviour
         {
             port.Open();
             System.Threading.Thread.Sleep(2000);
-            Debug.Log("Arduino connected!");
+            //Debug.Log("Arduino connected!");
         }
         catch
         {
-            Debug.LogError("Can't open serial port!");
+            //Debug.LogError("Can't open serial port!");
         }
 
         //    Debug.Log("start");
@@ -247,13 +247,13 @@ public class playerMovement : MonoBehaviour
                         //honk.SetActive(true);
                         audioSource.PlayOneShot(honkClip);
                         SendLCDMessage("honkk!");
-                        Debug.Log("Button pressed!");
+                        //Debug.Log("Button pressed!");
                     }
 
                     // --- Hall sensor triggered ---
                     if (hallActive)
                     {
-                        Debug.Log("Magnet detected!");
+                        //Debug.Log("Magnet detected!");
                         SendLCDMessage("I love smoking!!!!");
                         moveSpeed = 30f;
                         // Do whatever you want in Unity here!
@@ -375,7 +375,7 @@ public class playerMovement : MonoBehaviour
         Vector3 MoveDirection = Quaternion.Euler(0, angle_N, 0) * Vector3.forward;
 
         bool hitWallThisFrame = false;
-        bool isAgainstWall = false;
+        //bool isAgainstWall = false;
         checkOnGround();
       //  Debug.Log("On Ground: " + isGrounded);
 
@@ -386,7 +386,7 @@ public class playerMovement : MonoBehaviour
         {
             if (( ((LSAngle < 315 && LSAngle > 225) && (RSAngle > 45 && RSAngle < 135)) || ((LSAngle < 135 && LSAngle > 45) && (RSAngle > 225 && RSAngle < 315)) ) && isGrounded) //Stop movement  <-- --> || --> <--
             {
-                Debug.Log("STOPPPPP");
+                //Debug.Log("STOPPPPP");
                 rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
                 rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, 25f * Time.fixedDeltaTime);
                 isStopping = true;
@@ -425,7 +425,7 @@ public class playerMovement : MonoBehaviour
                     if (hit.collider.CompareTag("Wall"))
                     {
                         hitWallThisFrame = true;
-                        Debug.Log("collide");
+                        //Debug.Log("collide");
                         targetVel2 = Vector3.ProjectOnPlane(targetVel, hit.normal);
                     }
                 }
@@ -687,7 +687,7 @@ public class playerMovement : MonoBehaviour
                 animator.SetInteger("jumpInt", 3);
             }
 
-            Debug.Log("AIR");
+            //Debug.Log("AIR");
         }
 
 
@@ -696,7 +696,7 @@ public class playerMovement : MonoBehaviour
         {
             if (!isGliding)
             {
-                Debug.Log("Glide started!");
+                //Debug.Log("Glide started!");
                 isGliding = true;
             }
 
@@ -743,7 +743,7 @@ public class playerMovement : MonoBehaviour
         animator.SetFloat("speed", 2f);
         if (rb == null)
         {
-            Debug.LogWarning("Jump called but rb is null!");
+            //Debug.LogWarning("Jump called but rb is null!");
             return;
         }
 
@@ -785,7 +785,7 @@ public class playerMovement : MonoBehaviour
             onGround = true;
             jumpCount = 0;
             animator.SetInteger("jumpInt", 4);
-            Debug.Log("on ground now");
+            //Debug.Log("on ground now");
         }
    
     }
@@ -799,7 +799,7 @@ public class playerMovement : MonoBehaviour
             {
                 //start glide
                 isGlideButtonHeld = true;
-                Debug.Log("Glide started!");
+                //Debug.Log("Glide started!");
                 SendLCDMessage("I'm FLYING!");
             }
             else if (context.canceled)
@@ -807,7 +807,7 @@ public class playerMovement : MonoBehaviour
                 //stop glide immediately when releasing trigger
                 isGlideButtonHeld = false;
                 isGliding = false;
-                Debug.Log("Glide ended!");
+                //Debug.Log("Glide ended!");
             }
         }
         
@@ -864,7 +864,7 @@ public class playerMovement : MonoBehaviour
         //Pick up a package
         if (packageN != null)
         {
-            Debug.Log("PICKUP1");
+            //Debug.Log("PICKUP1");
             PickUpPackage(packageN);
             return;
         }
@@ -891,12 +891,12 @@ public class playerMovement : MonoBehaviour
                 npc.deliveryCompleted = true;
                 npc.TriggerDialogue();
 
-                Debug.Log($"Delivered package to NPC {npc.NPCID}");
+                //Debug.Log($"Delivered package to NPC {npc.NPCID}");
                 return true;
             }
         }
 
-        Debug.Log("No matching package for this NPC");
+        //Debug.Log("No matching package for this NPC");
         return false;
     }
 
@@ -905,7 +905,7 @@ public class playerMovement : MonoBehaviour
     private void PickUpPackage(package pkg)
     {
         pickUpPackage = true;
-        //packageData = pkg.data;
+        packageData = pkg.data;
         //currentPackageDelivery = pkg.sourceDelivery;
         carriedPackages.Add(pkg.data);
         currentPackageDeliveries.Add(pkg.sourceDelivery);
@@ -948,12 +948,14 @@ public class playerMovement : MonoBehaviour
         if (pkg.sourceDelivery.runtimeMarker != null)
         {
             compassInstance.RemoveDeliveryMarker(pkg.sourceDelivery.runtimeMarker);
-            pkg.sourceDelivery.runtimeMarker = null;
+            if (pkg.sourceDelivery.runtimeMarker != null)
+            {
+                Destroy(pkg.sourceDelivery.runtimeMarker.gameObject);
+                pkg.sourceDelivery.runtimeMarker = null;
+            }
         }
 
         packageN = null;
-        Debug.Log($"Picked up package: {packageData.packageName}");
-        Debug.Log("PICKUP");
     }
 
     
@@ -979,12 +981,12 @@ public class playerMovement : MonoBehaviour
         //THIS is if the package is NOT the right one!!!
         if (nearbyNPC == null || nearbyNPC.NPCID != currentPackageDelivery.deliveryGiverID)
         {
-            Debug.Log("This NPC is NOT the delivery target!!!");
+            //Debug.Log("This NPC is NOT the delivery target!!!");
             return false;
         }
 
 
-        Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
+        //Debug.Log($"Delivered package: {packageData.packageName} to NPC!");
 
         // Complete the delivery objective
         var deliveryManager = FindFirstObjectByType<deliverySystem>();

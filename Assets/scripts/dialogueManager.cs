@@ -27,8 +27,8 @@ public class dialogueManager : MonoBehaviour
 
     public void StartDialogue(Dialogue dialogue)
     {
-        Debug.Log("StartDialogue called with: " + dialogue.name);
-        Debug.Log("Sentence count: " + dialogue.sentences.Length);
+        //Debug.Log("StartDialogue called with: " + dialogue.name);
+        //Debug.Log("Sentence count: " + dialogue.sentences.Length);
 
         animator.SetBool("isOpen", true);
 
@@ -45,7 +45,7 @@ public class dialogueManager : MonoBehaviour
             sentences.Enqueue(sentence);
         }
 
-        Debug.Log("Queue count after load: " + sentences.Count);
+        //Debug.Log("Queue count after load: " + sentences.Count);
 
         dialogeActive = true;
 
@@ -89,7 +89,7 @@ public class dialogueManager : MonoBehaviour
     }
     void EndDialogue()
     {
-        Debug.Log("End Convo");
+        //Debug.Log("End Convo");
         dialogeActive = false;
         animator.SetBool("isOpen", false);
         if (playerMovement != null)

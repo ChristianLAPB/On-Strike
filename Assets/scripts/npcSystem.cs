@@ -58,7 +58,7 @@ public class npcSystem : MonoBehaviour
         if (!playerInRange)
             return;
 
-        Debug.Log("interact with npc");
+        //Debug.Log("interact with npc");
 
         if (manager.dialogeActive)
         {
@@ -74,20 +74,17 @@ public class npcSystem : MonoBehaviour
     {
         //FindFirstObjectByType<dialogueManager>().StartDialogue(dialogue);
         //manager.StartDialogue(dialogue);
-        Debug.Log("DeliveryComplete?: " + deliveryCompleted);
+        //Debug.Log("DeliveryComplete?: " + deliveryCompleted);
 
-        Debug.Log("NPC " + NPCID +
-          " | hasTalked=" + hasTalked +
-          " | deliveryCompleted=" + deliveryCompleted +
-          " | hasPackageTalked=" + hasPackageTalked);
+        //Debug.Log("NPC " + NPCID +" | hasTalked=" + hasTalked +" | deliveryCompleted=" + deliveryCompleted +" | hasPackageTalked=" + hasPackageTalked);
 
-        Debug.Log("StartDialogue called with: " + dialogue.name);
-        Debug.Log("Sentence count: " + dialogue.sentences.Length);
+        //Debug.Log("StartDialogue called with: " + dialogue.name);
+        //Debug.Log("Sentence count: " + dialogue.sentences.Length);
 
         Dialogue dialogueOption = null;
         if (deliveryCompleted && !hasPackageTalked && deliveryDialogue != null) //Delivery talk
         {
-            Debug.Log("TEXTAFTERDEL");
+            //Debug.Log("TEXTAFTERDEL");
             dialogueOption = deliveryDialogue;
             manager.StartDialogue(dialogueOption);
             hasPackageTalked = true; //Will only play once when the player initally brings package
@@ -116,7 +113,7 @@ public class npcSystem : MonoBehaviour
         }
         else if (deliveryCompleted && hasPackageTalked && afterDeliveryDialogue != null) //After delivery talk
         {
-            Debug.Log("TEXTAFTERDEL__2");
+            //Debug.Log("TEXTAFTERDEL__2");
             dialogueOption = afterDeliveryDialogue;
             manager.StartDialogue(dialogueOption);
             if (NPCID == 1)
@@ -130,7 +127,7 @@ public class npcSystem : MonoBehaviour
         }
         else if (!hasTalked && dialogue != null)// First talk
         {
-            Debug.Log("FIRST DIALOGUE");
+            //Debug.Log("FIRST DIALOGUE");
 
             hasTalked = true;
 
@@ -163,8 +160,9 @@ public class npcSystem : MonoBehaviour
         }
         else if (afterFirstDialogue != null)
         {
-            Debug.Log("AFTER FIRST DIALOGUE");
+            //Debug.Log("AFTER FIRST DIALOGUE");
             dialogueOption = afterFirstDialogue;
+            manager.StartDialogue(dialogueOption);
             if (NPCID == 2)
             {
                 player2.SendLCDMessage("do it yourself");
@@ -173,11 +171,11 @@ public class npcSystem : MonoBehaviour
 
         if (dialogueOption == null)
         {
-            Debug.LogError("DialogueOption is NULL on NPC " + NPCID);
+            //Debug.LogError("DialogueOption is NULL on NPC " + NPCID);
             return;
         }
-        Debug.Log("Dialogue name: " + dialogueOption.name);
-        Debug.Log("Sentence count actual: " + dialogueOption.sentences.Length);
+        //Debug.Log("Dialogue name: " + dialogueOption.name);
+        //Debug.Log("Sentence count actual: " + dialogueOption.sentences.Length);
         //manager.StartDialogue(dialogueOption);
     }
 
@@ -228,14 +226,14 @@ public class npcSystem : MonoBehaviour
 
     public void OnCorrectPackagePickedUp()
     {
-        Debug.Log("SHOWBIRDICON_2 on NPC " + NPCID);
+        //Debug.Log("SHOWBIRDICON_2 on NPC " + NPCID);
 
         if (compass == null)
             compass = FindFirstObjectByType<compass>();
 
         if (compass == null)
         {
-            Debug.LogError("Compass NULL");
+            //Debug.LogError("Compass NULL");
             return;
         }
 

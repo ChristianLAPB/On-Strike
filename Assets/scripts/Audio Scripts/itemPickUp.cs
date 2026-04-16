@@ -20,7 +20,7 @@ public class itemPickUp : MonoBehaviour
         {
             //audioSource.PlayOneShot(pickUp);
 
-            Debug.Log("item sound played");
+            //Debug.Log("item sound played");
 
             itemPickedUp.SetActive(true);
 

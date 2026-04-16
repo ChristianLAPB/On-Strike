@@ -45,15 +45,15 @@ public class deliverySystem : MonoBehaviour
     public float maxSpawnDelay = 20f;
 
     private List<questEntry> pendingInstantDeliveries = new();
-    private bool isSpawningDeliveries = false;
+    //private bool isSpawningDeliveries = false;
 
 
     private List<DeliveryProgress> pendingDeliveries = new();
     private List<DeliveryProgress> activeDeliveries = new();
 
 
-    [SerializeField] private int triggerNPCID = 2; 
-    private bool canStartStaggered = false;
+    //[SerializeField] private int triggerNPCID = 2; 
+    //private bool canStartStaggered = false;
 
 
     dialogueManager manager; 
@@ -147,7 +147,7 @@ public class deliverySystem : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("Marker not found: " + next.delivery.packageMarkerID);
+                //Debug.LogWarning("Marker not found: " + next.delivery.packageMarkerID);
             }
 
        
@@ -182,12 +182,12 @@ public class deliverySystem : MonoBehaviour
             Image colorBlock = entry.transform.Find("deliveryNameText/colorBlock")?.GetComponent<Image>();
             if (colorBlock != null)
             {
-                Debug.Log("colorBlock found!");
+                //Debug.Log("colorBlock found!");
                 colorBlock.color = delivery.delivery.markerColor;
             }
             else
             {
-                Debug.Log("colorBlock not found!");
+                //Debug.Log("colorBlock not found!");
             }
             foreach (var objective in delivery.objectives)
             {
@@ -224,11 +224,11 @@ public class deliverySystem : MonoBehaviour
     {
         if (newDelivery == null)
         {
-            Debug.LogWarning("Tried to add a null questEntry to delivery system.");
+            //Debug.LogWarning("Tried to add a null questEntry to delivery system.");
             return;
         }
         testDeliverys.Add(new DeliveryProgress(newDelivery));
-        Debug.Log($"Added new delivery: {newDelivery.deliveryName}");
+        //Debug.Log($"Added new delivery: {newDelivery.deliveryName}");
         UpdateDeliveryUI();
     }
 
@@ -253,7 +253,7 @@ public class deliverySystem : MonoBehaviour
 
         if (delivery.deliverable == null)
         {
-            Debug.LogWarning("Quest has no deliverable package prefab assigned.");
+            //Debug.LogWarning("Quest has no deliverable package prefab assigned.");
             return;
         }
 
@@ -263,7 +263,7 @@ public class deliverySystem : MonoBehaviour
         {
             go = Instantiate(delivery.deliverable );
         }
-        else // It�s a SCENE object
+        else // Its a SCENE object
         {
             go = delivery.deliverable;
             go.SetActive(true);

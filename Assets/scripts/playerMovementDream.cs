@@ -54,19 +54,19 @@ public class playerMovementDream : MonoBehaviour
 
     private bool isGlideButtonHeld = false;
 
-    private bool canGlide = true;
+    //private bool canGlide = true;
     private bool isGliding = false;
-    private float glideTimer = 0f;
+    //private float glideTimer = 0f;
 
-    private bool dashActive = false;
-    private float dashTimer = 0f;
+    //private bool dashActive = false;
+    //private float dashTimer = 0f;
     public float dashDuration = 0.1f; // very short dash
 
     public GameObject honk;
 
     bool isStill;
     public Animator animator;
-    bool isSteering = false;
+    //bool isSteering = false;
     //public InputActionReference move;
     float angle;
     Vector3 move_;
@@ -251,7 +251,7 @@ public class playerMovementDream : MonoBehaviour
         Vector3 MoveDirection = Quaternion.Euler(0, angle_N, 0) * Vector3.forward;
 
         bool hitWallThisFrame = false;
-        bool isAgainstWall = false;
+        //bool isAgainstWall = false;
         checkOnGround();
         Debug.Log("On Ground: " + isGrounded);
 

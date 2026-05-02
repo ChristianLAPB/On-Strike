@@ -24,7 +24,7 @@ MonoBehaviour:
     requiredAmount: 1
     currentAmount: 0
   deliveryGiverID: 14
-  deliverable: {fileID: 254835216013174300, guid: 8dd2f7710a2529e44b7a5c293713c804, type: 3}
+  deliverable: {fileID: 5872961267410278591, guid: e481bbe877e1a2e45a6efc836dacaab3, type: 3}
   deliveryGiver: {fileID: 1407103302132348510, guid: a0c7deba20d868d4c99008d8e05b2559, type: 3}
   deliverableLocation: 
   deliveryGiverLocation: 

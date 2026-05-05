@@ -31,6 +31,7 @@ public class GameTimer : MonoBehaviour
             //times up
             timeRemaining = 0f;
             timerIsRunning = false;
+            gameOverShown = true;
             GameOver();
         }
 
@@ -51,9 +52,10 @@ public class GameTimer : MonoBehaviour
 
         player.enabled = false;   //stop player input
 
-        deliveriesText.text = "Deliveries Completed: " + deliverySystem.deliveriesCompleted;
+        deliveriesText.text = "Deliveries Completed: " + deliverySystem.deliveriesCompleted + "/14";
 
         gameoverMenu.SetActive(true);
+        EventSystem.current.sendNavigationEvents = true;
 
         StartCoroutine(SelectButton());
     }
@@ -62,7 +64,6 @@ public class GameTimer : MonoBehaviour
     {
         yield return null;
 
-        EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(firstSelectedButton);
     }
 

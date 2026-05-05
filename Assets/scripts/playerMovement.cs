@@ -107,6 +107,7 @@ public class playerMovement : MonoBehaviour
     {
         if (playerControl == null)
             playerControl = new PlayerControl();
+
     }
     private void OnEnable()
     {
@@ -171,6 +172,7 @@ public class playerMovement : MonoBehaviour
     public bool pickUpPackage = false;
     void Start()
     {
+        Time.timeScale = 1f;
         port.ReadTimeout = 15;
         try
         {

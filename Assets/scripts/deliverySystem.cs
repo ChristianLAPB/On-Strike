@@ -114,6 +114,10 @@ public class deliverySystem : MonoBehaviour
         UpdateDeliveryUI();
 
     }
+    void OnEnable()
+    {
+        deliveriesCompleted = 0;
+    }
 
     [SerializeField] private float delayBetweenStarts = 10f;
 
@@ -297,8 +301,7 @@ public class deliverySystem : MonoBehaviour
             animator1.SetBool("isOpen", false);
         }
 
-
-        deliveryAmount.text = "Deliveries completed: " + deliveriesCompleted.ToString();
+        deliveryAmount.text = "Deliveries Completed:\n" + deliveriesCompleted.ToString() + "/14";
 
 
     }

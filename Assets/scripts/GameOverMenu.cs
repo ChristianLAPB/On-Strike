@@ -16,8 +16,7 @@ public class GameOverMenu : MonoBehaviour
 
     void Update()
     {
-        if (!gameOverShown &&
-            deliverySystem.deliveriesCompleted == 14)
+        if (!gameOverShown && deliverySystem.deliveriesCompleted == 14)
         {
             gameOverShown = true;
             GameOver();
@@ -30,30 +29,31 @@ public class GameOverMenu : MonoBehaviour
 
         player.enabled = false;   //stop player input
 
-        deliveriesText.text = "Deliveries Completed: " + deliverySystem.deliveriesCompleted;
+        deliveriesText.text = "Deliveries Completed: " + deliverySystem.deliveriesCompleted + "/14";
 
         gameoverMenu.SetActive(true);
+        EventSystem.current.sendNavigationEvents = true;
 
         StartCoroutine(SelectButton());
     }
 
     IEnumerator SelectButton()
     {
-        yield return null;
+        yield return null; // better than WaitForSecondsRealtime here
 
-        EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(firstSelectedButton);
     }
-
     public void RestartGame()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadScene(2);
     }
-
     public void Home()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadScene(0);
     }
+
 }

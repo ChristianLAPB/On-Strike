@@ -100,6 +100,7 @@ public class playerMovementDream : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
         port.ReadTimeout = 25;
         try
         {
